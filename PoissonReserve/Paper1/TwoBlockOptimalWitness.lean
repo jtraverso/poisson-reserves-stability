@@ -14,7 +14,7 @@ open R019 SectionFour
 
 local instance : Nonempty (BankState (Fin 8)) := WitnessP8.bankState_nonempty 7 (by decide)
 
-private def witnessVertices : (TR ⊕ (TB × Bool)) ≃ Fin 8 :=
+def witnessVertices : (TR ⊕ (TB × Bool)) ≃ Fin 8 :=
   (Fintype.equivFin _).trans (finCongr (by simp))
 
 def optimalWitnessEmbedding : PhysicalVertexEmbedding TB TR (Fin 8) where
@@ -25,7 +25,7 @@ def optimalWitnessEmbedding : PhysicalVertexEmbedding TB TR (Fin 8) where
     have he := witnessVertices.injective h
     cases he
 
-private def witnessWeights : Fin 4 → ℝ := ![57358, 67553, 57358, 67553]
+def witnessWeights : Fin 4 → ℝ := ![57358, 67553, 57358, 67553]
 
 def optimalWitnessLoad : TE → ℝ := tLoad witnessWeights
 

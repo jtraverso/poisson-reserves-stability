@@ -20,6 +20,9 @@ rev = "22d24d9d7cb1bf958e27960e29a49b83fd3ca444"
 # concurrently. Each library has at most four root modules. Its needs entry waits
 # for the previous group, without changing any Lean imports or theorem statements.
 
+# Large ray certificates (s >= 27) run alone. Earlier rays and small warm
+# records run at most two at a time. Warm files >= 950000 bytes run alone.
+
 [[lean_lib]]
 name = "ReserveBatch001"
 roots = ["PoissonReserve.Paper1.QLit", "PoissonReserve.Paper1.TwoBanksTableQ", "PoissonReserve.Paper1.BridgeRound", "PoissonReserve.Paper1.TangentCells"]
@@ -606,798 +609,1278 @@ needs = ["ReserveBatch116"]
 
 [[lean_lib]]
 name = "ReserveBatch118"
-roots = ["PoissonReserve.Paper1.BridgeFiniteRoute", "PoissonReserve.Paper1.BridgeRayData.S02", "PoissonReserve.Paper1.BridgeRayData.S03", "PoissonReserve.Paper1.BridgeRayData.S04"]
+roots = ["PoissonReserve.Paper1.BridgeFiniteRoute", "PoissonReserve.Paper1.BridgeRayData.S02"]
 needs = ["ReserveBatch117"]
 
 [[lean_lib]]
 name = "ReserveBatch119"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S05", "PoissonReserve.Paper1.BridgeRayData.S06", "PoissonReserve.Paper1.BridgeRayData.S07", "PoissonReserve.Paper1.BridgeRayData.S08"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S03", "PoissonReserve.Paper1.BridgeRayData.S04"]
 needs = ["ReserveBatch118"]
 
 [[lean_lib]]
 name = "ReserveBatch120"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S09", "PoissonReserve.Paper1.BridgeRayData.S10", "PoissonReserve.Paper1.BridgeRayData.S11", "PoissonReserve.Paper1.BridgeRayData.S12"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S05", "PoissonReserve.Paper1.BridgeRayData.S06"]
 needs = ["ReserveBatch119"]
 
 [[lean_lib]]
 name = "ReserveBatch121"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S13", "PoissonReserve.Paper1.BridgeRayData.S14", "PoissonReserve.Paper1.BridgeRayData.S15", "PoissonReserve.Paper1.BridgeRayData.S16"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S07", "PoissonReserve.Paper1.BridgeRayData.S08"]
 needs = ["ReserveBatch120"]
 
 [[lean_lib]]
 name = "ReserveBatch122"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S17", "PoissonReserve.Paper1.BridgeRayData.S18", "PoissonReserve.Paper1.BridgeRayData.S19", "PoissonReserve.Paper1.BridgeRayData.S20"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S09", "PoissonReserve.Paper1.BridgeRayData.S10"]
 needs = ["ReserveBatch121"]
 
 [[lean_lib]]
 name = "ReserveBatch123"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S21", "PoissonReserve.Paper1.BridgeRayData.S22", "PoissonReserve.Paper1.BridgeRayData.S23", "PoissonReserve.Paper1.BridgeRayData.S24"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S11", "PoissonReserve.Paper1.BridgeRayData.S12"]
 needs = ["ReserveBatch122"]
 
 [[lean_lib]]
 name = "ReserveBatch124"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S25", "PoissonReserve.Paper1.BridgeRayData.S26", "PoissonReserve.Paper1.BridgeRayData.S27", "PoissonReserve.Paper1.BridgeRayData.S28"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S13", "PoissonReserve.Paper1.BridgeRayData.S14"]
 needs = ["ReserveBatch123"]
 
 [[lean_lib]]
 name = "ReserveBatch125"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S29", "PoissonReserve.Paper1.BridgeRayData.S30", "PoissonReserve.Paper1.BridgeRayData.S31", "PoissonReserve.Paper1.BridgeRayData.S32"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S15", "PoissonReserve.Paper1.BridgeRayData.S16"]
 needs = ["ReserveBatch124"]
 
 [[lean_lib]]
 name = "ReserveBatch126"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S33", "PoissonReserve.Paper1.BridgeRayData.S34", "PoissonReserve.Paper1.BridgeRayData.S35", "PoissonReserve.Paper1.BridgeRayData.S36"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S17", "PoissonReserve.Paper1.BridgeRayData.S18"]
 needs = ["ReserveBatch125"]
 
 [[lean_lib]]
 name = "ReserveBatch127"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S37", "PoissonReserve.Paper1.BridgeRayData.S38", "PoissonReserve.Paper1.BridgeRayData.S39", "PoissonReserve.Paper1.BridgeRayData.S40"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S19", "PoissonReserve.Paper1.BridgeRayData.S20"]
 needs = ["ReserveBatch126"]
 
 [[lean_lib]]
 name = "ReserveBatch128"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S41", "PoissonReserve.Paper1.BridgeRayData.S42", "PoissonReserve.Paper1.BridgeRayData.S43", "PoissonReserve.Paper1.BridgeRayData.S44"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S21", "PoissonReserve.Paper1.BridgeRayData.S22"]
 needs = ["ReserveBatch127"]
 
 [[lean_lib]]
 name = "ReserveBatch129"
-roots = ["PoissonReserve.Paper1.BridgeRayData.S45", "PoissonReserve.Paper1.BridgeRayData.S46", "PoissonReserve.Paper1.BridgeRayData.S47", "PoissonReserve.Paper1.AdaptiveStatesJ"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S23", "PoissonReserve.Paper1.BridgeRayData.S24"]
 needs = ["ReserveBatch128"]
 
 [[lean_lib]]
 name = "ReserveBatch130"
-roots = ["PoissonReserve.Paper1.WarmSound", "PoissonReserve.Paper1.TwoBlockOptimalReserve", "PoissonReserve.Paper1.BridgeFiniteRow", "PoissonReserve.Paper1.BridgeRayAll"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S25", "PoissonReserve.Paper1.BridgeRayData.S26"]
 needs = ["ReserveBatch129"]
 
 [[lean_lib]]
 name = "ReserveBatch131"
-roots = ["PoissonReserve.Paper1.BridgeFiniteOne", "PoissonReserve.Paper1.TwoBlockOptimalWitness", "PoissonReserve.Paper1.WarmSplit", "PoissonReserve.Paper1.WarmMain"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S27"]
 needs = ["ReserveBatch130"]
 
 [[lean_lib]]
 name = "ReserveBatch132"
-roots = ["PoissonReserve.Paper1.BridgeFiniteData.F10", "PoissonReserve.Paper1.BridgeFiniteData.F09", "PoissonReserve.Paper1.BridgeFiniteData.F08", "PoissonReserve.Paper1.BridgeFiniteData.F02"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S28"]
 needs = ["ReserveBatch131"]
 
 [[lean_lib]]
 name = "ReserveBatch133"
-roots = ["PoissonReserve.Paper1.BridgeFiniteData.F07", "PoissonReserve.Paper1.BridgeFiniteData.F06", "PoissonReserve.Paper1.BridgeFiniteData.F05", "PoissonReserve.Paper1.BridgeFiniteData.F03"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S29"]
 needs = ["ReserveBatch132"]
 
 [[lean_lib]]
 name = "ReserveBatch134"
-roots = ["PoissonReserve.Paper1.BridgeFiniteData.F04", "PoissonReserve.Paper1.WarmAtlas", "PoissonReserve.Paper1.WarmChunk", "PoissonReserve.Paper1.BridgeFiniteAll"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S30"]
 needs = ["ReserveBatch133"]
 
 [[lean_lib]]
 name = "ReserveBatch135"
-roots = ["PoissonReserve.Paper1.WarmAdaptive", "PoissonReserve.Paper1.BridgeComplete", "PoissonReserve.Paper1.WarmAdaptiveSplit", "PoissonReserve.Paper1.WarmCombined"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S31"]
 needs = ["ReserveBatch134"]
 
 [[lean_lib]]
 name = "ReserveBatch136"
-roots = ["PoissonReserve.Paper1.SectionFourFiniteCounts", "PoissonReserve.Paper1.WarmChunkJ", "PoissonReserve.Paper1.WarmVertex", "PoissonReserve.Paper1.WarmMerge2.W041"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S32"]
 needs = ["ReserveBatch135"]
 
 [[lean_lib]]
 name = "ReserveBatch137"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W013", "PoissonReserve.Paper1.WarmMerge2.W001", "PoissonReserve.Paper1.WarmMerge2.W016"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S33"]
 needs = ["ReserveBatch136"]
 
 [[lean_lib]]
 name = "ReserveBatch138"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W045", "PoissonReserve.Paper1.WarmMerge2.W018", "PoissonReserve.Paper1.WarmMerge2.W047"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S34"]
 needs = ["ReserveBatch137"]
 
 [[lean_lib]]
 name = "ReserveBatch139"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W026", "PoissonReserve.Paper1.WarmMerge2.W055", "PoissonReserve.Paper1.WarmMerge2.W019"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S35"]
 needs = ["ReserveBatch138"]
 
 [[lean_lib]]
 name = "ReserveBatch140"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W027", "PoissonReserve.Paper1.WarmMerge2.W044", "PoissonReserve.Paper1.WarmMerge2.W007"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S36"]
 needs = ["ReserveBatch139"]
 
 [[lean_lib]]
 name = "ReserveBatch141"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W004", "PoissonReserve.Paper1.WarmMerge2.W057", "PoissonReserve.Paper1.WarmMerge2.W039"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S37"]
 needs = ["ReserveBatch140"]
 
 [[lean_lib]]
 name = "ReserveBatch142"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W034", "PoissonReserve.Paper1.WarmMerge2.W003", "PoissonReserve.Paper1.WarmMerge2.W054"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S38"]
 needs = ["ReserveBatch141"]
 
 [[lean_lib]]
 name = "ReserveBatch143"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W032", "PoissonReserve.Paper1.WarmMerge2.W038", "PoissonReserve.Paper1.WarmMerge2.W062"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S39"]
 needs = ["ReserveBatch142"]
 
 [[lean_lib]]
 name = "ReserveBatch144"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W031", "PoissonReserve.Paper1.WarmMerge2.W006", "PoissonReserve.Paper1.WarmMerge2.W037"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S40"]
 needs = ["ReserveBatch143"]
 
 [[lean_lib]]
 name = "ReserveBatch145"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W015", "PoissonReserve.Paper1.WarmMerge2.W053", "PoissonReserve.Paper1.WarmMerge2.W005"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S41"]
 needs = ["ReserveBatch144"]
 
 [[lean_lib]]
 name = "ReserveBatch146"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W020", "PoissonReserve.Paper1.WarmMerge2.W048", "PoissonReserve.Paper1.WarmMerge2.W014"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S42"]
 needs = ["ReserveBatch145"]
 
 [[lean_lib]]
 name = "ReserveBatch147"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W017", "PoissonReserve.Paper1.WarmMerge2.W024", "PoissonReserve.Paper1.WarmMerge2.W025"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S43"]
 needs = ["ReserveBatch146"]
 
 [[lean_lib]]
 name = "ReserveBatch148"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W023", "PoissonReserve.Paper1.WarmMerge2.W030", "PoissonReserve.Paper1.WarmMerge2.W060"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S44"]
 needs = ["ReserveBatch147"]
 
 [[lean_lib]]
 name = "ReserveBatch149"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W033", "PoissonReserve.Paper1.WarmMerge2.W040", "PoissonReserve.Paper1.WarmMerge2.W046"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S45"]
 needs = ["ReserveBatch148"]
 
 [[lean_lib]]
 name = "ReserveBatch150"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W000", "PoissonReserve.Paper1.WarmMerge2.W029", "PoissonReserve.Paper1.WarmMerge2.W011"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S46"]
 needs = ["ReserveBatch149"]
 
 [[lean_lib]]
 name = "ReserveBatch151"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W049", "PoissonReserve.Paper1.WarmMerge2.W028", "PoissonReserve.Paper1.WarmMerge2.W042"]
+roots = ["PoissonReserve.Paper1.BridgeRayData.S47"]
 needs = ["ReserveBatch150"]
 
 [[lean_lib]]
 name = "ReserveBatch152"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W009", "PoissonReserve.Paper1.WarmMerge2.W052", "PoissonReserve.Paper1.WarmMerge2.W050"]
+roots = ["PoissonReserve.Paper1.AdaptiveStatesJ"]
 needs = ["ReserveBatch151"]
 
 [[lean_lib]]
 name = "ReserveBatch153"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W061", "PoissonReserve.Paper1.WarmMerge2.W043", "PoissonReserve.Paper1.WarmMerge2.W051"]
+roots = ["PoissonReserve.Paper1.WarmSound", "PoissonReserve.Paper1.TwoBlockOptimalReserve", "PoissonReserve.Paper1.BridgeFiniteRow"]
 needs = ["ReserveBatch152"]
 
 [[lean_lib]]
 name = "ReserveBatch154"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W010", "PoissonReserve.Paper1.WarmMerge2.W021", "PoissonReserve.Paper1.WarmMerge2.W022"]
+roots = ["PoissonReserve.Paper1.BridgeRayAll"]
 needs = ["ReserveBatch153"]
 
 [[lean_lib]]
 name = "ReserveBatch155"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W012", "PoissonReserve.Paper1.WarmMerge2.W035"]
+roots = ["PoissonReserve.Paper1.BridgeFiniteOne", "PoissonReserve.Paper1.TwoBlockOptimalWitness", "PoissonReserve.Paper1.WarmSplit", "PoissonReserve.Paper1.WarmMain"]
 needs = ["ReserveBatch154"]
 
 [[lean_lib]]
 name = "ReserveBatch156"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W063", "PoissonReserve.Paper1.WarmMerge2.W036"]
+roots = ["PoissonReserve.Paper1.BridgeFiniteData.F10", "PoissonReserve.Paper1.BridgeFiniteData.F09", "PoissonReserve.Paper1.BridgeFiniteData.F08", "PoissonReserve.Paper1.BridgeFiniteData.F02"]
 needs = ["ReserveBatch155"]
 
 [[lean_lib]]
 name = "ReserveBatch157"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W058", "PoissonReserve.Paper1.WarmMerge2.W008"]
+roots = ["PoissonReserve.Paper1.BridgeFiniteData.F07", "PoissonReserve.Paper1.BridgeFiniteData.F06", "PoissonReserve.Paper1.BridgeFiniteData.F05", "PoissonReserve.Paper1.BridgeFiniteData.F03"]
 needs = ["ReserveBatch156"]
 
 [[lean_lib]]
 name = "ReserveBatch158"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W056", "PoissonReserve.Paper1.WarmMerge2.W064"]
+roots = ["PoissonReserve.Paper1.BridgeFiniteData.F04", "PoissonReserve.Paper1.WarmAtlas", "PoissonReserve.Paper1.WarmChunk"]
 needs = ["ReserveBatch157"]
 
 [[lean_lib]]
 name = "ReserveBatch159"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W002"]
+roots = ["PoissonReserve.Paper1.BridgeFiniteAll"]
 needs = ["ReserveBatch158"]
 
 [[lean_lib]]
 name = "ReserveBatch160"
-roots = ["PoissonReserve.Paper1.WarmMerge2.W059", "PoissonReserve.Paper1.SectionFourFactsExample", "PoissonReserve.Paper1.WarmCombinedV", "PoissonReserve.Paper1.WarmVertexSplit"]
+roots = ["PoissonReserve.Paper1.WarmAdaptive"]
 needs = ["ReserveBatch159"]
 
 [[lean_lib]]
 name = "ReserveBatch161"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_f6914a9ffada", "PoissonReserve.Paper1.WarmData.VR.VR_512e4a161c68", "PoissonReserve.Paper1.WarmData.VR.VR_50ed36d156e5", "PoissonReserve.Paper1.WarmData.VR.VR_6e170f080350"]
+roots = ["PoissonReserve.Paper1.BridgeComplete"]
 needs = ["ReserveBatch160"]
 
 [[lean_lib]]
 name = "ReserveBatch162"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_47c3ea496d49", "PoissonReserve.Paper1.WarmData.VR.VR_dab406b34764", "PoissonReserve.Paper1.WarmData.VR.VR_52fb50807e51", "PoissonReserve.Paper1.WarmData.VR.VR_ec1224862af0"]
+roots = ["PoissonReserve.Paper1.WarmAdaptiveSplit", "PoissonReserve.Paper1.WarmCombined"]
 needs = ["ReserveBatch161"]
 
 [[lean_lib]]
 name = "ReserveBatch163"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_434e2c3c99b5", "PoissonReserve.Paper1.WarmData.VR.VR_d240f3dbe892", "PoissonReserve.Paper1.WarmData.VR.VR_128de9a3620d", "PoissonReserve.Paper1.WarmData.VR.VR_8288200a700f"]
+roots = ["PoissonReserve.Paper1.SectionFourFiniteCounts", "PoissonReserve.Paper1.WarmChunkJ", "PoissonReserve.Paper1.WarmVertex"]
 needs = ["ReserveBatch162"]
 
 [[lean_lib]]
 name = "ReserveBatch164"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_c48b813a2d52", "PoissonReserve.Paper1.WarmData.VR.VR_dbbc801a59cf", "PoissonReserve.Paper1.WarmData.VR.VR_ecb02967ac26", "PoissonReserve.Paper1.WarmData.VR.VR_a50090b9944e"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W041"]
 needs = ["ReserveBatch163"]
 
 [[lean_lib]]
 name = "ReserveBatch165"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_630b0bf2f1aa", "PoissonReserve.Paper1.WarmData.VR.VR_83fe923ec31f", "PoissonReserve.Paper1.WarmData.VR.VR_eb93e054f873", "PoissonReserve.Paper1.WarmData.VR.VR_06963a5e9b35"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W013", "PoissonReserve.Paper1.WarmMerge2.W001"]
 needs = ["ReserveBatch164"]
 
 [[lean_lib]]
 name = "ReserveBatch166"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_bc5cd8effe73", "PoissonReserve.Paper1.WarmData.VR.VR_95868b99f027", "PoissonReserve.Paper1.WarmData.VR.VR_da27d51e80ff"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W016"]
 needs = ["ReserveBatch165"]
 
 [[lean_lib]]
 name = "ReserveBatch167"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_58bc351c02f9", "PoissonReserve.Paper1.WarmData.VR.VR_2a94821b3c7c"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W045", "PoissonReserve.Paper1.WarmMerge2.W018"]
 needs = ["ReserveBatch166"]
 
 [[lean_lib]]
 name = "ReserveBatch168"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_1851162530ad"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W047"]
 needs = ["ReserveBatch167"]
 
 [[lean_lib]]
 name = "ReserveBatch169"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_21c108984c04"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W026", "PoissonReserve.Paper1.WarmMerge2.W055"]
 needs = ["ReserveBatch168"]
 
 [[lean_lib]]
 name = "ReserveBatch170"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_7a6074fcc38c"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W019"]
 needs = ["ReserveBatch169"]
 
 [[lean_lib]]
 name = "ReserveBatch171"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_b60dd7e0e8bb"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W027", "PoissonReserve.Paper1.WarmMerge2.W044"]
 needs = ["ReserveBatch170"]
 
 [[lean_lib]]
 name = "ReserveBatch172"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_b35216d03bd2"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W007"]
 needs = ["ReserveBatch171"]
 
 [[lean_lib]]
 name = "ReserveBatch173"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_5fb05be41433"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W004", "PoissonReserve.Paper1.WarmMerge2.W057"]
 needs = ["ReserveBatch172"]
 
 [[lean_lib]]
 name = "ReserveBatch174"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_90e86dc87608"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W039"]
 needs = ["ReserveBatch173"]
 
 [[lean_lib]]
 name = "ReserveBatch175"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_013183f4bec7"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W034", "PoissonReserve.Paper1.WarmMerge2.W003"]
 needs = ["ReserveBatch174"]
 
 [[lean_lib]]
 name = "ReserveBatch176"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_4ad50b0647b4"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W054"]
 needs = ["ReserveBatch175"]
 
 [[lean_lib]]
 name = "ReserveBatch177"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_a52b11389182"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W032", "PoissonReserve.Paper1.WarmMerge2.W038"]
 needs = ["ReserveBatch176"]
 
 [[lean_lib]]
 name = "ReserveBatch178"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_6b799b010780"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W062"]
 needs = ["ReserveBatch177"]
 
 [[lean_lib]]
 name = "ReserveBatch179"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_77f845069f25"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W031", "PoissonReserve.Paper1.WarmMerge2.W006"]
 needs = ["ReserveBatch178"]
 
 [[lean_lib]]
 name = "ReserveBatch180"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_1ae24ad1e58e"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W037"]
 needs = ["ReserveBatch179"]
 
 [[lean_lib]]
 name = "ReserveBatch181"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_31964c97aefb"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W015", "PoissonReserve.Paper1.WarmMerge2.W053"]
 needs = ["ReserveBatch180"]
 
 [[lean_lib]]
 name = "ReserveBatch182"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_40e6325eb62d"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W005"]
 needs = ["ReserveBatch181"]
 
 [[lean_lib]]
 name = "ReserveBatch183"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_8cb4541cff43"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W020", "PoissonReserve.Paper1.WarmMerge2.W048"]
 needs = ["ReserveBatch182"]
 
 [[lean_lib]]
 name = "ReserveBatch184"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_a38dc69a323e"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W014"]
 needs = ["ReserveBatch183"]
 
 [[lean_lib]]
 name = "ReserveBatch185"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_9e8b9f0961ce"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W017", "PoissonReserve.Paper1.WarmMerge2.W024"]
 needs = ["ReserveBatch184"]
 
 [[lean_lib]]
 name = "ReserveBatch186"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_90677a3ed9c9"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W025"]
 needs = ["ReserveBatch185"]
 
 [[lean_lib]]
 name = "ReserveBatch187"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_5c148bb41a1f"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W023", "PoissonReserve.Paper1.WarmMerge2.W030"]
 needs = ["ReserveBatch186"]
 
 [[lean_lib]]
 name = "ReserveBatch188"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_4d5c9481d780"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W060"]
 needs = ["ReserveBatch187"]
 
 [[lean_lib]]
 name = "ReserveBatch189"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_55b39087d631"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W033", "PoissonReserve.Paper1.WarmMerge2.W040"]
 needs = ["ReserveBatch188"]
 
 [[lean_lib]]
 name = "ReserveBatch190"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_c25229f49631"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W046"]
 needs = ["ReserveBatch189"]
 
 [[lean_lib]]
 name = "ReserveBatch191"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_199dde8c341d"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W000", "PoissonReserve.Paper1.WarmMerge2.W029"]
 needs = ["ReserveBatch190"]
 
 [[lean_lib]]
 name = "ReserveBatch192"
-roots = ["PoissonReserve.Paper1.WarmData.VR.VR_14873ec31275"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W011"]
 needs = ["ReserveBatch191"]
 
 [[lean_lib]]
 name = "ReserveBatch193"
-roots = ["PoissonReserve.Paper1.WarmMerge.MA01", "PoissonReserve.Paper1.WarmMerge.MA03", "PoissonReserve.Paper1.WarmMerge.MA05", "PoissonReserve.Paper1.WarmMerge.MA07"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W049", "PoissonReserve.Paper1.WarmMerge2.W028"]
 needs = ["ReserveBatch192"]
 
 [[lean_lib]]
 name = "ReserveBatch194"
-roots = ["PoissonReserve.Paper1.WarmMerge.MA02", "PoissonReserve.Paper1.WarmMerge.MA08", "PoissonReserve.Paper1.WarmMerge.MA04", "PoissonReserve.Paper1.WarmMerge.MA06"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W042"]
 needs = ["ReserveBatch193"]
 
 [[lean_lib]]
 name = "ReserveBatch195"
-roots = ["PoissonReserve.Paper1.WarmMerge.K05", "PoissonReserve.Paper1.WarmMerge.K03", "PoissonReserve.Paper1.WarmMerge.K06", "PoissonReserve.Paper1.WarmMerge.K35"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W009", "PoissonReserve.Paper1.WarmMerge2.W052"]
 needs = ["ReserveBatch194"]
 
 [[lean_lib]]
 name = "ReserveBatch196"
-roots = ["PoissonReserve.Paper1.WarmMerge.K04", "PoissonReserve.Paper1.WarmMerge.K34", "PoissonReserve.Paper1.WarmMerge.K36", "PoissonReserve.Paper1.WarmMerge.K37"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W050"]
 needs = ["ReserveBatch195"]
 
 [[lean_lib]]
 name = "ReserveBatch197"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV33", "PoissonReserve.Paper1.WarmMerge.K33", "PoissonReserve.Paper1.WarmMerge.MV16", "PoissonReserve.Paper1.WarmMerge.MV17"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W061", "PoissonReserve.Paper1.WarmMerge2.W043"]
 needs = ["ReserveBatch196"]
 
 [[lean_lib]]
 name = "ReserveBatch198"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV34", "PoissonReserve.Paper1.WarmMerge.MV18", "PoissonReserve.Paper1.WarmMerge.K38", "PoissonReserve.Paper1.WarmMerge.K10"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W051"]
 needs = ["ReserveBatch197"]
 
 [[lean_lib]]
 name = "ReserveBatch199"
-roots = ["PoissonReserve.Paper1.WarmMerge.K43", "PoissonReserve.Paper1.WarmMerge.K42", "PoissonReserve.Paper1.WarmMerge.K09"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W010", "PoissonReserve.Paper1.WarmMerge2.W021"]
 needs = ["ReserveBatch198"]
 
 [[lean_lib]]
 name = "ReserveBatch200"
-roots = ["PoissonReserve.Paper1.WarmMerge.K07", "PoissonReserve.Paper1.WarmMerge.K44", "PoissonReserve.Paper1.WarmMerge.MV04"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W022"]
 needs = ["ReserveBatch199"]
 
 [[lean_lib]]
 name = "ReserveBatch201"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV19", "PoissonReserve.Paper1.WarmMerge.K08"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W012", "PoissonReserve.Paper1.WarmMerge2.W035"]
 needs = ["ReserveBatch200"]
 
 [[lean_lib]]
 name = "ReserveBatch202"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV21", "PoissonReserve.Paper1.WarmMerge.MV08"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W063", "PoissonReserve.Paper1.WarmMerge2.W036"]
 needs = ["ReserveBatch201"]
 
 [[lean_lib]]
 name = "ReserveBatch203"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV23", "PoissonReserve.Paper1.WarmMerge.K00"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W058", "PoissonReserve.Paper1.WarmMerge2.W008"]
 needs = ["ReserveBatch202"]
 
 [[lean_lib]]
 name = "ReserveBatch204"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV07", "PoissonReserve.Paper1.WarmMerge.K01"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W056"]
 needs = ["ReserveBatch203"]
 
 [[lean_lib]]
 name = "ReserveBatch205"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV06", "PoissonReserve.Paper1.WarmMerge.MV05"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W064"]
 needs = ["ReserveBatch204"]
 
 [[lean_lib]]
 name = "ReserveBatch206"
-roots = ["PoissonReserve.Paper1.WarmMerge.K45", "PoissonReserve.Paper1.WarmMerge.MV30"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W002"]
 needs = ["ReserveBatch205"]
 
 [[lean_lib]]
 name = "ReserveBatch207"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV28", "PoissonReserve.Paper1.WarmMerge.MV20"]
+roots = ["PoissonReserve.Paper1.WarmMerge2.W059"]
 needs = ["ReserveBatch206"]
 
 [[lean_lib]]
 name = "ReserveBatch208"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV25", "PoissonReserve.Paper1.WarmMerge.MV12"]
+roots = ["PoissonReserve.Paper1.SectionFourFactsExample", "PoissonReserve.Paper1.WarmCombinedV", "PoissonReserve.Paper1.WarmVertexSplit"]
 needs = ["ReserveBatch207"]
 
 [[lean_lib]]
 name = "ReserveBatch209"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV11", "PoissonReserve.Paper1.WarmMerge.MV22"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_f6914a9ffada", "PoissonReserve.Paper1.WarmData.VR.VR_512e4a161c68"]
 needs = ["ReserveBatch208"]
 
 [[lean_lib]]
 name = "ReserveBatch210"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV31", "PoissonReserve.Paper1.WarmMerge.K13"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_50ed36d156e5", "PoissonReserve.Paper1.WarmData.VR.VR_6e170f080350"]
 needs = ["ReserveBatch209"]
 
 [[lean_lib]]
 name = "ReserveBatch211"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV03"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_47c3ea496d49", "PoissonReserve.Paper1.WarmData.VR.VR_dab406b34764"]
 needs = ["ReserveBatch210"]
 
 [[lean_lib]]
 name = "ReserveBatch212"
-roots = ["PoissonReserve.Paper1.WarmMerge.K02"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_52fb50807e51", "PoissonReserve.Paper1.WarmData.VR.VR_ec1224862af0"]
 needs = ["ReserveBatch211"]
 
 [[lean_lib]]
 name = "ReserveBatch213"
-roots = ["PoissonReserve.Paper1.WarmMerge.K31"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_434e2c3c99b5", "PoissonReserve.Paper1.WarmData.VR.VR_d240f3dbe892"]
 needs = ["ReserveBatch212"]
 
 [[lean_lib]]
 name = "ReserveBatch214"
-roots = ["PoissonReserve.Paper1.WarmMerge.K39"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_128de9a3620d", "PoissonReserve.Paper1.WarmData.VR.VR_8288200a700f"]
 needs = ["ReserveBatch213"]
 
 [[lean_lib]]
 name = "ReserveBatch215"
-roots = ["PoissonReserve.Paper1.WarmMerge.K28"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_c48b813a2d52", "PoissonReserve.Paper1.WarmData.VR.VR_dbbc801a59cf"]
 needs = ["ReserveBatch214"]
 
 [[lean_lib]]
 name = "ReserveBatch216"
-roots = ["PoissonReserve.Paper1.WarmMerge.K41"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_ecb02967ac26", "PoissonReserve.Paper1.WarmData.VR.VR_a50090b9944e"]
 needs = ["ReserveBatch215"]
 
 [[lean_lib]]
 name = "ReserveBatch217"
-roots = ["PoissonReserve.Paper1.WarmMerge.K30"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_630b0bf2f1aa", "PoissonReserve.Paper1.WarmData.VR.VR_83fe923ec31f"]
 needs = ["ReserveBatch216"]
 
 [[lean_lib]]
 name = "ReserveBatch218"
-roots = ["PoissonReserve.Paper1.WarmMerge.K27"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_eb93e054f873", "PoissonReserve.Paper1.WarmData.VR.VR_06963a5e9b35"]
 needs = ["ReserveBatch217"]
 
 [[lean_lib]]
 name = "ReserveBatch219"
-roots = ["PoissonReserve.Paper1.WarmMerge.K23"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_bc5cd8effe73", "PoissonReserve.Paper1.WarmData.VR.VR_95868b99f027"]
 needs = ["ReserveBatch218"]
 
 [[lean_lib]]
 name = "ReserveBatch220"
-roots = ["PoissonReserve.Paper1.WarmMerge.K26"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_da27d51e80ff"]
 needs = ["ReserveBatch219"]
 
 [[lean_lib]]
 name = "ReserveBatch221"
-roots = ["PoissonReserve.Paper1.WarmMerge.K24"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_58bc351c02f9", "PoissonReserve.Paper1.WarmData.VR.VR_2a94821b3c7c"]
 needs = ["ReserveBatch220"]
 
 [[lean_lib]]
 name = "ReserveBatch222"
-roots = ["PoissonReserve.Paper1.WarmMerge.K29"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_1851162530ad"]
 needs = ["ReserveBatch221"]
 
 [[lean_lib]]
 name = "ReserveBatch223"
-roots = ["PoissonReserve.Paper1.WarmMerge.K25"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_21c108984c04"]
 needs = ["ReserveBatch222"]
 
 [[lean_lib]]
 name = "ReserveBatch224"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV15"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_7a6074fcc38c"]
 needs = ["ReserveBatch223"]
 
 [[lean_lib]]
 name = "ReserveBatch225"
-roots = ["PoissonReserve.Paper1.WarmMerge.K22"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_b60dd7e0e8bb"]
 needs = ["ReserveBatch224"]
 
 [[lean_lib]]
 name = "ReserveBatch226"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV14"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_b35216d03bd2"]
 needs = ["ReserveBatch225"]
 
 [[lean_lib]]
 name = "ReserveBatch227"
-roots = ["PoissonReserve.Paper1.WarmMerge.K17"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_5fb05be41433"]
 needs = ["ReserveBatch226"]
 
 [[lean_lib]]
 name = "ReserveBatch228"
-roots = ["PoissonReserve.Paper1.WarmMerge.K18"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_90e86dc87608"]
 needs = ["ReserveBatch227"]
 
 [[lean_lib]]
 name = "ReserveBatch229"
-roots = ["PoissonReserve.Paper1.WarmMerge.K20"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_013183f4bec7"]
 needs = ["ReserveBatch228"]
 
 [[lean_lib]]
 name = "ReserveBatch230"
-roots = ["PoissonReserve.Paper1.WarmMerge.K15"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_4ad50b0647b4"]
 needs = ["ReserveBatch229"]
 
 [[lean_lib]]
 name = "ReserveBatch231"
-roots = ["PoissonReserve.Paper1.WarmMerge.K14"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_a52b11389182"]
 needs = ["ReserveBatch230"]
 
 [[lean_lib]]
 name = "ReserveBatch232"
-roots = ["PoissonReserve.Paper1.WarmMerge.K16"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_6b799b010780"]
 needs = ["ReserveBatch231"]
 
 [[lean_lib]]
 name = "ReserveBatch233"
-roots = ["PoissonReserve.Paper1.WarmMerge.K19"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_77f845069f25"]
 needs = ["ReserveBatch232"]
 
 [[lean_lib]]
 name = "ReserveBatch234"
-roots = ["PoissonReserve.Paper1.WarmMerge.K21"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_1ae24ad1e58e"]
 needs = ["ReserveBatch233"]
 
 [[lean_lib]]
 name = "ReserveBatch235"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV01"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_31964c97aefb"]
 needs = ["ReserveBatch234"]
 
 [[lean_lib]]
 name = "ReserveBatch236"
-roots = ["PoissonReserve.Paper1.WarmMerge.Pilot"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_40e6325eb62d"]
 needs = ["ReserveBatch235"]
 
 [[lean_lib]]
 name = "ReserveBatch237"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV24"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_8cb4541cff43"]
 needs = ["ReserveBatch236"]
 
 [[lean_lib]]
 name = "ReserveBatch238"
-roots = ["PoissonReserve.Paper1.WarmMerge.K40"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_a38dc69a323e"]
 needs = ["ReserveBatch237"]
 
 [[lean_lib]]
 name = "ReserveBatch239"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV32"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_9e8b9f0961ce"]
 needs = ["ReserveBatch238"]
 
 [[lean_lib]]
 name = "ReserveBatch240"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV09"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_90677a3ed9c9"]
 needs = ["ReserveBatch239"]
 
 [[lean_lib]]
 name = "ReserveBatch241"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV10"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_5c148bb41a1f"]
 needs = ["ReserveBatch240"]
 
 [[lean_lib]]
 name = "ReserveBatch242"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV29"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_4d5c9481d780"]
 needs = ["ReserveBatch241"]
 
 [[lean_lib]]
 name = "ReserveBatch243"
-roots = ["PoissonReserve.Paper1.WarmMerge.K12"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_55b39087d631"]
 needs = ["ReserveBatch242"]
 
 [[lean_lib]]
 name = "ReserveBatch244"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV26"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_c25229f49631"]
 needs = ["ReserveBatch243"]
 
 [[lean_lib]]
 name = "ReserveBatch245"
-roots = ["PoissonReserve.Paper1.WarmMerge.K11"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_199dde8c341d"]
 needs = ["ReserveBatch244"]
 
 [[lean_lib]]
 name = "ReserveBatch246"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV02"]
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_14873ec31275"]
 needs = ["ReserveBatch245"]
 
 [[lean_lib]]
 name = "ReserveBatch247"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV27"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MA01", "PoissonReserve.Paper1.WarmMerge.MA03"]
 needs = ["ReserveBatch246"]
 
 [[lean_lib]]
 name = "ReserveBatch248"
-roots = ["PoissonReserve.Paper1.WarmMerge.MV13"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MA05", "PoissonReserve.Paper1.WarmMerge.MA07"]
 needs = ["ReserveBatch247"]
 
 [[lean_lib]]
 name = "ReserveBatch249"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA03", "PoissonReserve.Paper1.WarmMerge2.WA02", "PoissonReserve.Paper1.WarmMerge2.WA64", "PoissonReserve.Paper1.WarmMerge2.WA51"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MA02", "PoissonReserve.Paper1.WarmMerge.MA08"]
 needs = ["ReserveBatch248"]
 
 [[lean_lib]]
 name = "ReserveBatch250"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA50", "PoissonReserve.Paper1.WarmMerge2.Tree", "PoissonReserve.Paper1.WarmMerge2.WA04", "PoissonReserve.Paper1.WarmMerge2.WA88"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MA04", "PoissonReserve.Paper1.WarmMerge.MA06"]
 needs = ["ReserveBatch249"]
 
 [[lean_lib]]
 name = "ReserveBatch251"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA53", "PoissonReserve.Paper1.WarmMerge2.WA52", "PoissonReserve.Paper1.WarmMerge2.WA66", "PoissonReserve.Paper1.WarmMerge2.WA26"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K05", "PoissonReserve.Paper1.WarmMerge.K03"]
 needs = ["ReserveBatch250"]
 
 [[lean_lib]]
 name = "ReserveBatch252"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA68", "PoissonReserve.Paper1.WarmMerge2.WA05", "PoissonReserve.Paper1.WarmMerge2.WA06", "PoissonReserve.Paper1.WarmMerge2.WA20"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K06", "PoissonReserve.Paper1.WarmMerge.K35"]
 needs = ["ReserveBatch251"]
 
 [[lean_lib]]
 name = "ReserveBatch253"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA81", "PoissonReserve.Paper1.WarmMerge2.WA31", "PoissonReserve.Paper1.WarmMerge2.WA87", "PoissonReserve.Paper1.WarmMerge2.WA49"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K04", "PoissonReserve.Paper1.WarmMerge.K34"]
 needs = ["ReserveBatch252"]
 
 [[lean_lib]]
 name = "ReserveBatch254"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA54", "PoissonReserve.Paper1.WarmMerge2.WA15", "PoissonReserve.Paper1.WarmMerge2.WA84", "PoissonReserve.Paper1.WarmMerge2.WA82"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K36", "PoissonReserve.Paper1.WarmMerge.K37"]
 needs = ["ReserveBatch253"]
 
 [[lean_lib]]
 name = "ReserveBatch255"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA16", "PoissonReserve.Paper1.WarmMerge2.WA35", "PoissonReserve.Paper1.WarmMerge2.WA24", "PoissonReserve.Paper1.WarmMerge2.WA38"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV33", "PoissonReserve.Paper1.WarmMerge.K33"]
 needs = ["ReserveBatch254"]
 
 [[lean_lib]]
 name = "ReserveBatch256"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA32", "PoissonReserve.Paper1.WarmMerge2.WA29", "PoissonReserve.Paper1.WarmMerge2.WA19", "PoissonReserve.Paper1.WarmMerge2.WA17"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV16", "PoissonReserve.Paper1.WarmMerge.MV17"]
 needs = ["ReserveBatch255"]
 
 [[lean_lib]]
 name = "ReserveBatch257"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA21", "PoissonReserve.Paper1.WarmMerge2.WA42", "PoissonReserve.Paper1.WarmMerge2.WA18", "PoissonReserve.Paper1.WarmMerge2.WA45"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV34", "PoissonReserve.Paper1.WarmMerge.MV18"]
 needs = ["ReserveBatch256"]
 
 [[lean_lib]]
 name = "ReserveBatch258"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA33", "PoissonReserve.Paper1.WarmMerge2.WA08", "PoissonReserve.Paper1.WarmMerge2.WA86", "PoissonReserve.Paper1.WarmMerge2.WA36"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K38", "PoissonReserve.Paper1.WarmMerge.K10"]
 needs = ["ReserveBatch257"]
 
 [[lean_lib]]
 name = "ReserveBatch259"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA22", "PoissonReserve.Paper1.WarmMerge2.WA14", "PoissonReserve.Paper1.WarmMerge2.WA67", "PoissonReserve.Paper1.WarmMerge2.WA27"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K43", "PoissonReserve.Paper1.WarmMerge.K42"]
 needs = ["ReserveBatch258"]
 
 [[lean_lib]]
 name = "ReserveBatch260"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA71", "PoissonReserve.Paper1.WarmMerge2.WA43", "PoissonReserve.Paper1.WarmMerge2.WA10", "PoissonReserve.Paper1.WarmMerge2.WA69"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K09"]
 needs = ["ReserveBatch259"]
 
 [[lean_lib]]
 name = "ReserveBatch261"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA30", "PoissonReserve.Paper1.WarmMerge2.WA65", "PoissonReserve.Paper1.WarmMerge2.WA37", "PoissonReserve.Paper1.WarmMerge2.WA46"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K07", "PoissonReserve.Paper1.WarmMerge.K44"]
 needs = ["ReserveBatch260"]
 
 [[lean_lib]]
 name = "ReserveBatch262"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA34", "PoissonReserve.Paper1.WarmMerge2.WA44", "PoissonReserve.Paper1.WarmMerge2.WA12", "PoissonReserve.Paper1.WarmMerge2.WA47"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV04"]
 needs = ["ReserveBatch261"]
 
 [[lean_lib]]
 name = "ReserveBatch263"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA63", "PoissonReserve.Paper1.WarmMerge2.WA09", "PoissonReserve.Paper1.WarmMerge2.WA13", "PoissonReserve.Paper1.WarmMerge2.WA39"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV19", "PoissonReserve.Paper1.WarmMerge.K08"]
 needs = ["ReserveBatch262"]
 
 [[lean_lib]]
 name = "ReserveBatch264"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA23", "PoissonReserve.Paper1.WarmMerge2.WA25", "PoissonReserve.Paper1.WarmMerge2.WA11", "PoissonReserve.Paper1.WarmMerge2.WA48"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV21", "PoissonReserve.Paper1.WarmMerge.MV08"]
 needs = ["ReserveBatch263"]
 
 [[lean_lib]]
 name = "ReserveBatch265"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA80", "PoissonReserve.Paper1.WarmMerge2.WA83", "PoissonReserve.Paper1.WarmMerge2.WA78", "PoissonReserve.Paper1.WarmMerge2.WA40"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV23", "PoissonReserve.Paper1.WarmMerge.K00"]
 needs = ["ReserveBatch264"]
 
 [[lean_lib]]
 name = "ReserveBatch266"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA28", "PoissonReserve.Paper1.WarmMerge2.WA75", "PoissonReserve.Paper1.WarmMerge2.WA70", "PoissonReserve.Paper1.WarmMerge2.WA72"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV07", "PoissonReserve.Paper1.WarmMerge.K01"]
 needs = ["ReserveBatch265"]
 
 [[lean_lib]]
 name = "ReserveBatch267"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA74", "PoissonReserve.Paper1.WarmMerge2.WA55", "PoissonReserve.Paper1.WarmMerge2.WA85", "PoissonReserve.Paper1.WarmMerge2.WA60"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV06", "PoissonReserve.Paper1.WarmMerge.MV05"]
 needs = ["ReserveBatch266"]
 
 [[lean_lib]]
 name = "ReserveBatch268"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA58", "PoissonReserve.Paper1.WarmMerge2.WA61", "PoissonReserve.Paper1.WarmMerge2.WA59", "PoissonReserve.Paper1.WarmMerge2.WA62"]
+roots = ["PoissonReserve.Paper1.WarmMerge.K45"]
 needs = ["ReserveBatch267"]
 
 [[lean_lib]]
 name = "ReserveBatch269"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA56", "PoissonReserve.Paper1.WarmMerge2.WA57", "PoissonReserve.Paper1.WarmMerge2.WA76", "PoissonReserve.Paper1.WarmMerge2.WA77"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV30"]
 needs = ["ReserveBatch268"]
 
 [[lean_lib]]
 name = "ReserveBatch270"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA73", "PoissonReserve.Paper1.WarmMerge2.WA79", "PoissonReserve.Paper1.WarmMerge2.WV07", "PoissonReserve.Paper1.WarmMerge2.WV03"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV28"]
 needs = ["ReserveBatch269"]
 
 [[lean_lib]]
 name = "ReserveBatch271"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WV05", "PoissonReserve.Paper1.WarmMerge2.WV06", "PoissonReserve.Paper1.WarmMerge2.WV02", "PoissonReserve.Paper1.WarmMerge2.WV04"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV20"]
 needs = ["ReserveBatch270"]
 
 [[lean_lib]]
 name = "ReserveBatch272"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA01", "PoissonReserve.Paper1.WarmMerge2.WA07"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV25"]
 needs = ["ReserveBatch271"]
 
 [[lean_lib]]
 name = "ReserveBatch273"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WA41"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV12"]
 needs = ["ReserveBatch272"]
 
 [[lean_lib]]
 name = "ReserveBatch274"
-roots = ["PoissonReserve.Paper1.WarmMerge2.WV01", "PoissonReserve.Paper1.SectionFourWarmCoverageCounts", "PoissonReserve.Paper1.WarmMerge2.Base", "PoissonReserve.Paper1.SectionFourWarmCounts"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV11"]
 needs = ["ReserveBatch273"]
 
 [[lean_lib]]
 name = "ReserveBatch275"
-roots = ["PoissonReserve.Paper1.WarmMerge2.All", "PoissonReserve.Paper1.Final2", "PoissonReserve.Paper1.Final", "PoissonReserve.Paper1.WitnessP8"]
+roots = ["PoissonReserve.Paper1.WarmMerge.MV22"]
 needs = ["ReserveBatch274"]
+
+[[lean_lib]]
+name = "ReserveBatch276"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV31"]
+needs = ["ReserveBatch275"]
+
+[[lean_lib]]
+name = "ReserveBatch277"
+roots = ["PoissonReserve.Paper1.WarmMerge.K13"]
+needs = ["ReserveBatch276"]
+
+[[lean_lib]]
+name = "ReserveBatch278"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV03"]
+needs = ["ReserveBatch277"]
+
+[[lean_lib]]
+name = "ReserveBatch279"
+roots = ["PoissonReserve.Paper1.WarmMerge.K02"]
+needs = ["ReserveBatch278"]
+
+[[lean_lib]]
+name = "ReserveBatch280"
+roots = ["PoissonReserve.Paper1.WarmMerge.K31"]
+needs = ["ReserveBatch279"]
+
+[[lean_lib]]
+name = "ReserveBatch281"
+roots = ["PoissonReserve.Paper1.WarmMerge.K39"]
+needs = ["ReserveBatch280"]
+
+[[lean_lib]]
+name = "ReserveBatch282"
+roots = ["PoissonReserve.Paper1.WarmMerge.K28"]
+needs = ["ReserveBatch281"]
+
+[[lean_lib]]
+name = "ReserveBatch283"
+roots = ["PoissonReserve.Paper1.WarmMerge.K41"]
+needs = ["ReserveBatch282"]
+
+[[lean_lib]]
+name = "ReserveBatch284"
+roots = ["PoissonReserve.Paper1.WarmMerge.K30"]
+needs = ["ReserveBatch283"]
+
+[[lean_lib]]
+name = "ReserveBatch285"
+roots = ["PoissonReserve.Paper1.WarmMerge.K27"]
+needs = ["ReserveBatch284"]
+
+[[lean_lib]]
+name = "ReserveBatch286"
+roots = ["PoissonReserve.Paper1.WarmMerge.K23"]
+needs = ["ReserveBatch285"]
+
+[[lean_lib]]
+name = "ReserveBatch287"
+roots = ["PoissonReserve.Paper1.WarmMerge.K26"]
+needs = ["ReserveBatch286"]
+
+[[lean_lib]]
+name = "ReserveBatch288"
+roots = ["PoissonReserve.Paper1.WarmMerge.K24"]
+needs = ["ReserveBatch287"]
+
+[[lean_lib]]
+name = "ReserveBatch289"
+roots = ["PoissonReserve.Paper1.WarmMerge.K29"]
+needs = ["ReserveBatch288"]
+
+[[lean_lib]]
+name = "ReserveBatch290"
+roots = ["PoissonReserve.Paper1.WarmMerge.K25"]
+needs = ["ReserveBatch289"]
+
+[[lean_lib]]
+name = "ReserveBatch291"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV15"]
+needs = ["ReserveBatch290"]
+
+[[lean_lib]]
+name = "ReserveBatch292"
+roots = ["PoissonReserve.Paper1.WarmMerge.K22"]
+needs = ["ReserveBatch291"]
+
+[[lean_lib]]
+name = "ReserveBatch293"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV14"]
+needs = ["ReserveBatch292"]
+
+[[lean_lib]]
+name = "ReserveBatch294"
+roots = ["PoissonReserve.Paper1.WarmMerge.K17"]
+needs = ["ReserveBatch293"]
+
+[[lean_lib]]
+name = "ReserveBatch295"
+roots = ["PoissonReserve.Paper1.WarmMerge.K18"]
+needs = ["ReserveBatch294"]
+
+[[lean_lib]]
+name = "ReserveBatch296"
+roots = ["PoissonReserve.Paper1.WarmMerge.K20"]
+needs = ["ReserveBatch295"]
+
+[[lean_lib]]
+name = "ReserveBatch297"
+roots = ["PoissonReserve.Paper1.WarmMerge.K15"]
+needs = ["ReserveBatch296"]
+
+[[lean_lib]]
+name = "ReserveBatch298"
+roots = ["PoissonReserve.Paper1.WarmMerge.K14"]
+needs = ["ReserveBatch297"]
+
+[[lean_lib]]
+name = "ReserveBatch299"
+roots = ["PoissonReserve.Paper1.WarmMerge.K16"]
+needs = ["ReserveBatch298"]
+
+[[lean_lib]]
+name = "ReserveBatch300"
+roots = ["PoissonReserve.Paper1.WarmMerge.K19"]
+needs = ["ReserveBatch299"]
+
+[[lean_lib]]
+name = "ReserveBatch301"
+roots = ["PoissonReserve.Paper1.WarmMerge.K21"]
+needs = ["ReserveBatch300"]
+
+[[lean_lib]]
+name = "ReserveBatch302"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV01"]
+needs = ["ReserveBatch301"]
+
+[[lean_lib]]
+name = "ReserveBatch303"
+roots = ["PoissonReserve.Paper1.WarmMerge.Pilot"]
+needs = ["ReserveBatch302"]
+
+[[lean_lib]]
+name = "ReserveBatch304"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV24"]
+needs = ["ReserveBatch303"]
+
+[[lean_lib]]
+name = "ReserveBatch305"
+roots = ["PoissonReserve.Paper1.WarmMerge.K40"]
+needs = ["ReserveBatch304"]
+
+[[lean_lib]]
+name = "ReserveBatch306"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV32"]
+needs = ["ReserveBatch305"]
+
+[[lean_lib]]
+name = "ReserveBatch307"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV09"]
+needs = ["ReserveBatch306"]
+
+[[lean_lib]]
+name = "ReserveBatch308"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV10"]
+needs = ["ReserveBatch307"]
+
+[[lean_lib]]
+name = "ReserveBatch309"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV29"]
+needs = ["ReserveBatch308"]
+
+[[lean_lib]]
+name = "ReserveBatch310"
+roots = ["PoissonReserve.Paper1.WarmMerge.K12"]
+needs = ["ReserveBatch309"]
+
+[[lean_lib]]
+name = "ReserveBatch311"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV26"]
+needs = ["ReserveBatch310"]
+
+[[lean_lib]]
+name = "ReserveBatch312"
+roots = ["PoissonReserve.Paper1.WarmMerge.K11"]
+needs = ["ReserveBatch311"]
+
+[[lean_lib]]
+name = "ReserveBatch313"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV02"]
+needs = ["ReserveBatch312"]
+
+[[lean_lib]]
+name = "ReserveBatch314"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV27"]
+needs = ["ReserveBatch313"]
+
+[[lean_lib]]
+name = "ReserveBatch315"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV13"]
+needs = ["ReserveBatch314"]
+
+[[lean_lib]]
+name = "ReserveBatch316"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA03", "PoissonReserve.Paper1.WarmMerge2.WA02"]
+needs = ["ReserveBatch315"]
+
+[[lean_lib]]
+name = "ReserveBatch317"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA64", "PoissonReserve.Paper1.WarmMerge2.WA51"]
+needs = ["ReserveBatch316"]
+
+[[lean_lib]]
+name = "ReserveBatch318"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA50", "PoissonReserve.Paper1.WarmMerge2.Tree"]
+needs = ["ReserveBatch317"]
+
+[[lean_lib]]
+name = "ReserveBatch319"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA04", "PoissonReserve.Paper1.WarmMerge2.WA88"]
+needs = ["ReserveBatch318"]
+
+[[lean_lib]]
+name = "ReserveBatch320"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA53", "PoissonReserve.Paper1.WarmMerge2.WA52"]
+needs = ["ReserveBatch319"]
+
+[[lean_lib]]
+name = "ReserveBatch321"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA66", "PoissonReserve.Paper1.WarmMerge2.WA26"]
+needs = ["ReserveBatch320"]
+
+[[lean_lib]]
+name = "ReserveBatch322"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA68", "PoissonReserve.Paper1.WarmMerge2.WA05"]
+needs = ["ReserveBatch321"]
+
+[[lean_lib]]
+name = "ReserveBatch323"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA06", "PoissonReserve.Paper1.WarmMerge2.WA20"]
+needs = ["ReserveBatch322"]
+
+[[lean_lib]]
+name = "ReserveBatch324"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA81", "PoissonReserve.Paper1.WarmMerge2.WA31"]
+needs = ["ReserveBatch323"]
+
+[[lean_lib]]
+name = "ReserveBatch325"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA87", "PoissonReserve.Paper1.WarmMerge2.WA49"]
+needs = ["ReserveBatch324"]
+
+[[lean_lib]]
+name = "ReserveBatch326"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA54", "PoissonReserve.Paper1.WarmMerge2.WA15"]
+needs = ["ReserveBatch325"]
+
+[[lean_lib]]
+name = "ReserveBatch327"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA84", "PoissonReserve.Paper1.WarmMerge2.WA82"]
+needs = ["ReserveBatch326"]
+
+[[lean_lib]]
+name = "ReserveBatch328"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA16", "PoissonReserve.Paper1.WarmMerge2.WA35"]
+needs = ["ReserveBatch327"]
+
+[[lean_lib]]
+name = "ReserveBatch329"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA24", "PoissonReserve.Paper1.WarmMerge2.WA38"]
+needs = ["ReserveBatch328"]
+
+[[lean_lib]]
+name = "ReserveBatch330"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA32", "PoissonReserve.Paper1.WarmMerge2.WA29"]
+needs = ["ReserveBatch329"]
+
+[[lean_lib]]
+name = "ReserveBatch331"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA19", "PoissonReserve.Paper1.WarmMerge2.WA17"]
+needs = ["ReserveBatch330"]
+
+[[lean_lib]]
+name = "ReserveBatch332"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA21", "PoissonReserve.Paper1.WarmMerge2.WA42"]
+needs = ["ReserveBatch331"]
+
+[[lean_lib]]
+name = "ReserveBatch333"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA18", "PoissonReserve.Paper1.WarmMerge2.WA45"]
+needs = ["ReserveBatch332"]
+
+[[lean_lib]]
+name = "ReserveBatch334"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA33", "PoissonReserve.Paper1.WarmMerge2.WA08"]
+needs = ["ReserveBatch333"]
+
+[[lean_lib]]
+name = "ReserveBatch335"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA86", "PoissonReserve.Paper1.WarmMerge2.WA36"]
+needs = ["ReserveBatch334"]
+
+[[lean_lib]]
+name = "ReserveBatch336"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA22", "PoissonReserve.Paper1.WarmMerge2.WA14"]
+needs = ["ReserveBatch335"]
+
+[[lean_lib]]
+name = "ReserveBatch337"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA67", "PoissonReserve.Paper1.WarmMerge2.WA27"]
+needs = ["ReserveBatch336"]
+
+[[lean_lib]]
+name = "ReserveBatch338"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA71", "PoissonReserve.Paper1.WarmMerge2.WA43"]
+needs = ["ReserveBatch337"]
+
+[[lean_lib]]
+name = "ReserveBatch339"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA10", "PoissonReserve.Paper1.WarmMerge2.WA69"]
+needs = ["ReserveBatch338"]
+
+[[lean_lib]]
+name = "ReserveBatch340"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA30", "PoissonReserve.Paper1.WarmMerge2.WA65"]
+needs = ["ReserveBatch339"]
+
+[[lean_lib]]
+name = "ReserveBatch341"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA37", "PoissonReserve.Paper1.WarmMerge2.WA46"]
+needs = ["ReserveBatch340"]
+
+[[lean_lib]]
+name = "ReserveBatch342"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA34", "PoissonReserve.Paper1.WarmMerge2.WA44"]
+needs = ["ReserveBatch341"]
+
+[[lean_lib]]
+name = "ReserveBatch343"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA12", "PoissonReserve.Paper1.WarmMerge2.WA47"]
+needs = ["ReserveBatch342"]
+
+[[lean_lib]]
+name = "ReserveBatch344"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA63", "PoissonReserve.Paper1.WarmMerge2.WA09"]
+needs = ["ReserveBatch343"]
+
+[[lean_lib]]
+name = "ReserveBatch345"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA13", "PoissonReserve.Paper1.WarmMerge2.WA39"]
+needs = ["ReserveBatch344"]
+
+[[lean_lib]]
+name = "ReserveBatch346"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA23", "PoissonReserve.Paper1.WarmMerge2.WA25"]
+needs = ["ReserveBatch345"]
+
+[[lean_lib]]
+name = "ReserveBatch347"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA11", "PoissonReserve.Paper1.WarmMerge2.WA48"]
+needs = ["ReserveBatch346"]
+
+[[lean_lib]]
+name = "ReserveBatch348"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA80", "PoissonReserve.Paper1.WarmMerge2.WA83"]
+needs = ["ReserveBatch347"]
+
+[[lean_lib]]
+name = "ReserveBatch349"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA78", "PoissonReserve.Paper1.WarmMerge2.WA40"]
+needs = ["ReserveBatch348"]
+
+[[lean_lib]]
+name = "ReserveBatch350"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA28", "PoissonReserve.Paper1.WarmMerge2.WA75"]
+needs = ["ReserveBatch349"]
+
+[[lean_lib]]
+name = "ReserveBatch351"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA70", "PoissonReserve.Paper1.WarmMerge2.WA72"]
+needs = ["ReserveBatch350"]
+
+[[lean_lib]]
+name = "ReserveBatch352"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA74", "PoissonReserve.Paper1.WarmMerge2.WA55"]
+needs = ["ReserveBatch351"]
+
+[[lean_lib]]
+name = "ReserveBatch353"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA85", "PoissonReserve.Paper1.WarmMerge2.WA60"]
+needs = ["ReserveBatch352"]
+
+[[lean_lib]]
+name = "ReserveBatch354"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA58", "PoissonReserve.Paper1.WarmMerge2.WA61"]
+needs = ["ReserveBatch353"]
+
+[[lean_lib]]
+name = "ReserveBatch355"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA59", "PoissonReserve.Paper1.WarmMerge2.WA62"]
+needs = ["ReserveBatch354"]
+
+[[lean_lib]]
+name = "ReserveBatch356"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA56", "PoissonReserve.Paper1.WarmMerge2.WA57"]
+needs = ["ReserveBatch355"]
+
+[[lean_lib]]
+name = "ReserveBatch357"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA76", "PoissonReserve.Paper1.WarmMerge2.WA77"]
+needs = ["ReserveBatch356"]
+
+[[lean_lib]]
+name = "ReserveBatch358"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA73", "PoissonReserve.Paper1.WarmMerge2.WA79"]
+needs = ["ReserveBatch357"]
+
+[[lean_lib]]
+name = "ReserveBatch359"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WV07", "PoissonReserve.Paper1.WarmMerge2.WV03"]
+needs = ["ReserveBatch358"]
+
+[[lean_lib]]
+name = "ReserveBatch360"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WV05", "PoissonReserve.Paper1.WarmMerge2.WV06"]
+needs = ["ReserveBatch359"]
+
+[[lean_lib]]
+name = "ReserveBatch361"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WV02", "PoissonReserve.Paper1.WarmMerge2.WV04"]
+needs = ["ReserveBatch360"]
+
+[[lean_lib]]
+name = "ReserveBatch362"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA01"]
+needs = ["ReserveBatch361"]
+
+[[lean_lib]]
+name = "ReserveBatch363"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA07"]
+needs = ["ReserveBatch362"]
+
+[[lean_lib]]
+name = "ReserveBatch364"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA41"]
+needs = ["ReserveBatch363"]
+
+[[lean_lib]]
+name = "ReserveBatch365"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WV01"]
+needs = ["ReserveBatch364"]
+
+[[lean_lib]]
+name = "ReserveBatch366"
+roots = ["PoissonReserve.Paper1.SectionFourWarmCoverageCounts"]
+needs = ["ReserveBatch365"]
+
+[[lean_lib]]
+name = "ReserveBatch367"
+roots = ["PoissonReserve.Paper1.WarmMerge2.Base"]
+needs = ["ReserveBatch366"]
+
+[[lean_lib]]
+name = "ReserveBatch368"
+roots = ["PoissonReserve.Paper1.SectionFourWarmCounts"]
+needs = ["ReserveBatch367"]
+
+[[lean_lib]]
+name = "ReserveBatch369"
+roots = ["PoissonReserve.Paper1.WarmMerge2.All"]
+needs = ["ReserveBatch368"]
+
+[[lean_lib]]
+name = "ReserveBatch370"
+roots = ["PoissonReserve.Paper1.Final2"]
+needs = ["ReserveBatch369"]
+
+[[lean_lib]]
+name = "ReserveBatch371"
+roots = ["PoissonReserve.Paper1.Final", "PoissonReserve.Paper1.WitnessP8"]
+needs = ["ReserveBatch370"]
 
 [[lean_lib]]
 name = "PoissonReserve"
 roots = ["PoissonReserve.Paper1.ExamplesP10P12", "PoissonReserve.Paper1.ExamplesCycle", "PoissonReserve.Paper1.CompleteP8Univ"]
-needs = ["ReserveBatch275"]
+needs = ["ReserveBatch371"]
 
 [[lean_lib]]
 name = "PoissonReserveChallenge"

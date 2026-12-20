@@ -6,7 +6,7 @@ public import PoissonReserve.Paper1.WarmMerge2.Tree
 
 namespace PoissonReserve.Paper1.SectionFour
 
-private def coverageCounts : CovTree → ℕ × ℕ
+def coverageCounts : CovTree → ℕ × ℕ
   | .leaf _ => (1, 0)
   | .empty => (0, 1)
   | .split _ _ left right =>
@@ -16,7 +16,7 @@ private def coverageCounts : CovTree → ℕ × ℕ
 
 theorem warmTreeCounts : coverageCounts WarmMerge2.warmTree2 = (1698, 0) := by decide +kernel
 
-private def leafIndices : CovTree → List ℕ
+def leafIndices : CovTree → List ℕ
   | .leaf i => [i]
   | .empty => []
   | .split _ _ left right => leafIndices left ++ leafIndices right

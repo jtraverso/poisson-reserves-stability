@@ -30,7 +30,7 @@ structure CheckedBridgeRow where
   intervals : List (ℚ × ℚ × ℕ)
   checked : ∃ ws cs routes, finRowOk key.1 key.2.2 key.2.1 ws cs routes intervals = true
 
-private def checkedBridgeRow {s d j : ℕ} {ws cs : List (List (List ℕ))}
+def checkedBridgeRow {s d j : ℕ} {ws cs : List (List (List ℕ))}
     {routes : List (ℕ × ℕ × ℕ)} {pieces : List (ℚ × ℚ × ℕ)}
     (h : finRowOk s d j ws cs routes pieces = true) : CheckedBridgeRow :=
   ⟨(s, j, d), pieces, ⟨ws, cs, routes, h⟩⟩
