@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Algebra.Monoid
