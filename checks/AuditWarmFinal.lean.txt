@@ -1,0 +1,25 @@
+import PoissonReserve.Paper1.Final2
+import PoissonReserve.Paper1.SectionFourWarmCounts
+import PoissonReserve.Paper1.SectionFourFactsExample
+import PoissonReserve.Paper1.SectionFourFiniteCounts
+
+open PoissonReserve.Paper1
+
+#print axioms paper1_main2
+#print axioms WarmMerge2.warm_obligation2
+#print axioms WarmMerge2.warmTree2_ok
+#print axioms SectionFour.warmRecordCount
+#print axioms SectionFour.warmCreditCount
+#print axioms SectionFour.adaptiveRecordCount
+#print axioms SectionFour.vertexRecordCount
+#print axioms SectionFour.vertexProfileCount
+#print axioms SectionFour.vertexProfilesWithJumps
+#print axioms SectionFour.vertexPriceJumpCount
+#print axioms SectionFour.warmBoxCount
+#print axioms SectionFour.warmTreeCounts
+#print axioms SectionFour.warmTreeUsedRecords
+#print axioms SectionFour.exRec_cells
+#print axioms SectionFour.rayData_total
+#print axioms SectionFour.finList_length
+#print axioms SectionFour.rootTab_length
+#print axioms SectionFour.finiteBridgeRows_interval_count

@@ -1,0 +1,17 @@
+'PoissonReserve.Paper1.rescue_same_pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.redirection_same_pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.private_pair_integrands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.shared_pair_integrands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.mixed_pair_integrands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rank_four_quadratic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rescue27_exact_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.redirection27_exact_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.optimalWitness_rescue_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rescue27_le_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.twoBlockOptimalReserve_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.finiteBridgeRows_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.finiteBridgeRows_interval_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.SectionFour.warmTreeCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.exists_network_48_192' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+name: Palomar full preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Twelve lowercase alphanumeric characters
+        required: true
+        type: string
+      authorization_relationship:
+        description: Palomar authorization relationship for this submission
+        required: true
+        type: string
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"comparator_config_path":"comparator.json","authorization_relationship":{0}}}', toJSON(inputs.authorization_relationship)) }}
