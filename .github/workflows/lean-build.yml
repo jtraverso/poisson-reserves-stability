@@ -1,0 +1,60 @@
+name: Lean build and memory report
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Make room for the Mathlib cache on the hosted runner
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+      - name: Install elan
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install pinned toolchain and dependencies
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json
+      - name: Compile solution and sample Lean memory
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            while sleep 30; do
+              date -u
+              free -m | head -2
+              ps -C lean -o rss=,args= --sort=-rss | awk '{for(i=2;i<=NF;i++) if ($i ~ /\.lean$/) {print $1 " KiB " $i; break}}' | head -12 || true
+            done
+          ) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          lake build PoissonReserveSolution 2>&1 | tee "$RUNNER_TEMP/build.log" | grep --line-buffered -E 'Built |Building |error:|failed|Killed|exited|completed successfully'
+      - name: Report first errors and completed modules
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/build.log" ]; then
+            grep -m 24 'error:' "$RUNNER_TEMP/build.log" || true
+            find .lake/build/lib/lean -name '*.olean' | wc -l
+            tail -40 "$RUNNER_TEMP/build.log"
+          fi
+      - name: Check axioms for all compared declarations
+        run: lake env lean checks/ComparedAxioms.lean.txt

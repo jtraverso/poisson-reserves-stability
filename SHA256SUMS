@@ -1,3 +1,4 @@
+095959dac75773ca444fa928fe642995881221a9de66a0f0c32e0887f495bd5e  .github/workflows/lean-build.yml
 9b09064a24cf103b61dc5ade295b1dc494ca3afab225ffd743960e9ebe5519dd  .github/workflows/palomar-preflight.yml
 5375c2c5e323f40c0031aa8c82f66bb9197214001039e6a8c9ff2a5eb3aa24a9  .gitignore
 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE
