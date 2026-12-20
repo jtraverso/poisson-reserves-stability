@@ -1,6 +1,7 @@
 name = "poissonReserve"
 version = "0.1.0"
 requiresModuleSystem = true
+moreLeanArgs = ["-j1"]
 defaultTargets = ["PoissonReserve", "PoissonReserveChallenge", "PoissonReserveSolution"]
 
 [[require]]
@@ -15,9 +16,1388 @@ name = "poisson_matching"
 git = "https://github.com/jtraverso/poisson-matchings.git"
 rev = "22d24d9d7cb1bf958e27960e29a49b83fd3ca444"
 
+# The independent certificates can otherwise exhaust memory when Lake builds them
+# concurrently. Each library has at most four root modules. Its needs entry waits
+# for the previous group, without changing any Lean imports or theorem statements.
+
+[[lean_lib]]
+name = "ReserveBatch001"
+roots = ["PoissonReserve.Paper1.QLit", "PoissonReserve.Paper1.TwoBanksTableQ", "PoissonReserve.Paper1.BridgeRound", "PoissonReserve.Paper1.TangentCells"]
+
+[[lean_lib]]
+name = "ReserveBatch002"
+roots = ["PoissonReserve.Paper1.Bernstein", "PoissonReserve.Core", "PoissonReserve.Paper1.NeumannReserve", "PoissonReserve.Paper1.QuadChecker"]
+needs = ["ReserveBatch001"]
+
+[[lean_lib]]
+name = "ReserveBatch003"
+roots = ["PoissonReserve.Paper1.TwoBanksTable48Q", "PoissonReserve.Paper1.StepIntegral", "PoissonReserve.Polynomial", "PoissonReserve.Paper1.LocalChecker"]
+needs = ["ReserveBatch002"]
+
+[[lean_lib]]
+name = "ReserveBatch004"
+roots = ["PoissonReserve.Paper1.Gamma2Local", "PoissonReserve.Paper1.StepFun", "PoissonReserve.Paper1.Gamma2Form", "PoissonReserve.Paper1.LocalCatalogue"]
+needs = ["ReserveBatch003"]
+
+[[lean_lib]]
+name = "ReserveBatch005"
+roots = ["PoissonReserve.FiniteLaw", "PoissonReserve.Paper1.BridgeRayCheck", "PoissonReserve.Paper1.LocalUse", "PoissonReserve.Paper1.LocalSound"]
+needs = ["ReserveBatch004"]
+
+[[lean_lib]]
+name = "ReserveBatch006"
+roots = ["PoissonReserve.Paper1.Gamma2Assembly", "PoissonReserve.FinitePosterior", "PoissonReserve.BankScalar", "PoissonReserve.BinomialParameterMonotonicity"]
+needs = ["ReserveBatch005"]
+
+[[lean_lib]]
+name = "ReserveBatch007"
+roots = ["PoissonReserve.ObservedRestartKernel", "PoissonReserve.OddProductPower", "PoissonReserve.ConcreteBank", "PoissonReserve.Paper1.Gamma2Bound"]
+needs = ["ReserveBatch006"]
+
+[[lean_lib]]
+name = "ReserveBatch008"
+roots = ["PoissonReserve.ReserveSpending", "PoissonReserve.Maclaurin", "PoissonReserve.Paper1.BridgePrices.Root00", "PoissonReserve.Paper1.BridgePrices.Root02"]
+needs = ["ReserveBatch007"]
+
+[[lean_lib]]
+name = "ReserveBatch009"
+roots = ["PoissonReserve.Paper1.BridgePrices.Root08", "PoissonReserve.Paper1.BridgePrices.Root07", "PoissonReserve.Paper1.BridgePrices.Root01", "PoissonReserve.Paper1.BridgePrices.Root04"]
+needs = ["ReserveBatch008"]
+
+[[lean_lib]]
+name = "ReserveBatch010"
+roots = ["PoissonReserve.Paper1.BridgePrices.Root06", "PoissonReserve.Paper1.BridgePrices.Root05", "PoissonReserve.Paper1.BridgePrices.Root03", "PoissonReserve.Paper1.BridgePrices.Root11"]
+needs = ["ReserveBatch009"]
+
+[[lean_lib]]
+name = "ReserveBatch011"
+roots = ["PoissonReserve.Paper1.BridgePrices.Root09", "PoissonReserve.Paper1.BridgePrices.Root17", "PoissonReserve.Paper1.BridgePrices.Root14", "PoissonReserve.Paper1.BridgePrices.Root10"]
+needs = ["ReserveBatch010"]
+
+[[lean_lib]]
+name = "ReserveBatch012"
+roots = ["PoissonReserve.Paper1.BridgePrices.Root16", "PoissonReserve.Paper1.BridgePrices.Root13", "PoissonReserve.Paper1.BridgePrices.Root15", "PoissonReserve.Paper1.BridgePrices.Root12"]
+needs = ["ReserveBatch011"]
+
+[[lean_lib]]
+name = "ReserveBatch013"
+roots = ["PoissonReserve.Paper1.Prices.TableOne", "PoissonReserve.Paper1.Prices.TableT95", "PoissonReserve.Paper1.Prices.TableT98", "PoissonReserve.Paper1.Prices.TableT97"]
+needs = ["ReserveBatch012"]
+
+[[lean_lib]]
+name = "ReserveBatch014"
+roots = ["PoissonReserve.RescueBankInflation", "PoissonReserve.FiniteSymmetryAveraging", "PoissonReserve.BankMaclaurin", "PoissonReserve.Paper1.Interface"]
+needs = ["ReserveBatch013"]
+
+[[lean_lib]]
+name = "ReserveBatch015"
+roots = ["PoissonReserve.ProfileOptimization", "PoissonReserve.Paper1.Prices.Rows23", "PoissonReserve.Paper1.Prices.Rows04", "PoissonReserve.Paper1.Prices.Rows18"]
+needs = ["ReserveBatch014"]
+
+[[lean_lib]]
+name = "ReserveBatch016"
+roots = ["PoissonReserve.Paper1.Prices.Rows13", "PoissonReserve.Paper1.Prices.Rows09", "PoissonReserve.Paper1.Prices.Rows14", "PoissonReserve.Paper1.Prices.Rows15"]
+needs = ["ReserveBatch015"]
+
+[[lean_lib]]
+name = "ReserveBatch017"
+roots = ["PoissonReserve.Paper1.Prices.Rows22", "PoissonReserve.Paper1.Prices.Rows03", "PoissonReserve.Paper1.Prices.Rows21", "PoissonReserve.Paper1.Prices.Rows02"]
+needs = ["ReserveBatch016"]
+
+[[lean_lib]]
+name = "ReserveBatch018"
+roots = ["PoissonReserve.Paper1.Prices.Rows08", "PoissonReserve.Paper1.Prices.Rows24", "PoissonReserve.Paper1.Prices.Rows25", "PoissonReserve.Paper1.Prices.Rows17"]
+needs = ["ReserveBatch017"]
+
+[[lean_lib]]
+name = "ReserveBatch019"
+roots = ["PoissonReserve.Paper1.Prices.Rows26", "PoissonReserve.Paper1.Prices.Rows28", "PoissonReserve.Paper1.Prices.Rows05", "PoissonReserve.Paper1.Prices.Rows29"]
+needs = ["ReserveBatch018"]
+
+[[lean_lib]]
+name = "ReserveBatch020"
+roots = ["PoissonReserve.Paper1.Prices.Rows27", "PoissonReserve.Paper1.Prices.Rows00", "PoissonReserve.Paper1.Prices.Rows01", "PoissonReserve.Paper1.Prices.Rows06"]
+needs = ["ReserveBatch019"]
+
+[[lean_lib]]
+name = "ReserveBatch021"
+roots = ["PoissonReserve.Paper1.Prices.Rows12", "PoissonReserve.Paper1.Prices.Rows19", "PoissonReserve.Paper1.Prices.Rows16", "PoissonReserve.Paper1.Prices.Rows07"]
+needs = ["ReserveBatch020"]
+
+[[lean_lib]]
+name = "ReserveBatch022"
+roots = ["PoissonReserve.Paper1.Prices.Rows10", "PoissonReserve.Paper1.Prices.Rows20", "PoissonReserve.Paper1.Prices.Rows11", "PoissonReserve.CoefficientContraction"]
+needs = ["ReserveBatch021"]
+
+[[lean_lib]]
+name = "ReserveBatch023"
+roots = ["PoissonReserve.UniformBank", "PoissonReserve.RedirectionOptimization", "PoissonReserve.Paper1.TwoBanksCount", "PoissonReserve.Paper1.Composition"]
+needs = ["ReserveBatch022"]
+
+[[lean_lib]]
+name = "ReserveBatch024"
+roots = ["PoissonReserve.Paper1.Prices.Lines", "PoissonReserve.SmallProfileAlgebra", "PoissonReserve.ProfileSpendingSquared", "PoissonReserve.Paper1.Stages"]
+needs = ["ReserveBatch023"]
+
+[[lean_lib]]
+name = "ReserveBatch025"
+roots = ["PoissonReserve.RescueTransferPolynomials", "PoissonReserve.CoefficientArrays", "PoissonReserve.ConcreteBankInclusions", "PoissonReserve.Paper1.TwoBanksLaw"]
+needs = ["ReserveBatch024"]
+
+[[lean_lib]]
+name = "ReserveBatch026"
+roots = ["PoissonReserve.ConditionalCurvature", "PoissonReserve.RescueScalarDefinitions", "PoissonReserve.ConditionalPatterns", "PoissonReserve.ReverseCauchy"]
+needs = ["ReserveBatch025"]
+
+[[lean_lib]]
+name = "ReserveBatch027"
+roots = ["PoissonReserve.Paper1.ComposedTails", "PoissonReserve.SmallCoefficientBounds", "PoissonReserve.CubicSpectral", "PoissonReserve.MarkedCompletionDensity"]
+needs = ["ReserveBatch026"]
+
+[[lean_lib]]
+name = "ReserveBatch028"
+roots = ["PoissonReserve.Paper1.ContractionPrinciple", "PoissonReserve.Paper1.TwoBanksUniform", "PoissonReserve.Paper1.Examples", "PoissonReserve.RescuePathAlgebra"]
+needs = ["ReserveBatch027"]
+
+[[lean_lib]]
+name = "ReserveBatch029"
+roots = ["PoissonReserve.RescueInfiniteTransfer", "PoissonReserve.RescueRowProcess", "PoissonReserve.CubicBoundary", "PoissonReserve.BankMixedMoments"]
+needs = ["ReserveBatch028"]
+
+[[lean_lib]]
+name = "ReserveBatch030"
+roots = ["PoissonReserve.ConditionalRatios", "PoissonReserve.MatrixRestriction", "PoissonReserve.CubicMatrixBridge", "PoissonReserve.ConditionalArrayHessian"]
+needs = ["ReserveBatch029"]
+
+[[lean_lib]]
+name = "ReserveBatch031"
+roots = ["PoissonReserve.Paper1.CapacityStep", "PoissonReserve.RepairTransferPolynomials", "PoissonReserve.Paper1.TwoBanksAdaptive", "PoissonReserve.RescueArchitectureRow"]
+needs = ["ReserveBatch030"]
+
+[[lean_lib]]
+name = "ReserveBatch032"
+roots = ["PoissonReserve.RescueParameterBounds", "PoissonReserve.ArrayHessianCoefficients", "PoissonReserve.OptimizedCurvature", "PoissonReserve.Paper1.TwoBanksTable"]
+needs = ["ReserveBatch031"]
+
+[[lean_lib]]
+name = "ReserveBatch033"
+roots = ["PoissonReserve.ConditionalBlockFactors", "PoissonReserve.SpectralFamily", "PoissonReserve.PositiveBankPolynomial", "PoissonReserve.ReadTwoCauchy"]
+needs = ["ReserveBatch032"]
+
+[[lean_lib]]
+name = "ReserveBatch034"
+roots = ["PoissonReserve.ArrayCubicRestriction", "PoissonReserve.Paper1.CreditContraction", "PoissonReserve.BankAvoidanceAlgebra", "PoissonReserve.CompatibleIncidence"]
+needs = ["ReserveBatch033"]
+
+[[lean_lib]]
+name = "ReserveBatch035"
+roots = ["PoissonReserve.Paper1.TwoBanksTwoLevel", "PoissonReserve.RescueFiniteDefinitions", "PoissonReserve.Paper1.ExamplesNumeric", "PoissonReserve.RescueFiniteScalar1"]
+needs = ["ReserveBatch034"]
+
+[[lean_lib]]
+name = "ReserveBatch036"
+roots = ["PoissonReserve.RescueFiniteScalar2", "PoissonReserve.RescueFiniteScalar3", "PoissonReserve.RescueFiniteScalar4", "PoissonReserve.RescueFiniteScalar5"]
+needs = ["ReserveBatch035"]
+
+[[lean_lib]]
+name = "ReserveBatch037"
+roots = ["PoissonReserve.RescueFiniteScalar6", "PoissonReserve.RescueFiniteScalar7", "PoissonReserve.RescueFiniteScalar8", "PoissonReserve.RescueFiniteScalar9"]
+needs = ["ReserveBatch036"]
+
+[[lean_lib]]
+name = "ReserveBatch038"
+roots = ["PoissonReserve.RescueFiniteScalar10", "PoissonReserve.RescueFiniteScalar11", "PoissonReserve.RescueFiniteScalar12", "PoissonReserve.RescueFiniteScalar13"]
+needs = ["ReserveBatch037"]
+
+[[lean_lib]]
+name = "ReserveBatch039"
+roots = ["PoissonReserve.RescueFiniteScalar14", "PoissonReserve.RescueFiniteCoverage", "PoissonReserve.CubicSignature", "PoissonReserve.RescuePhysicalBudget"]
+needs = ["ReserveBatch038"]
+
+[[lean_lib]]
+name = "ReserveBatch040"
+roots = ["PoissonReserve.Paper1.ReserveBridge", "PoissonReserve.RescueTimeBounds", "PoissonReserve.BankMixedAvoidance", "PoissonReserve.RepairScalarDefinitions"]
+needs = ["ReserveBatch039"]
+
+[[lean_lib]]
+name = "ReserveBatch041"
+roots = ["PoissonReserve.Paper1.CreditSchedule", "PoissonReserve.ReadTwoFinner", "PoissonReserve.BankAvoidanceBounds", "PoissonReserve.RedirectionLaw"]
+needs = ["ReserveBatch040"]
+
+[[lean_lib]]
+name = "ReserveBatch042"
+roots = ["PoissonReserve.Paper1.GateBankAlgebra", "PoissonReserve.Paper1.AdaptiveCredit", "PoissonReserve.RescueFiniteScalar", "PoissonReserve.CubicLocalGlobal"]
+needs = ["ReserveBatch041"]
+
+[[lean_lib]]
+name = "ReserveBatch043"
+roots = ["PoissonReserve.CoordinateEvents", "PoissonReserve.RescueClocks", "PoissonReserve.RepairTimeBounds", "PoissonReserve.ReadTwoArbitrary"]
+needs = ["ReserveBatch042"]
+
+[[lean_lib]]
+name = "ReserveBatch044"
+roots = ["PoissonReserve.RescueCoarsePath", "PoissonReserve.OddBankGeometric", "PoissonReserve.RedirectionNetwork", "PoissonReserve.ConcreteCompletionPosterior"]
+needs = ["ReserveBatch043"]
+
+[[lean_lib]]
+name = "ReserveBatch045"
+roots = ["PoissonReserve.Paper1.AdaptiveSpend", "PoissonReserve.Paper1.CreditBudget", "PoissonReserve.Paper1.AdaptiveJoint", "PoissonReserve.BankTriggerBounds"]
+needs = ["ReserveBatch044"]
+
+[[lean_lib]]
+name = "ReserveBatch046"
+roots = ["PoissonReserve.IndependentMoments", "PoissonReserve.RescueFiniteReal", "PoissonReserve.RescueNormalizedCost", "PoissonReserve.CubicContraction"]
+needs = ["ReserveBatch045"]
+
+[[lean_lib]]
+name = "ReserveBatch047"
+roots = ["PoissonReserve.RescueRowAverages", "PoissonReserve.MarkedBankInclusions", "PoissonReserve.RescueRequirements", "PoissonReserve.ProductClockCoupling"]
+needs = ["ReserveBatch046"]
+
+[[lean_lib]]
+name = "ReserveBatch048"
+roots = ["PoissonReserve.RescueGateIncidence", "PoissonReserve.RedirectionFactorization", "PoissonReserve.Paper1.CreditBonus", "PoissonReserve.RescueRequirementAverages"]
+needs = ["ReserveBatch047"]
+
+[[lean_lib]]
+name = "ReserveBatch049"
+roots = ["PoissonReserve.CoordinateProducts", "PoissonReserve.RescueTiltedTime", "PoissonReserve.MarkedAvoidanceDomination", "PoissonReserve.RescueScalarSpending"]
+needs = ["ReserveBatch048"]
+
+[[lean_lib]]
+name = "ReserveBatch050"
+roots = ["PoissonReserve.ArrayCurvatureProfile", "PoissonReserve.MarkedBankMarginals", "PoissonReserve.RescueGateMoments", "PoissonReserve.Paper1.WeightedSchedule"]
+needs = ["ReserveBatch049"]
+
+[[lean_lib]]
+name = "ReserveBatch051"
+roots = ["PoissonReserve.Paper1.AdaptiveBudget", "PoissonReserve.Paper1.GateTilt", "PoissonReserve.GlobalConditionalBudget", "PoissonReserve.InclusionCoefficientComparison"]
+needs = ["ReserveBatch050"]
+
+[[lean_lib]]
+name = "ReserveBatch052"
+roots = ["PoissonReserve.RequirementBankPolynomial", "PoissonReserve.SubsetTransformAverages", "PoissonReserve.SymmetryProductDomination", "PoissonReserve.AuxiliaryBitAverages"]
+needs = ["ReserveBatch051"]
+
+[[lean_lib]]
+name = "ReserveBatch053"
+roots = ["PoissonReserve.RequirementPolynomial", "PoissonReserve.RescueAllScalar", "PoissonReserve.ConditionalInteractionBound", "PoissonReserve.ArrayCurvatureAdapter"]
+needs = ["ReserveBatch052"]
+
+[[lean_lib]]
+name = "ReserveBatch054"
+roots = ["PoissonReserve.RescueGateComparison", "PoissonReserve.Paper1.GateBankBound", "PoissonReserve.Paper1.BonusIntegral", "PoissonReserve.Paper1.LocalToGlobal"]
+needs = ["ReserveBatch053"]
+
+[[lean_lib]]
+name = "ReserveBatch055"
+roots = ["PoissonReserve.ArrayDegreeTwo", "PoissonReserve.RequirementPolynomialAverage", "PoissonReserve.OptimizationRescueDefinitions", "PoissonReserve.RequirementCoarseBound"]
+needs = ["ReserveBatch054"]
+
+[[lean_lib]]
+name = "ReserveBatch056"
+roots = ["PoissonReserve.RepairScalarRegions", "PoissonReserve.MarkedBirthAvoidance", "PoissonReserve.RepairGateComparison", "PoissonReserve.ConditionalRowBudget"]
+needs = ["ReserveBatch055"]
+
+[[lean_lib]]
+name = "ReserveBatch057"
+roots = ["PoissonReserve.Paper1.BankCharge", "PoissonReserve.Paper1.AdBonus", "PoissonReserve.OptimizationRescueBridge1", "PoissonReserve.OptimizationRescueBridge2"]
+needs = ["ReserveBatch056"]
+
+[[lean_lib]]
+name = "ReserveBatch058"
+roots = ["PoissonReserve.OptimizationRescueBridge3", "PoissonReserve.OptimizationRescueBridge4", "PoissonReserve.OptimizationRescueBridge5", "PoissonReserve.OptimizationRescueBridge6"]
+needs = ["ReserveBatch057"]
+
+[[lean_lib]]
+name = "ReserveBatch059"
+roots = ["PoissonReserve.OptimizationRescueBridge7", "PoissonReserve.OptimizationRescueBridge8", "PoissonReserve.OptimizationRescueBridge9", "PoissonReserve.OptimizationRescueBridge10"]
+needs = ["ReserveBatch058"]
+
+[[lean_lib]]
+name = "ReserveBatch060"
+roots = ["PoissonReserve.OptimizationRescueBridge11", "PoissonReserve.OptimizationRescueBridge12", "PoissonReserve.OptimizationRescueBridge13", "PoissonReserve.OptimizationRescueBridge14"]
+needs = ["ReserveBatch059"]
+
+[[lean_lib]]
+name = "ReserveBatch061"
+roots = ["PoissonReserve.OptimizationRescueBridge15", "PoissonReserve.OptimizationRescueBridge16", "PoissonReserve.OptimizationRescueBridge17", "PoissonReserve.OptimizationRescueBridge18"]
+needs = ["ReserveBatch060"]
+
+[[lean_lib]]
+name = "ReserveBatch062"
+roots = ["PoissonReserve.OptimizationRescueBridge19", "PoissonReserve.OptimizationRescueBridge20", "PoissonReserve.OptimizationRescueBridge21", "PoissonReserve.OptimizationRescueBridge22"]
+needs = ["ReserveBatch061"]
+
+[[lean_lib]]
+name = "ReserveBatch063"
+roots = ["PoissonReserve.OptimizationRescueBridge23", "PoissonReserve.OptimizationRescueBridge24", "PoissonReserve.OptimizationRescueBridge25", "PoissonReserve.OptimizationRescueBridge26"]
+needs = ["ReserveBatch062"]
+
+[[lean_lib]]
+name = "ReserveBatch064"
+roots = ["PoissonReserve.OptimizationRescueRefined1", "PoissonReserve.OptimizationRescueRefined2", "PoissonReserve.OptimizationRescueRefined3", "PoissonReserve.OptimizationRescueRefined4"]
+needs = ["ReserveBatch063"]
+
+[[lean_lib]]
+name = "ReserveBatch065"
+roots = ["PoissonReserve.OptimizationRescueRefined5", "PoissonReserve.OptimizationRescueRefined6", "PoissonReserve.OptimizationRescueRefined7", "PoissonReserve.OptimizationRescueRefined8"]
+needs = ["ReserveBatch064"]
+
+[[lean_lib]]
+name = "ReserveBatch066"
+roots = ["PoissonReserve.OptimizationRescueRefined9", "PoissonReserve.OptimizationRescueRefined10", "PoissonReserve.OptimizationRescueRefined11", "PoissonReserve.OptimizationRescueRefined12"]
+needs = ["ReserveBatch065"]
+
+[[lean_lib]]
+name = "ReserveBatch067"
+roots = ["PoissonReserve.OptimizationRescueRefined13", "PoissonReserve.OptimizationRescueRefined14", "PoissonReserve.OptimizationRescueBudget", "PoissonReserve.RequirementMeanBounds"]
+needs = ["ReserveBatch066"]
+
+[[lean_lib]]
+name = "ReserveBatch068"
+roots = ["PoissonReserve.Paper1.GateBankFormula", "PoissonReserve.ConditionalBudgetMonotonicity", "PoissonReserve.RepairAllScalar", "PoissonReserve.RedirectionCurvature"]
+needs = ["ReserveBatch067"]
+
+[[lean_lib]]
+name = "ReserveBatch069"
+roots = ["PoissonReserve.Paper1.ReaderContract", "PoissonReserve.RescueFiniteLocal", "PoissonReserve.RequirementBankRefined", "PoissonReserve.CoefficientComparatorAlgebra"]
+needs = ["ReserveBatch068"]
+
+[[lean_lib]]
+name = "ReserveBatch070"
+roots = ["PoissonReserve.Paper1.ReaderChecks", "PoissonReserve.Paper1.BridgeChain", "PoissonReserve.OptimizationRescueFiniteCoverage", "PoissonReserve.PhysicalRedirection"]
+needs = ["ReserveBatch069"]
+
+[[lean_lib]]
+name = "ReserveBatch071"
+roots = ["PoissonReserve.DegreeTwoRedirection", "PoissonReserve.Paper1.ReaderJump", "PoissonReserve.RescueFiniteLocal5", "PoissonReserve.RescueFiniteLocal7"]
+needs = ["ReserveBatch070"]
+
+[[lean_lib]]
+name = "ReserveBatch072"
+roots = ["PoissonReserve.RescueFiniteLocal9", "PoissonReserve.RescueFiniteLocal11", "PoissonReserve.RescueFiniteLocal13", "PoissonReserve.OptimizationRescueFiniteReal"]
+needs = ["ReserveBatch071"]
+
+[[lean_lib]]
+name = "ReserveBatch073"
+roots = ["PoissonReserve.RescueFiniteLocal15", "PoissonReserve.RescueFiniteLocal17", "PoissonReserve.NormalizedBlockFactors", "PoissonReserve.RescueFiniteLocal19"]
+needs = ["ReserveBatch072"]
+
+[[lean_lib]]
+name = "ReserveBatch074"
+roots = ["PoissonReserve.RescueFiniteLocal21", "PoissonReserve.Paper1.ReaderPolys", "PoissonReserve.RescueFiniteLocal23", "PoissonReserve.RescueFiniteLocal25"]
+needs = ["ReserveBatch073"]
+
+[[lean_lib]]
+name = "ReserveBatch075"
+roots = ["PoissonReserve.ConcreteBlockSampler", "PoissonReserve.PhysicalRestriction", "PoissonReserve.Paper1.BridgeRaySound", "PoissonReserve.RescueFiniteLocal27"]
+needs = ["ReserveBatch074"]
+
+[[lean_lib]]
+name = "ReserveBatch076"
+roots = ["PoissonReserve.RescueFiniteLocal29", "PoissonReserve.RescueFiniteLocal31", "PoissonReserve.RescueFiniteLocal33", "PoissonReserve.RescueFiniteLocal35"]
+needs = ["ReserveBatch075"]
+
+[[lean_lib]]
+name = "ReserveBatch077"
+roots = ["PoissonReserve.RescueFiniteLocal37", "PoissonReserve.RescueFiniteLocal39", "PoissonReserve.RescueFiniteLocal41", "PoissonReserve.RescueFiniteLocal43"]
+needs = ["ReserveBatch076"]
+
+[[lean_lib]]
+name = "ReserveBatch078"
+roots = ["PoissonReserve.RescueFiniteLocal47", "PoissonReserve.RescueFiniteLocal45", "PoissonReserve.RescueFiniteLocalCoverage", "PoissonReserve.BankParityCompletion"]
+needs = ["ReserveBatch077"]
+
+[[lean_lib]]
+name = "ReserveBatch079"
+roots = ["PoissonReserve.PhysicalCardinality", "PoissonReserve.Paper1.CycleNetwork", "PoissonReserve.Paper1.ReaderGlue", "PoissonReserve.TwoBlockInclusions"]
+needs = ["ReserveBatch078"]
+
+[[lean_lib]]
+name = "ReserveBatch080"
+roots = ["PoissonReserve.Paper1.WitnessP8Net", "PoissonReserve.Paper1.SupportGeometry", "PoissonReserve.Paper1.TwoSevenEngine", "PoissonReserve.PhysicalCompression"]
+needs = ["ReserveBatch079"]
+
+[[lean_lib]]
+name = "ReserveBatch081"
+roots = ["PoissonReserve.MarkedRescueSampler", "PoissonReserve.Paper1.CycleWitness", "PoissonReserve.PhysicalCoefficientTransfer", "PoissonReserve.RescueFiniteProfile"]
+needs = ["ReserveBatch080"]
+
+[[lean_lib]]
+name = "ReserveBatch082"
+roots = ["PoissonReserve.Paper1.TwoSevenBlocks", "PoissonReserve.DegreeTwoPhysical", "PoissonReserve.Paper1.ReaderBank", "PoissonReserve.AdaptiveRescueScalar"]
+needs = ["ReserveBatch081"]
+
+[[lean_lib]]
+name = "ReserveBatch083"
+roots = ["PoissonReserve.MarkedCandidateGeometry", "PoissonReserve.TwoBlockGeometry", "PoissonReserve.CanonicalInjectionMoments", "PoissonReserve.Paper1.ReaderPieces"]
+needs = ["ReserveBatch082"]
+
+[[lean_lib]]
+name = "ReserveBatch084"
+roots = ["PoissonReserve.MarkedRescueLaw", "PoissonReserve.OptimizationRescueScalar", "PoissonReserve.MarkedObservedRestart", "PoissonReserve.MarkedCandidateBank"]
+needs = ["ReserveBatch083"]
+
+[[lean_lib]]
+name = "ReserveBatch085"
+roots = ["PoissonReserve.Paper1.TwoSevenLocal", "PoissonReserve.MarkedCandidateAvailability", "PoissonReserve.TwoBlockCoefficients", "PoissonReserve.RescueGatePathComparison"]
+needs = ["ReserveBatch084"]
+
+[[lean_lib]]
+name = "ReserveBatch086"
+roots = ["PoissonReserve.MarkedRequirementIntegration", "PoissonReserve.MarkedReorientation", "PoissonReserve.Paper1.ProfileCert", "PoissonReserve.PhysicalSmallCoefficients"]
+needs = ["ReserveBatch085"]
+
+[[lean_lib]]
+name = "ReserveBatch087"
+roots = ["PoissonReserve.SharedRowGeometry", "PoissonReserve.MarkedOriginalLaw", "PoissonReserve.RescueCoefficientAlgebra", "PoissonReserve.Paper1.TwoSevenEnum"]
+needs = ["ReserveBatch086"]
+
+[[lean_lib]]
+name = "ReserveBatch088"
+roots = ["PoissonReserve.MarkedCandidateMean", "PoissonReserve.MarkedRedirectionSampler", "PoissonReserve.Paper1.ColdCert", "PoissonReserve.MarkedRequirementGeometry"]
+needs = ["ReserveBatch087"]
+
+[[lean_lib]]
+name = "ReserveBatch089"
+roots = ["PoissonReserve.Paper1.ProfileFast", "PoissonReserve.Paper1.InputLaw", "PoissonReserve.Paper1.VertexCert", "PoissonReserve.Paper1.TwoSevenRepairExact"]
+needs = ["ReserveBatch088"]
+
+[[lean_lib]]
+name = "ReserveBatch090"
+roots = ["PoissonReserve.Paper1.TwoSevenRescueExact", "PoissonReserve.MarkedRedirectionCandidate", "PoissonReserve.MarkedArchitecturePointwise", "PoissonReserve.RescueSelectedBaseProfiles"]
+needs = ["ReserveBatch089"]
+
+[[lean_lib]]
+name = "ReserveBatch091"
+roots = ["PoissonReserve.MarkedRedirectionLaw", "PoissonReserve.MarkedCandidateBitMean", "PoissonReserve.PhysicalRowAverages", "PoissonReserve.MarkedRequirementBank"]
+needs = ["ReserveBatch090"]
+
+[[lean_lib]]
+name = "ReserveBatch092"
+roots = ["PoissonReserve.Paper1.TwoSevenLayout", "PoissonReserve.Paper1.InputConditional", "PoissonReserve.Paper1.VertexCertJ", "PoissonReserve.Paper1.TwoBlockOptimalQuadratic"]
+needs = ["ReserveBatch091"]
+
+[[lean_lib]]
+name = "ReserveBatch093"
+roots = ["PoissonReserve.RepairSelectedBaseProfile", "PoissonReserve.RescueProfileFromComparisons", "PoissonReserve.Paper1.TwoBlockOptimalScalars", "PoissonReserve.RedirectionOptimizedEndpoint"]
+needs = ["ReserveBatch092"]
+
+[[lean_lib]]
+name = "ReserveBatch094"
+roots = ["PoissonReserve.MarkedRowExpectation", "PoissonReserve.PhysicalCategoryProducts", "PoissonReserve.PhysicalRequirementBank", "PoissonReserve.MarkedMarginalDisintegration"]
+needs = ["ReserveBatch093"]
+
+[[lean_lib]]
+name = "ReserveBatch095"
+roots = ["PoissonReserve.MarkedMarginalMoments", "PoissonReserve.MarkedRedirectionBitMean", "PoissonReserve.Paper1.TwoSevenSupport", "PoissonReserve.Paper1.TwoBlockExactBank"]
+needs = ["ReserveBatch094"]
+
+[[lean_lib]]
+name = "ReserveBatch096"
+roots = ["PoissonReserve.RequirementMajorantMonotonicity", "PoissonReserve.MarkedExactMarginal", "PoissonReserve.Paper1.TwoBlockOptimalPolynomialBounds", "PoissonReserve.RescueProfileFromMajorants"]
+needs = ["ReserveBatch095"]
+
+[[lean_lib]]
+name = "ReserveBatch097"
+roots = ["PoissonReserve.PhysicalRefinedCategories", "PoissonReserve.Paper1.TwoBlockExactPhysical", "PoissonReserve.MarkedRedirectionDisintegration", "PoissonReserve.FixedInjectionArchitecture"]
+needs = ["ReserveBatch096"]
+
+[[lean_lib]]
+name = "ReserveBatch098"
+roots = ["PoissonReserve.Paper1.TwoSevenProfile", "PoissonReserve.MarkedConditionalBankBound", "PoissonReserve.Paper1.TwoBlockExactAverage", "PoissonReserve.Paper1.TwoSevenRepairScalars"]
+needs = ["ReserveBatch097"]
+
+[[lean_lib]]
+name = "ReserveBatch099"
+roots = ["PoissonReserve.Paper1.TwoSevenRescueScalars", "PoissonReserve.MarkedArchitectureOptimality", "PoissonReserve.MarkedInclusionBankPolynomial", "PoissonReserve.RedirectionRequirements"]
+needs = ["ReserveBatch098"]
+
+[[lean_lib]]
+name = "ReserveBatch100"
+roots = ["PoissonReserve.MarkedRedirectionMarginal", "PoissonReserve.OptimizationRescueComparison", "PoissonReserve.Paper1.SectionFourFactsSlack27", "PoissonReserve.Paper1.TwoBlockOptimalProfile"]
+needs = ["ReserveBatch099"]
+
+[[lean_lib]]
+name = "ReserveBatch101"
+roots = ["PoissonReserve.Paper1.GateAwarePhysical", "PoissonReserve.Paper1.WitnessP8Aux", "PoissonReserve.Paper1.TwoBlockExactLayouts", "PoissonReserve.MarkedCoarseGateMajorant"]
+needs = ["ReserveBatch100"]
+
+[[lean_lib]]
+name = "ReserveBatch102"
+roots = ["PoissonReserve.MarkedRefinedGateMajorant", "PoissonReserve.RepairCategoryAverages", "PoissonReserve.Paper1.WitnessCorrelation", "PoissonReserve.RedirectionRequirementBank"]
+needs = ["ReserveBatch101"]
+
+[[lean_lib]]
+name = "ReserveBatch103"
+roots = ["PoissonReserve.Paper1.Gamma2", "PoissonReserve.MarkedRepairComparison", "PoissonReserve.MarkedPoissonEndpoint", "PoissonReserve.Paper1.TwoSevenRescueHyp"]
+needs = ["ReserveBatch102"]
+
+[[lean_lib]]
+name = "ReserveBatch104"
+roots = ["PoissonReserve.Paper1.TwoBlockExactPairs", "PoissonReserve.MarkedRepairProfile", "PoissonReserve.Paper1.TwoBlockOptimalSamePair", "PoissonReserve.OptimizationRescueEndpoint"]
+needs = ["ReserveBatch103"]
+
+[[lean_lib]]
+name = "ReserveBatch105"
+roots = ["PoissonReserve.Paper1.TwoSevenRepairHyp", "PoissonReserve.Paper1.TwoBlockOptimalGeometry", "PoissonReserve.Paper1.GateAwareTransfer", "PoissonReserve.OptimizationRescueOptimality"]
+needs = ["ReserveBatch104"]
+
+[[lean_lib]]
+name = "ReserveBatch106"
+roots = ["PoissonReserve.MarkedRepairAllDegrees", "PoissonReserve.Paper1.TwoBlockOptimalPinSums", "PoissonReserve.Paper1.SupportReduction", "PoissonReserve.Paper1.AuxiliaryContraction"]
+needs = ["ReserveBatch105"]
+
+[[lean_lib]]
+name = "ReserveBatch107"
+roots = ["PoissonReserve.RedirectionOptimizedGlobal", "PoissonReserve.Paper1.TwoBlockOptimalSharedPair", "PoissonReserve.Paper1.TopologyTensor", "PoissonReserve.Paper1.Marked"]
+needs = ["ReserveBatch106"]
+
+[[lean_lib]]
+name = "ReserveBatch108"
+roots = ["PoissonReserve.Paper1.TwoBlockOptimalPrivatePair", "PoissonReserve.Paper1.AtlasAssembly", "PoissonReserve.Paper1.TwoBlockOptimalMixedPair", "PoissonReserve.Paper1.TopologyExcess"]
+needs = ["ReserveBatch107"]
+
+[[lean_lib]]
+name = "ReserveBatch109"
+roots = ["PoissonReserve.Paper1.WitnessP8Bank", "PoissonReserve.Paper1.CoefCompare", "PoissonReserve.Paper1.SupportObligation", "PoissonReserve.Paper1.PriceBudget"]
+needs = ["ReserveBatch108"]
+
+[[lean_lib]]
+name = "ReserveBatch110"
+roots = ["PoissonReserve.Paper1.BridgeFiniteCost", "PoissonReserve.Paper1.SlackForm", "PoissonReserve.Paper1.SafeSigns", "PoissonReserve.Paper1.SourcePair"]
+needs = ["ReserveBatch109"]
+
+[[lean_lib]]
+name = "ReserveBatch111"
+roots = ["PoissonReserve.Paper1.SlackSolo", "PoissonReserve.Paper1.ReserveCounts", "PoissonReserve.Paper1.SlackPair", "PoissonReserve.Paper1.SlackReciprocal"]
+needs = ["ReserveBatch110"]
+
+[[lean_lib]]
+name = "ReserveBatch112"
+roots = ["PoissonReserve.Paper1.MassBounds", "PoissonReserve.Paper1.Returns", "PoissonReserve.Paper1.LocalCapacity", "PoissonReserve.Paper1.BridgeRowCapacity"]
+needs = ["ReserveBatch111"]
+
+[[lean_lib]]
+name = "ReserveBatch113"
+roots = ["PoissonReserve.Paper1.PriceCapacities", "PoissonReserve.Paper1.GroupUnits", "PoissonReserve.Paper1.ReaderBox", "PoissonReserve.Paper1.BridgeRay"]
+needs = ["ReserveBatch112"]
+
+[[lean_lib]]
+name = "ReserveBatch114"
+roots = ["PoissonReserve.Paper1.ColdWindow", "PoissonReserve.Paper1.SiblingReserve", "PoissonReserve.Paper1.WindowSplit", "PoissonReserve.Paper1.AffineReserve"]
+needs = ["ReserveBatch113"]
+
+[[lean_lib]]
+name = "ReserveBatch115"
+roots = ["PoissonReserve.Paper1.BridgeRayNet", "PoissonReserve.Paper1.BridgeRayOrig", "PoissonReserve.Paper1.ReserveR037", "PoissonReserve.Paper1.BridgeAssembly"]
+needs = ["ReserveBatch114"]
+
+[[lean_lib]]
+name = "ReserveBatch116"
+roots = ["PoissonReserve.Paper1.WarmLemmas", "PoissonReserve.Paper1.BridgeAssembly27", "PoissonReserve.Paper1.BridgeRayAssembly", "PoissonReserve.Paper1.SectionFourFactsBridge27"]
+needs = ["ReserveBatch115"]
+
+[[lean_lib]]
+name = "ReserveBatch117"
+roots = ["PoissonReserve.Paper1.BridgeRayBridge", "PoissonReserve.Paper1.TwoSevenAll", "PoissonReserve.Paper1.AdaptiveStates", "PoissonReserve.Paper1.WarmRecord"]
+needs = ["ReserveBatch116"]
+
+[[lean_lib]]
+name = "ReserveBatch118"
+roots = ["PoissonReserve.Paper1.BridgeFiniteRoute", "PoissonReserve.Paper1.BridgeRayData.S02", "PoissonReserve.Paper1.BridgeRayData.S03", "PoissonReserve.Paper1.BridgeRayData.S04"]
+needs = ["ReserveBatch117"]
+
+[[lean_lib]]
+name = "ReserveBatch119"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S05", "PoissonReserve.Paper1.BridgeRayData.S06", "PoissonReserve.Paper1.BridgeRayData.S07", "PoissonReserve.Paper1.BridgeRayData.S08"]
+needs = ["ReserveBatch118"]
+
+[[lean_lib]]
+name = "ReserveBatch120"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S09", "PoissonReserve.Paper1.BridgeRayData.S10", "PoissonReserve.Paper1.BridgeRayData.S11", "PoissonReserve.Paper1.BridgeRayData.S12"]
+needs = ["ReserveBatch119"]
+
+[[lean_lib]]
+name = "ReserveBatch121"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S13", "PoissonReserve.Paper1.BridgeRayData.S14", "PoissonReserve.Paper1.BridgeRayData.S15", "PoissonReserve.Paper1.BridgeRayData.S16"]
+needs = ["ReserveBatch120"]
+
+[[lean_lib]]
+name = "ReserveBatch122"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S17", "PoissonReserve.Paper1.BridgeRayData.S18", "PoissonReserve.Paper1.BridgeRayData.S19", "PoissonReserve.Paper1.BridgeRayData.S20"]
+needs = ["ReserveBatch121"]
+
+[[lean_lib]]
+name = "ReserveBatch123"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S21", "PoissonReserve.Paper1.BridgeRayData.S22", "PoissonReserve.Paper1.BridgeRayData.S23", "PoissonReserve.Paper1.BridgeRayData.S24"]
+needs = ["ReserveBatch122"]
+
+[[lean_lib]]
+name = "ReserveBatch124"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S25", "PoissonReserve.Paper1.BridgeRayData.S26", "PoissonReserve.Paper1.BridgeRayData.S27", "PoissonReserve.Paper1.BridgeRayData.S28"]
+needs = ["ReserveBatch123"]
+
+[[lean_lib]]
+name = "ReserveBatch125"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S29", "PoissonReserve.Paper1.BridgeRayData.S30", "PoissonReserve.Paper1.BridgeRayData.S31", "PoissonReserve.Paper1.BridgeRayData.S32"]
+needs = ["ReserveBatch124"]
+
+[[lean_lib]]
+name = "ReserveBatch126"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S33", "PoissonReserve.Paper1.BridgeRayData.S34", "PoissonReserve.Paper1.BridgeRayData.S35", "PoissonReserve.Paper1.BridgeRayData.S36"]
+needs = ["ReserveBatch125"]
+
+[[lean_lib]]
+name = "ReserveBatch127"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S37", "PoissonReserve.Paper1.BridgeRayData.S38", "PoissonReserve.Paper1.BridgeRayData.S39", "PoissonReserve.Paper1.BridgeRayData.S40"]
+needs = ["ReserveBatch126"]
+
+[[lean_lib]]
+name = "ReserveBatch128"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S41", "PoissonReserve.Paper1.BridgeRayData.S42", "PoissonReserve.Paper1.BridgeRayData.S43", "PoissonReserve.Paper1.BridgeRayData.S44"]
+needs = ["ReserveBatch127"]
+
+[[lean_lib]]
+name = "ReserveBatch129"
+roots = ["PoissonReserve.Paper1.BridgeRayData.S45", "PoissonReserve.Paper1.BridgeRayData.S46", "PoissonReserve.Paper1.BridgeRayData.S47", "PoissonReserve.Paper1.AdaptiveStatesJ"]
+needs = ["ReserveBatch128"]
+
+[[lean_lib]]
+name = "ReserveBatch130"
+roots = ["PoissonReserve.Paper1.WarmSound", "PoissonReserve.Paper1.TwoBlockOptimalReserve", "PoissonReserve.Paper1.BridgeFiniteRow", "PoissonReserve.Paper1.BridgeRayAll"]
+needs = ["ReserveBatch129"]
+
+[[lean_lib]]
+name = "ReserveBatch131"
+roots = ["PoissonReserve.Paper1.BridgeFiniteOne", "PoissonReserve.Paper1.TwoBlockOptimalWitness", "PoissonReserve.Paper1.WarmSplit", "PoissonReserve.Paper1.WarmMain"]
+needs = ["ReserveBatch130"]
+
+[[lean_lib]]
+name = "ReserveBatch132"
+roots = ["PoissonReserve.Paper1.BridgeFiniteData.F10", "PoissonReserve.Paper1.BridgeFiniteData.F09", "PoissonReserve.Paper1.BridgeFiniteData.F08", "PoissonReserve.Paper1.BridgeFiniteData.F02"]
+needs = ["ReserveBatch131"]
+
+[[lean_lib]]
+name = "ReserveBatch133"
+roots = ["PoissonReserve.Paper1.BridgeFiniteData.F07", "PoissonReserve.Paper1.BridgeFiniteData.F06", "PoissonReserve.Paper1.BridgeFiniteData.F05", "PoissonReserve.Paper1.BridgeFiniteData.F03"]
+needs = ["ReserveBatch132"]
+
+[[lean_lib]]
+name = "ReserveBatch134"
+roots = ["PoissonReserve.Paper1.BridgeFiniteData.F04", "PoissonReserve.Paper1.WarmAtlas", "PoissonReserve.Paper1.WarmChunk", "PoissonReserve.Paper1.BridgeFiniteAll"]
+needs = ["ReserveBatch133"]
+
+[[lean_lib]]
+name = "ReserveBatch135"
+roots = ["PoissonReserve.Paper1.WarmAdaptive", "PoissonReserve.Paper1.BridgeComplete", "PoissonReserve.Paper1.WarmAdaptiveSplit", "PoissonReserve.Paper1.WarmCombined"]
+needs = ["ReserveBatch134"]
+
+[[lean_lib]]
+name = "ReserveBatch136"
+roots = ["PoissonReserve.Paper1.SectionFourFiniteCounts", "PoissonReserve.Paper1.WarmChunkJ", "PoissonReserve.Paper1.WarmVertex", "PoissonReserve.Paper1.WarmMerge2.W041"]
+needs = ["ReserveBatch135"]
+
+[[lean_lib]]
+name = "ReserveBatch137"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W013", "PoissonReserve.Paper1.WarmMerge2.W001", "PoissonReserve.Paper1.WarmMerge2.W016"]
+needs = ["ReserveBatch136"]
+
+[[lean_lib]]
+name = "ReserveBatch138"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W045", "PoissonReserve.Paper1.WarmMerge2.W018", "PoissonReserve.Paper1.WarmMerge2.W047"]
+needs = ["ReserveBatch137"]
+
+[[lean_lib]]
+name = "ReserveBatch139"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W026", "PoissonReserve.Paper1.WarmMerge2.W055", "PoissonReserve.Paper1.WarmMerge2.W019"]
+needs = ["ReserveBatch138"]
+
+[[lean_lib]]
+name = "ReserveBatch140"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W027", "PoissonReserve.Paper1.WarmMerge2.W044", "PoissonReserve.Paper1.WarmMerge2.W007"]
+needs = ["ReserveBatch139"]
+
+[[lean_lib]]
+name = "ReserveBatch141"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W004", "PoissonReserve.Paper1.WarmMerge2.W057", "PoissonReserve.Paper1.WarmMerge2.W039"]
+needs = ["ReserveBatch140"]
+
+[[lean_lib]]
+name = "ReserveBatch142"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W034", "PoissonReserve.Paper1.WarmMerge2.W003", "PoissonReserve.Paper1.WarmMerge2.W054"]
+needs = ["ReserveBatch141"]
+
+[[lean_lib]]
+name = "ReserveBatch143"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W032", "PoissonReserve.Paper1.WarmMerge2.W038", "PoissonReserve.Paper1.WarmMerge2.W062"]
+needs = ["ReserveBatch142"]
+
+[[lean_lib]]
+name = "ReserveBatch144"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W031", "PoissonReserve.Paper1.WarmMerge2.W006", "PoissonReserve.Paper1.WarmMerge2.W037"]
+needs = ["ReserveBatch143"]
+
+[[lean_lib]]
+name = "ReserveBatch145"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W015", "PoissonReserve.Paper1.WarmMerge2.W053", "PoissonReserve.Paper1.WarmMerge2.W005"]
+needs = ["ReserveBatch144"]
+
+[[lean_lib]]
+name = "ReserveBatch146"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W020", "PoissonReserve.Paper1.WarmMerge2.W048", "PoissonReserve.Paper1.WarmMerge2.W014"]
+needs = ["ReserveBatch145"]
+
+[[lean_lib]]
+name = "ReserveBatch147"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W017", "PoissonReserve.Paper1.WarmMerge2.W024", "PoissonReserve.Paper1.WarmMerge2.W025"]
+needs = ["ReserveBatch146"]
+
+[[lean_lib]]
+name = "ReserveBatch148"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W023", "PoissonReserve.Paper1.WarmMerge2.W030", "PoissonReserve.Paper1.WarmMerge2.W060"]
+needs = ["ReserveBatch147"]
+
+[[lean_lib]]
+name = "ReserveBatch149"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W033", "PoissonReserve.Paper1.WarmMerge2.W040", "PoissonReserve.Paper1.WarmMerge2.W046"]
+needs = ["ReserveBatch148"]
+
+[[lean_lib]]
+name = "ReserveBatch150"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W000", "PoissonReserve.Paper1.WarmMerge2.W029", "PoissonReserve.Paper1.WarmMerge2.W011"]
+needs = ["ReserveBatch149"]
+
+[[lean_lib]]
+name = "ReserveBatch151"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W049", "PoissonReserve.Paper1.WarmMerge2.W028", "PoissonReserve.Paper1.WarmMerge2.W042"]
+needs = ["ReserveBatch150"]
+
+[[lean_lib]]
+name = "ReserveBatch152"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W009", "PoissonReserve.Paper1.WarmMerge2.W052", "PoissonReserve.Paper1.WarmMerge2.W050"]
+needs = ["ReserveBatch151"]
+
+[[lean_lib]]
+name = "ReserveBatch153"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W061", "PoissonReserve.Paper1.WarmMerge2.W043", "PoissonReserve.Paper1.WarmMerge2.W051"]
+needs = ["ReserveBatch152"]
+
+[[lean_lib]]
+name = "ReserveBatch154"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W010", "PoissonReserve.Paper1.WarmMerge2.W021", "PoissonReserve.Paper1.WarmMerge2.W022"]
+needs = ["ReserveBatch153"]
+
+[[lean_lib]]
+name = "ReserveBatch155"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W012", "PoissonReserve.Paper1.WarmMerge2.W035"]
+needs = ["ReserveBatch154"]
+
+[[lean_lib]]
+name = "ReserveBatch156"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W063", "PoissonReserve.Paper1.WarmMerge2.W036"]
+needs = ["ReserveBatch155"]
+
+[[lean_lib]]
+name = "ReserveBatch157"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W058", "PoissonReserve.Paper1.WarmMerge2.W008"]
+needs = ["ReserveBatch156"]
+
+[[lean_lib]]
+name = "ReserveBatch158"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W056", "PoissonReserve.Paper1.WarmMerge2.W064"]
+needs = ["ReserveBatch157"]
+
+[[lean_lib]]
+name = "ReserveBatch159"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W002"]
+needs = ["ReserveBatch158"]
+
+[[lean_lib]]
+name = "ReserveBatch160"
+roots = ["PoissonReserve.Paper1.WarmMerge2.W059", "PoissonReserve.Paper1.SectionFourFactsExample", "PoissonReserve.Paper1.WarmCombinedV", "PoissonReserve.Paper1.WarmVertexSplit"]
+needs = ["ReserveBatch159"]
+
+[[lean_lib]]
+name = "ReserveBatch161"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_f6914a9ffada", "PoissonReserve.Paper1.WarmData.VR.VR_512e4a161c68", "PoissonReserve.Paper1.WarmData.VR.VR_50ed36d156e5", "PoissonReserve.Paper1.WarmData.VR.VR_6e170f080350"]
+needs = ["ReserveBatch160"]
+
+[[lean_lib]]
+name = "ReserveBatch162"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_47c3ea496d49", "PoissonReserve.Paper1.WarmData.VR.VR_dab406b34764", "PoissonReserve.Paper1.WarmData.VR.VR_52fb50807e51", "PoissonReserve.Paper1.WarmData.VR.VR_ec1224862af0"]
+needs = ["ReserveBatch161"]
+
+[[lean_lib]]
+name = "ReserveBatch163"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_434e2c3c99b5", "PoissonReserve.Paper1.WarmData.VR.VR_d240f3dbe892", "PoissonReserve.Paper1.WarmData.VR.VR_128de9a3620d", "PoissonReserve.Paper1.WarmData.VR.VR_8288200a700f"]
+needs = ["ReserveBatch162"]
+
+[[lean_lib]]
+name = "ReserveBatch164"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_c48b813a2d52", "PoissonReserve.Paper1.WarmData.VR.VR_dbbc801a59cf", "PoissonReserve.Paper1.WarmData.VR.VR_ecb02967ac26", "PoissonReserve.Paper1.WarmData.VR.VR_a50090b9944e"]
+needs = ["ReserveBatch163"]
+
+[[lean_lib]]
+name = "ReserveBatch165"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_630b0bf2f1aa", "PoissonReserve.Paper1.WarmData.VR.VR_83fe923ec31f", "PoissonReserve.Paper1.WarmData.VR.VR_eb93e054f873", "PoissonReserve.Paper1.WarmData.VR.VR_06963a5e9b35"]
+needs = ["ReserveBatch164"]
+
+[[lean_lib]]
+name = "ReserveBatch166"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_bc5cd8effe73", "PoissonReserve.Paper1.WarmData.VR.VR_95868b99f027", "PoissonReserve.Paper1.WarmData.VR.VR_da27d51e80ff"]
+needs = ["ReserveBatch165"]
+
+[[lean_lib]]
+name = "ReserveBatch167"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_58bc351c02f9", "PoissonReserve.Paper1.WarmData.VR.VR_2a94821b3c7c"]
+needs = ["ReserveBatch166"]
+
+[[lean_lib]]
+name = "ReserveBatch168"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_1851162530ad"]
+needs = ["ReserveBatch167"]
+
+[[lean_lib]]
+name = "ReserveBatch169"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_21c108984c04"]
+needs = ["ReserveBatch168"]
+
+[[lean_lib]]
+name = "ReserveBatch170"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_7a6074fcc38c"]
+needs = ["ReserveBatch169"]
+
+[[lean_lib]]
+name = "ReserveBatch171"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_b60dd7e0e8bb"]
+needs = ["ReserveBatch170"]
+
+[[lean_lib]]
+name = "ReserveBatch172"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_b35216d03bd2"]
+needs = ["ReserveBatch171"]
+
+[[lean_lib]]
+name = "ReserveBatch173"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_5fb05be41433"]
+needs = ["ReserveBatch172"]
+
+[[lean_lib]]
+name = "ReserveBatch174"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_90e86dc87608"]
+needs = ["ReserveBatch173"]
+
+[[lean_lib]]
+name = "ReserveBatch175"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_013183f4bec7"]
+needs = ["ReserveBatch174"]
+
+[[lean_lib]]
+name = "ReserveBatch176"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_4ad50b0647b4"]
+needs = ["ReserveBatch175"]
+
+[[lean_lib]]
+name = "ReserveBatch177"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_a52b11389182"]
+needs = ["ReserveBatch176"]
+
+[[lean_lib]]
+name = "ReserveBatch178"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_6b799b010780"]
+needs = ["ReserveBatch177"]
+
+[[lean_lib]]
+name = "ReserveBatch179"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_77f845069f25"]
+needs = ["ReserveBatch178"]
+
+[[lean_lib]]
+name = "ReserveBatch180"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_1ae24ad1e58e"]
+needs = ["ReserveBatch179"]
+
+[[lean_lib]]
+name = "ReserveBatch181"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_31964c97aefb"]
+needs = ["ReserveBatch180"]
+
+[[lean_lib]]
+name = "ReserveBatch182"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_40e6325eb62d"]
+needs = ["ReserveBatch181"]
+
+[[lean_lib]]
+name = "ReserveBatch183"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_8cb4541cff43"]
+needs = ["ReserveBatch182"]
+
+[[lean_lib]]
+name = "ReserveBatch184"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_a38dc69a323e"]
+needs = ["ReserveBatch183"]
+
+[[lean_lib]]
+name = "ReserveBatch185"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_9e8b9f0961ce"]
+needs = ["ReserveBatch184"]
+
+[[lean_lib]]
+name = "ReserveBatch186"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_90677a3ed9c9"]
+needs = ["ReserveBatch185"]
+
+[[lean_lib]]
+name = "ReserveBatch187"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_5c148bb41a1f"]
+needs = ["ReserveBatch186"]
+
+[[lean_lib]]
+name = "ReserveBatch188"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_4d5c9481d780"]
+needs = ["ReserveBatch187"]
+
+[[lean_lib]]
+name = "ReserveBatch189"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_55b39087d631"]
+needs = ["ReserveBatch188"]
+
+[[lean_lib]]
+name = "ReserveBatch190"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_c25229f49631"]
+needs = ["ReserveBatch189"]
+
+[[lean_lib]]
+name = "ReserveBatch191"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_199dde8c341d"]
+needs = ["ReserveBatch190"]
+
+[[lean_lib]]
+name = "ReserveBatch192"
+roots = ["PoissonReserve.Paper1.WarmData.VR.VR_14873ec31275"]
+needs = ["ReserveBatch191"]
+
+[[lean_lib]]
+name = "ReserveBatch193"
+roots = ["PoissonReserve.Paper1.WarmMerge.MA01", "PoissonReserve.Paper1.WarmMerge.MA03", "PoissonReserve.Paper1.WarmMerge.MA05", "PoissonReserve.Paper1.WarmMerge.MA07"]
+needs = ["ReserveBatch192"]
+
+[[lean_lib]]
+name = "ReserveBatch194"
+roots = ["PoissonReserve.Paper1.WarmMerge.MA02", "PoissonReserve.Paper1.WarmMerge.MA08", "PoissonReserve.Paper1.WarmMerge.MA04", "PoissonReserve.Paper1.WarmMerge.MA06"]
+needs = ["ReserveBatch193"]
+
+[[lean_lib]]
+name = "ReserveBatch195"
+roots = ["PoissonReserve.Paper1.WarmMerge.K05", "PoissonReserve.Paper1.WarmMerge.K03", "PoissonReserve.Paper1.WarmMerge.K06", "PoissonReserve.Paper1.WarmMerge.K35"]
+needs = ["ReserveBatch194"]
+
+[[lean_lib]]
+name = "ReserveBatch196"
+roots = ["PoissonReserve.Paper1.WarmMerge.K04", "PoissonReserve.Paper1.WarmMerge.K34", "PoissonReserve.Paper1.WarmMerge.K36", "PoissonReserve.Paper1.WarmMerge.K37"]
+needs = ["ReserveBatch195"]
+
+[[lean_lib]]
+name = "ReserveBatch197"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV33", "PoissonReserve.Paper1.WarmMerge.K33", "PoissonReserve.Paper1.WarmMerge.MV16", "PoissonReserve.Paper1.WarmMerge.MV17"]
+needs = ["ReserveBatch196"]
+
+[[lean_lib]]
+name = "ReserveBatch198"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV34", "PoissonReserve.Paper1.WarmMerge.MV18", "PoissonReserve.Paper1.WarmMerge.K38", "PoissonReserve.Paper1.WarmMerge.K10"]
+needs = ["ReserveBatch197"]
+
+[[lean_lib]]
+name = "ReserveBatch199"
+roots = ["PoissonReserve.Paper1.WarmMerge.K43", "PoissonReserve.Paper1.WarmMerge.K42", "PoissonReserve.Paper1.WarmMerge.K09"]
+needs = ["ReserveBatch198"]
+
+[[lean_lib]]
+name = "ReserveBatch200"
+roots = ["PoissonReserve.Paper1.WarmMerge.K07", "PoissonReserve.Paper1.WarmMerge.K44", "PoissonReserve.Paper1.WarmMerge.MV04"]
+needs = ["ReserveBatch199"]
+
+[[lean_lib]]
+name = "ReserveBatch201"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV19", "PoissonReserve.Paper1.WarmMerge.K08"]
+needs = ["ReserveBatch200"]
+
+[[lean_lib]]
+name = "ReserveBatch202"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV21", "PoissonReserve.Paper1.WarmMerge.MV08"]
+needs = ["ReserveBatch201"]
+
+[[lean_lib]]
+name = "ReserveBatch203"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV23", "PoissonReserve.Paper1.WarmMerge.K00"]
+needs = ["ReserveBatch202"]
+
+[[lean_lib]]
+name = "ReserveBatch204"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV07", "PoissonReserve.Paper1.WarmMerge.K01"]
+needs = ["ReserveBatch203"]
+
+[[lean_lib]]
+name = "ReserveBatch205"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV06", "PoissonReserve.Paper1.WarmMerge.MV05"]
+needs = ["ReserveBatch204"]
+
+[[lean_lib]]
+name = "ReserveBatch206"
+roots = ["PoissonReserve.Paper1.WarmMerge.K45", "PoissonReserve.Paper1.WarmMerge.MV30"]
+needs = ["ReserveBatch205"]
+
+[[lean_lib]]
+name = "ReserveBatch207"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV28", "PoissonReserve.Paper1.WarmMerge.MV20"]
+needs = ["ReserveBatch206"]
+
+[[lean_lib]]
+name = "ReserveBatch208"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV25", "PoissonReserve.Paper1.WarmMerge.MV12"]
+needs = ["ReserveBatch207"]
+
+[[lean_lib]]
+name = "ReserveBatch209"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV11", "PoissonReserve.Paper1.WarmMerge.MV22"]
+needs = ["ReserveBatch208"]
+
+[[lean_lib]]
+name = "ReserveBatch210"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV31", "PoissonReserve.Paper1.WarmMerge.K13"]
+needs = ["ReserveBatch209"]
+
+[[lean_lib]]
+name = "ReserveBatch211"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV03"]
+needs = ["ReserveBatch210"]
+
+[[lean_lib]]
+name = "ReserveBatch212"
+roots = ["PoissonReserve.Paper1.WarmMerge.K02"]
+needs = ["ReserveBatch211"]
+
+[[lean_lib]]
+name = "ReserveBatch213"
+roots = ["PoissonReserve.Paper1.WarmMerge.K31"]
+needs = ["ReserveBatch212"]
+
+[[lean_lib]]
+name = "ReserveBatch214"
+roots = ["PoissonReserve.Paper1.WarmMerge.K39"]
+needs = ["ReserveBatch213"]
+
+[[lean_lib]]
+name = "ReserveBatch215"
+roots = ["PoissonReserve.Paper1.WarmMerge.K28"]
+needs = ["ReserveBatch214"]
+
+[[lean_lib]]
+name = "ReserveBatch216"
+roots = ["PoissonReserve.Paper1.WarmMerge.K41"]
+needs = ["ReserveBatch215"]
+
+[[lean_lib]]
+name = "ReserveBatch217"
+roots = ["PoissonReserve.Paper1.WarmMerge.K30"]
+needs = ["ReserveBatch216"]
+
+[[lean_lib]]
+name = "ReserveBatch218"
+roots = ["PoissonReserve.Paper1.WarmMerge.K27"]
+needs = ["ReserveBatch217"]
+
+[[lean_lib]]
+name = "ReserveBatch219"
+roots = ["PoissonReserve.Paper1.WarmMerge.K23"]
+needs = ["ReserveBatch218"]
+
+[[lean_lib]]
+name = "ReserveBatch220"
+roots = ["PoissonReserve.Paper1.WarmMerge.K26"]
+needs = ["ReserveBatch219"]
+
+[[lean_lib]]
+name = "ReserveBatch221"
+roots = ["PoissonReserve.Paper1.WarmMerge.K24"]
+needs = ["ReserveBatch220"]
+
+[[lean_lib]]
+name = "ReserveBatch222"
+roots = ["PoissonReserve.Paper1.WarmMerge.K29"]
+needs = ["ReserveBatch221"]
+
+[[lean_lib]]
+name = "ReserveBatch223"
+roots = ["PoissonReserve.Paper1.WarmMerge.K25"]
+needs = ["ReserveBatch222"]
+
+[[lean_lib]]
+name = "ReserveBatch224"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV15"]
+needs = ["ReserveBatch223"]
+
+[[lean_lib]]
+name = "ReserveBatch225"
+roots = ["PoissonReserve.Paper1.WarmMerge.K22"]
+needs = ["ReserveBatch224"]
+
+[[lean_lib]]
+name = "ReserveBatch226"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV14"]
+needs = ["ReserveBatch225"]
+
+[[lean_lib]]
+name = "ReserveBatch227"
+roots = ["PoissonReserve.Paper1.WarmMerge.K17"]
+needs = ["ReserveBatch226"]
+
+[[lean_lib]]
+name = "ReserveBatch228"
+roots = ["PoissonReserve.Paper1.WarmMerge.K18"]
+needs = ["ReserveBatch227"]
+
+[[lean_lib]]
+name = "ReserveBatch229"
+roots = ["PoissonReserve.Paper1.WarmMerge.K20"]
+needs = ["ReserveBatch228"]
+
+[[lean_lib]]
+name = "ReserveBatch230"
+roots = ["PoissonReserve.Paper1.WarmMerge.K15"]
+needs = ["ReserveBatch229"]
+
+[[lean_lib]]
+name = "ReserveBatch231"
+roots = ["PoissonReserve.Paper1.WarmMerge.K14"]
+needs = ["ReserveBatch230"]
+
+[[lean_lib]]
+name = "ReserveBatch232"
+roots = ["PoissonReserve.Paper1.WarmMerge.K16"]
+needs = ["ReserveBatch231"]
+
+[[lean_lib]]
+name = "ReserveBatch233"
+roots = ["PoissonReserve.Paper1.WarmMerge.K19"]
+needs = ["ReserveBatch232"]
+
+[[lean_lib]]
+name = "ReserveBatch234"
+roots = ["PoissonReserve.Paper1.WarmMerge.K21"]
+needs = ["ReserveBatch233"]
+
+[[lean_lib]]
+name = "ReserveBatch235"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV01"]
+needs = ["ReserveBatch234"]
+
+[[lean_lib]]
+name = "ReserveBatch236"
+roots = ["PoissonReserve.Paper1.WarmMerge.Pilot"]
+needs = ["ReserveBatch235"]
+
+[[lean_lib]]
+name = "ReserveBatch237"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV24"]
+needs = ["ReserveBatch236"]
+
+[[lean_lib]]
+name = "ReserveBatch238"
+roots = ["PoissonReserve.Paper1.WarmMerge.K40"]
+needs = ["ReserveBatch237"]
+
+[[lean_lib]]
+name = "ReserveBatch239"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV32"]
+needs = ["ReserveBatch238"]
+
+[[lean_lib]]
+name = "ReserveBatch240"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV09"]
+needs = ["ReserveBatch239"]
+
+[[lean_lib]]
+name = "ReserveBatch241"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV10"]
+needs = ["ReserveBatch240"]
+
+[[lean_lib]]
+name = "ReserveBatch242"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV29"]
+needs = ["ReserveBatch241"]
+
+[[lean_lib]]
+name = "ReserveBatch243"
+roots = ["PoissonReserve.Paper1.WarmMerge.K12"]
+needs = ["ReserveBatch242"]
+
+[[lean_lib]]
+name = "ReserveBatch244"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV26"]
+needs = ["ReserveBatch243"]
+
+[[lean_lib]]
+name = "ReserveBatch245"
+roots = ["PoissonReserve.Paper1.WarmMerge.K11"]
+needs = ["ReserveBatch244"]
+
+[[lean_lib]]
+name = "ReserveBatch246"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV02"]
+needs = ["ReserveBatch245"]
+
+[[lean_lib]]
+name = "ReserveBatch247"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV27"]
+needs = ["ReserveBatch246"]
+
+[[lean_lib]]
+name = "ReserveBatch248"
+roots = ["PoissonReserve.Paper1.WarmMerge.MV13"]
+needs = ["ReserveBatch247"]
+
+[[lean_lib]]
+name = "ReserveBatch249"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA03", "PoissonReserve.Paper1.WarmMerge2.WA02", "PoissonReserve.Paper1.WarmMerge2.WA64", "PoissonReserve.Paper1.WarmMerge2.WA51"]
+needs = ["ReserveBatch248"]
+
+[[lean_lib]]
+name = "ReserveBatch250"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA50", "PoissonReserve.Paper1.WarmMerge2.Tree", "PoissonReserve.Paper1.WarmMerge2.WA04", "PoissonReserve.Paper1.WarmMerge2.WA88"]
+needs = ["ReserveBatch249"]
+
+[[lean_lib]]
+name = "ReserveBatch251"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA53", "PoissonReserve.Paper1.WarmMerge2.WA52", "PoissonReserve.Paper1.WarmMerge2.WA66", "PoissonReserve.Paper1.WarmMerge2.WA26"]
+needs = ["ReserveBatch250"]
+
+[[lean_lib]]
+name = "ReserveBatch252"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA68", "PoissonReserve.Paper1.WarmMerge2.WA05", "PoissonReserve.Paper1.WarmMerge2.WA06", "PoissonReserve.Paper1.WarmMerge2.WA20"]
+needs = ["ReserveBatch251"]
+
+[[lean_lib]]
+name = "ReserveBatch253"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA81", "PoissonReserve.Paper1.WarmMerge2.WA31", "PoissonReserve.Paper1.WarmMerge2.WA87", "PoissonReserve.Paper1.WarmMerge2.WA49"]
+needs = ["ReserveBatch252"]
+
+[[lean_lib]]
+name = "ReserveBatch254"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA54", "PoissonReserve.Paper1.WarmMerge2.WA15", "PoissonReserve.Paper1.WarmMerge2.WA84", "PoissonReserve.Paper1.WarmMerge2.WA82"]
+needs = ["ReserveBatch253"]
+
+[[lean_lib]]
+name = "ReserveBatch255"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA16", "PoissonReserve.Paper1.WarmMerge2.WA35", "PoissonReserve.Paper1.WarmMerge2.WA24", "PoissonReserve.Paper1.WarmMerge2.WA38"]
+needs = ["ReserveBatch254"]
+
+[[lean_lib]]
+name = "ReserveBatch256"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA32", "PoissonReserve.Paper1.WarmMerge2.WA29", "PoissonReserve.Paper1.WarmMerge2.WA19", "PoissonReserve.Paper1.WarmMerge2.WA17"]
+needs = ["ReserveBatch255"]
+
+[[lean_lib]]
+name = "ReserveBatch257"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA21", "PoissonReserve.Paper1.WarmMerge2.WA42", "PoissonReserve.Paper1.WarmMerge2.WA18", "PoissonReserve.Paper1.WarmMerge2.WA45"]
+needs = ["ReserveBatch256"]
+
+[[lean_lib]]
+name = "ReserveBatch258"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA33", "PoissonReserve.Paper1.WarmMerge2.WA08", "PoissonReserve.Paper1.WarmMerge2.WA86", "PoissonReserve.Paper1.WarmMerge2.WA36"]
+needs = ["ReserveBatch257"]
+
+[[lean_lib]]
+name = "ReserveBatch259"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA22", "PoissonReserve.Paper1.WarmMerge2.WA14", "PoissonReserve.Paper1.WarmMerge2.WA67", "PoissonReserve.Paper1.WarmMerge2.WA27"]
+needs = ["ReserveBatch258"]
+
+[[lean_lib]]
+name = "ReserveBatch260"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA71", "PoissonReserve.Paper1.WarmMerge2.WA43", "PoissonReserve.Paper1.WarmMerge2.WA10", "PoissonReserve.Paper1.WarmMerge2.WA69"]
+needs = ["ReserveBatch259"]
+
+[[lean_lib]]
+name = "ReserveBatch261"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA30", "PoissonReserve.Paper1.WarmMerge2.WA65", "PoissonReserve.Paper1.WarmMerge2.WA37", "PoissonReserve.Paper1.WarmMerge2.WA46"]
+needs = ["ReserveBatch260"]
+
+[[lean_lib]]
+name = "ReserveBatch262"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA34", "PoissonReserve.Paper1.WarmMerge2.WA44", "PoissonReserve.Paper1.WarmMerge2.WA12", "PoissonReserve.Paper1.WarmMerge2.WA47"]
+needs = ["ReserveBatch261"]
+
+[[lean_lib]]
+name = "ReserveBatch263"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA63", "PoissonReserve.Paper1.WarmMerge2.WA09", "PoissonReserve.Paper1.WarmMerge2.WA13", "PoissonReserve.Paper1.WarmMerge2.WA39"]
+needs = ["ReserveBatch262"]
+
+[[lean_lib]]
+name = "ReserveBatch264"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA23", "PoissonReserve.Paper1.WarmMerge2.WA25", "PoissonReserve.Paper1.WarmMerge2.WA11", "PoissonReserve.Paper1.WarmMerge2.WA48"]
+needs = ["ReserveBatch263"]
+
+[[lean_lib]]
+name = "ReserveBatch265"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA80", "PoissonReserve.Paper1.WarmMerge2.WA83", "PoissonReserve.Paper1.WarmMerge2.WA78", "PoissonReserve.Paper1.WarmMerge2.WA40"]
+needs = ["ReserveBatch264"]
+
+[[lean_lib]]
+name = "ReserveBatch266"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA28", "PoissonReserve.Paper1.WarmMerge2.WA75", "PoissonReserve.Paper1.WarmMerge2.WA70", "PoissonReserve.Paper1.WarmMerge2.WA72"]
+needs = ["ReserveBatch265"]
+
+[[lean_lib]]
+name = "ReserveBatch267"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA74", "PoissonReserve.Paper1.WarmMerge2.WA55", "PoissonReserve.Paper1.WarmMerge2.WA85", "PoissonReserve.Paper1.WarmMerge2.WA60"]
+needs = ["ReserveBatch266"]
+
+[[lean_lib]]
+name = "ReserveBatch268"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA58", "PoissonReserve.Paper1.WarmMerge2.WA61", "PoissonReserve.Paper1.WarmMerge2.WA59", "PoissonReserve.Paper1.WarmMerge2.WA62"]
+needs = ["ReserveBatch267"]
+
+[[lean_lib]]
+name = "ReserveBatch269"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA56", "PoissonReserve.Paper1.WarmMerge2.WA57", "PoissonReserve.Paper1.WarmMerge2.WA76", "PoissonReserve.Paper1.WarmMerge2.WA77"]
+needs = ["ReserveBatch268"]
+
+[[lean_lib]]
+name = "ReserveBatch270"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA73", "PoissonReserve.Paper1.WarmMerge2.WA79", "PoissonReserve.Paper1.WarmMerge2.WV07", "PoissonReserve.Paper1.WarmMerge2.WV03"]
+needs = ["ReserveBatch269"]
+
+[[lean_lib]]
+name = "ReserveBatch271"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WV05", "PoissonReserve.Paper1.WarmMerge2.WV06", "PoissonReserve.Paper1.WarmMerge2.WV02", "PoissonReserve.Paper1.WarmMerge2.WV04"]
+needs = ["ReserveBatch270"]
+
+[[lean_lib]]
+name = "ReserveBatch272"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA01", "PoissonReserve.Paper1.WarmMerge2.WA07"]
+needs = ["ReserveBatch271"]
+
+[[lean_lib]]
+name = "ReserveBatch273"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WA41"]
+needs = ["ReserveBatch272"]
+
+[[lean_lib]]
+name = "ReserveBatch274"
+roots = ["PoissonReserve.Paper1.WarmMerge2.WV01", "PoissonReserve.Paper1.SectionFourWarmCoverageCounts", "PoissonReserve.Paper1.WarmMerge2.Base", "PoissonReserve.Paper1.SectionFourWarmCounts"]
+needs = ["ReserveBatch273"]
+
+[[lean_lib]]
+name = "ReserveBatch275"
+roots = ["PoissonReserve.Paper1.WarmMerge2.All", "PoissonReserve.Paper1.Final2", "PoissonReserve.Paper1.Final", "PoissonReserve.Paper1.WitnessP8"]
+needs = ["ReserveBatch274"]
+
 [[lean_lib]]
 name = "PoissonReserve"
-globs = ["PoissonReserve.+"]
+roots = ["PoissonReserve.Paper1.ExamplesP10P12", "PoissonReserve.Paper1.ExamplesCycle", "PoissonReserve.Paper1.CompleteP8Univ"]
+needs = ["ReserveBatch275"]
 
 [[lean_lib]]
 name = "PoissonReserveChallenge"
