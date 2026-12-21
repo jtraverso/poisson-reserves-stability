@@ -27,6 +27,7 @@ def completionGood (i : B) (σ : BankState V) : Prop :=
 def completionBad (i : B) (σ : BankState V) : Prop :=
   ∃ t ∈ D.occupied i, bankPartner σ (D.row i t) = D.column (i, !t)
 
+open scoped PoissonReserve.WeightNumerals in
 def completionKappa (i : B) (σ : BankState V) : ℝ :=
   @ite ℝ (completionGood D i σ) (Classical.propDecidable _) 2
     (@ite ℝ (completionBad D i σ) (Classical.propDecidable _) 0 1)

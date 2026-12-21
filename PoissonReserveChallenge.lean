@@ -42,6 +42,18 @@ end PoissonMatching
 
 /-! ## Finite laws (`ReserveSpending`, `FiniteLaw`) -/
 
+/- The same real numerals occur in different modules of the solution and in
+one file in the challenge. Name their standard witnesses so that Lean does
+not assign them different auxiliary names depending on declaration order. -/
+namespace PoissonReserve.WeightNumerals
+
+scoped instance two : Nat.AtLeastTwo 2 := inferInstance
+scoped instance three : Nat.AtLeastTwo 3 := inferInstance
+scoped instance four : Nat.AtLeastTwo 4 := inferInstance
+scoped instance six : Nat.AtLeastTwo 6 := inferInstance
+
+end PoissonReserve.WeightNumerals
+
 namespace PoissonReserve
 
 def degreeProfile (gamma : ℝ) (j : ℕ) : ℝ :=
@@ -114,12 +126,14 @@ def injectionRow (u : InjectionState) (c : Fin 2) : Fin 3 :=
 def omittedRow (u : InjectionState) : Fin 3 :=
   match u.val with | 0 => 2 | 1 => 1 | 2 => 2 | 3 => 0 | 4 => 1 | _ => 0
 
+open scoped PoissonReserve.WeightNumerals in
 def injectionProductWeight {B : Type*} [Fintype B] (_u : B → InjectionState) : ℝ :=
   ∏ _b : B, (1/6 : ℝ)
 
 def productChoiceWeight {E S : Type*} [Fintype E] (w : E → S → ℝ)
     (z : E → S) : ℝ := ∏ e, w e (z e)
 
+open scoped PoissonReserve.WeightNumerals in
 def rowChoiceWeight (rate : ℝ) (z : Bool × Bool) : ℝ :=
   (1/2)*(if z.2 then rate else 1-rate)
 
@@ -157,6 +171,7 @@ section PhysicalRedirection
 variable {E B R : Type*} [Fintype E] [Fintype B] [Fintype R]
   [DecidableEq E] [DecidableEq B] [DecidableEq R]
 
+open scoped PoissonReserve.WeightNumerals in
 def physicalRowRate (net : PhysicalIncidence E B R) (h : ℝ) (r : R) : ℝ :=
   if net.rowShared r then h else h/3
 
@@ -240,6 +255,7 @@ def completionGood (i : B) (σ : BankState V) : Prop :=
 def completionBad (i : B) (σ : BankState V) : Prop :=
   ∃ t ∈ D.occupied i, bankPartner σ (D.row i t) = D.column (i, !t)
 
+open scoped PoissonReserve.WeightNumerals in
 def completionKappa (i : B) (σ : BankState V) : ℝ :=
   @ite ℝ (completionGood D i σ) (Classical.propDecidable _) 2
     (@ite ℝ (completionBad D i σ) (Classical.propDecidable _) 0 1)
@@ -294,6 +310,7 @@ def markedOwnedColumnData (net : CompletePhysicalIncidence E B R)
   row_injective b _t _v _ _ h := canonicalEdge_row_injective net θ.1 b (emb.rowVertex.injective h)
   row_column_ne _b _t _ j v := emb.disjoint _ j v
 
+open scoped PoissonReserve.WeightNumerals in
 def markedAuxiliaryWeight (θ : MarkedAuxiliary B R) : ℝ :=
   injectionProductWeight θ.1 *
     productChoiceWeight (fun _p : B => fun z : Bool => if z then (3/4 : ℝ) else 1/4) θ.2.1 *
@@ -379,6 +396,7 @@ def markedJointWeight (net : CompletePhysicalIncidence E B R) (emb : PhysicalVer
     (x : MarkedBankSample B R V) : ℝ :=
   markedAuxiliaryWeight x.1 * markedBankWeight (markedOwnedColumnData net emb x.1) Finset.univ x.2
 
+open scoped PoissonReserve.WeightNumerals in
 def rescuePrivateClock (d t : ℝ) : ℝ := 1/3 + t/(6*d*R016.gainFactor d)
 
 def rescueActivationRate (net : CompletePhysicalIncidence E B R) (d t : ℝ) (r : R) : ℝ :=
@@ -667,6 +685,7 @@ section Cycle
 variable {E B R V : Type u} [Fintype E] [Fintype B] [Fintype R] [Fintype V]
   [DecidableEq E] [DecidableEq B] [DecidableEq R] [DecidableEq V]
 
+open scoped PoissonReserve.WeightNumerals in
 /-- Costs 1 on `F₁`, 2 on `F₂`, 0 elsewhere. -/
 def twoLevelCost (F₁ F₂ : Finset E) (e : E) : ℝ :=
   if e ∈ F₁ then 1 else if e ∈ F₂ then 2 else 0

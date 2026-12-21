@@ -36,6 +36,7 @@ variable {E B R : Type*} [Fintype E] [Fintype B] [Fintype R]
 def physicalCompatible (net : PhysicalIncidence E B R) (e f : E) : Prop :=
   net.row e ≠ net.row f ∧ (net.source e ≠ net.source f ∨ net.column e ≠ net.column f)
 
+open scoped PoissonReserve.WeightNumerals in
 def physicalRowRate (net : PhysicalIncidence E B R) (h : ℝ) (r : R) : ℝ :=
   if net.rowShared r then h else h/3
 

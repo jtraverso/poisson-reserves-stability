@@ -46,6 +46,7 @@ theorem markedJointWeight_probability (net : CompletePhysicalIncidence E B R)
   exact dependentProduct_probability markedAuxiliaryWeight _ markedAuxiliaryWeight_probability
     (fun θ => markedBankWeight_probability (markedOwnedColumnData net emb θ) Finset.univ)
 
+open scoped PoissonReserve.WeightNumerals in
 def rescuePrivateClock (d t : ℝ) : ℝ := 1/3 + t/(6*d*R016.gainFactor d)
 
 def rescueActivationRate (net : CompletePhysicalIncidence E B R) (d t : ℝ) (r : R) : ℝ :=

@@ -71,6 +71,7 @@ def markedBaseEdges (net : CompletePhysicalIncidence E B R) (θ : MarkedAuxiliar
   (Finset.univ.filter (fun p : B × Bool => p.2 ∈ markedOccupied net θ p.1)).image
     (fun p => canonicalEdge net θ.1 p.1 p.2)
 
+open scoped PoissonReserve.WeightNumerals in
 def markedAuxiliaryWeight (θ : MarkedAuxiliary B R) : ℝ :=
   injectionProductWeight θ.1 *
     productChoiceWeight (fun _p : B => fun z : Bool => if z then (3/4 : ℝ) else 1/4) θ.2.1 *

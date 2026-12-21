@@ -140,6 +140,7 @@ theorem independent_injection_factorization {B : Type*} [Fintype B] [DecidableEq
   intro b _
   exact localInjectionMoment_factor (D b) (L b) (hc b) h
 
+open scoped PoissonReserve.WeightNumerals in
 def injectionProductWeight {B : Type*} [Fintype B] (_u : B → InjectionState) : ℝ :=
   ∏ _b : B, (1/6 : ℝ)
 
@@ -152,6 +153,7 @@ theorem injectionProductWeight_probability {B : Type*} [Fintype B] [DecidableEq 
     rw [← Fintype.prod_sum (fun (_ : B) (_ : InjectionState) => (1/6 : ℝ))]
     simp
 
+open scoped PoissonReserve.WeightNumerals in
 def rowChoiceWeight (rate : ℝ) (z : Bool × Bool) : ℝ :=
   (1/2)*(if z.2 then rate else 1-rate)
 

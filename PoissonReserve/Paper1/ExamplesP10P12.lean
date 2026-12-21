@@ -165,6 +165,7 @@ theorem composition_example_integer (net : CompletePhysicalIncidence E B R)
 
 /-! ### P12 -/
 
+open scoped PoissonReserve.WeightNumerals in
 /-- Costs 1 on `F₁`, 2 on `F₂`, 0 elsewhere. -/
 def twoLevelCost (F₁ F₂ : Finset E) (e : E) : ℝ :=
   if e ∈ F₁ then 1 else if e ∈ F₂ then 2 else 0

@@ -17,6 +17,18 @@ then connected to the compatible-support compression theorem.
 
 noncomputable section
 
+/- The same real numerals occur in different modules of the solution and in
+one file in the challenge. Name their standard witnesses so that Lean does
+not assign them different auxiliary names depending on declaration order. -/
+namespace PoissonReserve.WeightNumerals
+
+scoped instance two : Nat.AtLeastTwo 2 := inferInstance
+scoped instance three : Nat.AtLeastTwo 3 := inferInstance
+scoped instance four : Nat.AtLeastTwo 4 := inferInstance
+scoped instance six : Nat.AtLeastTwo 6 := inferInstance
+
+end PoissonReserve.WeightNumerals
+
 namespace PoissonReserve
 
 open scoped BigOperators
