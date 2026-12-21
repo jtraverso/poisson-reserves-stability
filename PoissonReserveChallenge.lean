@@ -98,7 +98,7 @@ def BankState (V : Type*) :=
   {f : V → V // Function.Involutive f ∧ ∀ v, f v ≠ v}
 
 instance bankStateFinite [Fintype V] : Finite (BankState V) :=
-  inferInstanceAs (Finite {f : V → V // Function.Involutive f ∧ ∀ v, f v ≠ v})
+  Subtype.finite (p := fun (f : V → V) => Function.Involutive f ∧ ∀ v, f v ≠ v)
 
 instance bankStateFintype [Fintype V] : Fintype (BankState V) := Fintype.ofFinite _
 
