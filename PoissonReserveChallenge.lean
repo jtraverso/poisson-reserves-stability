@@ -274,6 +274,7 @@ def canonicalEdge (net : CompletePhysicalIncidence E B R) (u : B → InjectionSt
     (b : B) (t : Bool) : E :=
   Classical.choose (net.complete b (injectionRow (u b) (boolColumn t)) (boolColumn t))
 
+omit [Fintype E] [Fintype B] [Fintype R] [DecidableEq E] [DecidableEq B] [DecidableEq R] in
 theorem canonicalEdge_row_injective (net : CompletePhysicalIncidence E B R)
     (u : B → InjectionState) (b : B) :
     Function.Injective (fun t => net.row (canonicalEdge net u b t)) := by
