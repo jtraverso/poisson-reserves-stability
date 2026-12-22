@@ -1,6 +1,8 @@
 module
 
 public import PoissonReserve.Paper1.BridgeRayCheck
+public import PoissonReserve.Paper1.BridgeRound
+public import PoissonReserve.Paper1.LocalCatalogue
 public import PoissonReserve.Paper1.BridgeChain
 
 /-!

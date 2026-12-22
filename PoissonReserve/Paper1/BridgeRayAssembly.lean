@@ -23,13 +23,6 @@ open scoped BigOperators
 namespace PoissonReserve.Paper1.RayCert
 open Round PoissonReserve.Paper1 R019 R018 R020
 
-/-- `1584 d³ bankLoss d j`. -/
-def bankNum (d j : ℕ) : ℕ := 591 * d + 2530 * (j - 1) + 1760
-
-def bankOk (d j P : ℕ) : Bool :=
-  decide (bankNum d j < 1584 * d ^ 3) &&
-    decide ((1584 * d ^ 3) ^ j * SC ≤ P * (1584 * d ^ 3 - bankNum d j) ^ j)
-
 theorem bankLoss_eq (d j : ℕ) (hd : 0 < d) (hj : 1 ≤ j) :
     bankLoss d j = (bankNum d j : ℝ) / (1584 * (d : ℝ) ^ 3) := by
   have : (0 : ℝ) < d := by exact_mod_cast hd
@@ -121,17 +114,6 @@ theorem auxiliary_of_capacities_small {E B R : Type*} [Fintype E] [Fintype B] [F
     rw [hz, mul_zero]
     have hb0 : 0 ≤ ∑ e, b e := Finset.sum_nonneg fun e _ => hb e
     positivity
-
-/-- The size check. -/
-def sizeOk (lines : List (ℕ × PriceR ℤ)) (s : ℕ) (cert : List (List (List ℕ)))
-    (pwW pwO dR : List ℕ) : Bool :=
-  decide (pwW.length = 2 * s - 1) && decide (pwO.length = 2 * s - 1) &&
-    decide (dR.length = 2 * s - 1) &&
-    (List.range (2 * s - 1)).all (fun k =>
-      decide (13 ≤ dR.getD k 0) && decide (2 * (k + 2) ≤ dR.getD k 0 + 1) &&
-        ((pwW.getD k 0 != 0 && bankOk (dR.getD k 0) (k + 2) (pwW.getD k 0)) ||
-          (pwO.getD k 0 != 0 && bankOk (dR.getD k 0) (k + 2) (pwO.getD k 0)))) &&
-    rowsOk lines pwW s 0 cert && kLoop (kfO s) s (2 * s) pwO 0 SC SC
 
 /-- **One size, one degree, one auxiliary time.** -/
 theorem ray_aux (lines : List (ℕ × PriceR ℤ)) (hl : ∀ L ∈ lines, L ∈ Prices.linesOne)

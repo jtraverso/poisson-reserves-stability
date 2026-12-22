@@ -1,5 +1,6 @@
 module
 
+public import PoissonReserve.Paper1.BridgeRayAssembly
 public import PoissonReserve.Paper1.BridgeRayData.S02
 public import PoissonReserve.Paper1.BridgeRayData.S03
 public import PoissonReserve.Paper1.BridgeRayData.S04

@@ -1,5 +1,6 @@
 module
 
+public import PoissonReserve.Paper1.BridgeRayLines
 public import PoissonReserve.Paper1.Prices.Rows00
 public import PoissonReserve.Paper1.Prices.Rows01
 public import PoissonReserve.Paper1.Prices.Rows02
@@ -41,7 +42,7 @@ set_option linter.all false
 namespace PoissonReserve.Paper1.Prices
 
 /-- Scales and certified prices valid for every time in `[0,1]`. -/
-def linesOne : List (ℕ × PriceR ℤ) :=
+private def linesOneExpansion : List (ℕ × PriceR ℤ) :=
   prices0.map (Prod.mk row0.D) ++
   prices1.map (Prod.mk row1.D) ++
   prices2.map (Prod.mk row2.D) ++
@@ -184,9 +185,12 @@ def linesOne : List (ℕ × PriceR ℤ) :=
   prices139.map (Prod.mk row139.D) ++
   prices140.map (Prod.mk row140.D)
 
+/-- The integer checker uses the same prices in the same order. -/
+private theorem linesOne_eq_expansion : linesOne = linesOneExpansion := rfl
+
 theorem linesOne_ok (q : ℕ × PriceR ℤ) (hq : q ∈ linesOne) :
     ∃ H, LocalOk false (1/4) H (q.2.real q.1) := by
-  simp only [linesOne, List.mem_append, List.mem_map] at hq
+  simp only [linesOne_eq_expansion, linesOneExpansion, List.mem_append, List.mem_map] at hq
   rcases hq with ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((hq | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq) | hq)
   · obtain ⟨π, hπ, rfl⟩ := hq; exact ⟨_, localOk_of_row _ _ _ _ _ _ tableOne_ok row0_ok π hπ⟩
   · obtain ⟨π, hπ, rfl⟩ := hq; exact ⟨_, localOk_of_row _ _ _ _ _ _ tableOne_ok row1_ok π hπ⟩

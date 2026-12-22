@@ -81,16 +81,6 @@ theorem reserve_of_kLoop (kf : ℕ → ℕ × ℕ) (s r : ℕ) (pw : List ℕ)
 
 /-! ## The original profile -/
 
-def oA : ℕ := 46476049083750000
-def oB : ℕ := 3470769000000000
-def oD : ℕ := 62100000
-def rA : ℕ := 80265185000000
-def rD : ℕ := 2900000
-
-/-- Capacity of the original profile at depth `a`: R025's cap, or the `D0` root at `a = 0`. -/
-def kfO (s a : ℕ) : ℕ × ℕ :=
-  if a = 0 ∧ rA * s * oD ^ 2 < oA * s * rD ^ 2 then (rA * s, rD ^ 2) else (oA * s - oB * a, oD ^ 2)
-
 theorem pricesOR025_eq : BridgePrices.pricesOR025 = [⟨oA, -oB, 597743550000000, 0, 0, 0, 0, 0, 0⟩] := rfl
 theorem pricesOD0_eq : BridgePrices.pricesOD0 = [⟨rA, 841000000000000, 420500000000000, 0, 0, 0, 0, 0, 0⟩] := rfl
 theorem rowOR025_D : BridgePrices.rowOR025.D = oD := rfl

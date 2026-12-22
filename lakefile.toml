@@ -22,8 +22,13 @@ rev = "22d24d9d7cb1bf958e27960e29a49b83fd3ca444"
 # rays in reverse order and run rays 38-47 individually.
 
 [[lean_lib]]
+name = "ReserveNumerics"
+roots = ["PoissonReserve.Paper1.RayNumerics", "PoissonReserve.Paper1.BridgeRayLines"]
+
+[[lean_lib]]
 name = "ReserveBatch001"
 roots = ["PoissonReserve.Paper1.QLit", "PoissonReserve.Paper1.TwoBanksTableQ", "PoissonReserve.Paper1.BridgeRound", "PoissonReserve.Paper1.TangentCells", "PoissonReserve.Paper1.Bernstein", "PoissonReserve.Core", "PoissonReserve.Paper1.NeumannReserve"]
+needs = ["ReserveNumerics"]
 
 [[lean_lib]]
 name = "ReserveBatch002"

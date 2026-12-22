@@ -1,6 +1,7 @@
 module
 
 public import PoissonReserve.Paper1.LocalChecker
+public import PoissonReserve.Paper1.RayNumerics
 
 /-!
 # P3: catalogue of local configurations
@@ -109,10 +110,6 @@ def Cfg.shape (o : Bool) (x : ℚ) (c : Cfg) : Shape :=
   | .qq pe pf a b => ⟨c.form o x, freeIf pe, freeIf pf, a.port, b.port, none⟩
 
 /-! ## Budgets -/
-
-/-- Prices over a ring; `qh` is half the price of a reciprocal pair. -/
-structure PriceR (R : Type*) where
-  (d u p v0 v1 w qh vB t : R)
 
 section budgets
 variable {R : Type*} [Add R] [Sub R] [Mul R] [NatCast R]

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import PoissonReserve.Paper1.RayNumerics
 
 /-!
 # P6: integer arithmetic rounded upward
@@ -14,14 +15,6 @@ arithmetic of the finite bridge reader.
 
 
 namespace PoissonReserve.Paper1.Round
-
-/-- `⌈a b / S⌉`. -/
-def mulU (S a b : ℕ) : ℕ := (a * b + S - 1) / S
-
-/-- `a^n` at scale `S`, rounded up at every product. -/
-def powU (S a : ℕ) : ℕ → ℕ
-  | 0 => S
-  | n + 1 => mulU S (powU S a n) a
 
 /-- `x` is bounded by `a` at scale `S`. -/
 def Up (S : ℕ) (x : ℝ) (a : ℕ) : Prop := x ≤ (a : ℝ) / S
