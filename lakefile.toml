@@ -690,3 +690,14 @@ name = "PoissonReserveAtlasChallenge"
 
 [[lean_lib]]
 name = "PoissonReserveAtlasSolution"
+
+[[lean_lib]]
+name = "PoissonReserveAtlasCycle"
+roots = [
+  "PoissonReserve.Paper1.CycleNetwork",
+  "PoissonReserve.Paper1.Examples",
+  "PoissonReserve.Paper1.ExamplesNumeric",
+  "PoissonReserveAtlasCycle",
+  "PoissonReserveExamples48",
+]
+needs = ["PoissonReserveAtlasSolution"]
