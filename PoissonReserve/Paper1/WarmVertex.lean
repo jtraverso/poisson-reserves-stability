@@ -72,9 +72,10 @@ def vpieceOK (V : VRec) (side : Bool) (pc : Piece) : Bool :=
 
 /-- The vertex test of a cell. -/
 def vcellOK (pt : ℚ × ℚ × ℚ × Bool) (vc : VCell) (c' : Cell) : Bool :=
-  match normPriceAt vc.k with
+  match Prices.linesOne[vc.k]? with
   | none => false
-  | some np =>
+  | some q =>
+    let np := normP q
     let I := vI np pt.1 pt.2.1 pt.2.2.1
     decide (0 ≤ np.w) && decide (0 ≤ np.t) &&
     decide (I + (np.u - np.w) * vc.c.l ≤ c'.α + vc.c.β * vc.c.l) &&
@@ -97,9 +98,9 @@ def vecellSeg (vb : VBand) (t : ℚ) (vc : VCell) (sg : ASeg) : Bool :=
   (!sg.jt || decide (sg.Bm ≤ vb.w0h - vb.b.w1 * c.h))
 
 def vecellOK (vb : VBand) (vc : VCell) : Bool :=
-  match normPriceAt vc.k with
+  match Prices.linesOne[vc.k]? with
   | none => false
-  | some np => vb.b.segs.any (vecellSeg vb np.t vc)
+  | some q => vb.b.segs.any (vecellSeg vb (normP q).t vc)
 
 def vbandOK (V : VRec) (vb : VBand) : Bool :=
   let b := vb.b
@@ -171,7 +172,6 @@ theorem vecellOK_facts {vb : VBand} {vc : VCell} (h : vecellOK vb vc = true) :
       vb.b.kk ≤ vc.alo + (vc.c.β - sg.τ) * vc.c.l ∧ vb.b.kk ≤ vc.alo + (vc.c.β - sg.τ) * vc.c.h ∧
       (sg.jt = true → sg.Bm ≤ vb.w0h - vb.b.w1 * vc.c.h) := by
   unfold vecellOK at h
-  rw [normPriceAt_match] at h
   split at h
   · simp at h
   · rename_i q hq
@@ -194,7 +194,6 @@ theorem vcellOK_facts {pt : ℚ × ℚ × ℚ × Bool} {vc : VCell} {c' : Cell}
         c'.α + vc.c.β * vc.c.h ∧
       vc.alo ≤ c'.α ∧ c'.α ≤ vc.c.α := by
   unfold vcellOK at h
-  rw [normPriceAt_match] at h
   split at h
   · simp at h
   · rename_i q hq

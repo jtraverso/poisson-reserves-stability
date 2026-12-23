@@ -140,9 +140,9 @@ def ecellSeg (b : ABand) (t : ℚ) (c : Cell) (sg : ASeg) : Bool :=
   (!sg.jt || decide (sg.Bm ≤ b.w0 - b.w1 * c.h))
 
 def ecellOK (b : ABand) (tc : TCell) : Bool :=
-  match normPriceAt tc.k with
+  match Prices.linesOne[tc.k]? with
   | none => false
-  | some np => b.segs.any (ecellSeg b np.t tc.c)
+  | some q => b.segs.any (ecellSeg b (normP q).t tc.c)
 
 def bandOK (A : ARec) (b : ABand) : Bool :=
   b.ab.ok && decide (b.ab.L = A.L) && decide (b.ab.v = 1 / 48) && decide (b.ab.w0 = b.w0) &&
@@ -227,7 +227,6 @@ theorem ecellOK_facts {b : ABand} {tc : TCell} (h : ecellOK b tc = true) :
       b.kk ≤ tc.c.α + (tc.c.β - sg.τ) * tc.c.l ∧ b.kk ≤ tc.c.α + (tc.c.β - sg.τ) * tc.c.h ∧
       (sg.jt = true → sg.Bm ≤ b.w0 - b.w1 * tc.c.h) := by
   unfold ecellOK at h
-  rw [normPriceAt_match] at h
   split at h
   · simp at h
   · rename_i q hq
@@ -249,7 +248,6 @@ theorem tcell_row {R : WRec} {c : Cell} {k : ℕ} {q : ℕ × PriceR ℤ}
       boxI R (normP q) + ((normP q).u - (normP q).w) * c.l ≤ c.α + c.β * c.l ∧
       boxI R (normP q) + ((normP q).u - (normP q).w) * c.h ≤ c.α + c.β * c.h := by
   unfold tcellOK at h
-  rw [normPriceAt_match] at h
   split at h
   · simp at h
   · rename_i q' hq'

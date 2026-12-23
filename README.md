@@ -10,4 +10,4 @@ Build with `lake build`. On Linux with bubblewrap, run `lake comparator --config
 
 The certificate checker computes each chunk's starting position directly and uses integer homogeneous Bernstein coefficients with a positive common denominator. Lean proves the sign test for the original rational polynomial. The stored certificate data are unchanged.
 
-The atlas checks the original covering tree in thirty subtrees and reassembles their coverage in Lean. Its readers look up pre-normalized prices, with an equality proof against the original price list.
+The atlas checks the original covering tree in thirty subtrees and reassembles their coverage in Lean.
