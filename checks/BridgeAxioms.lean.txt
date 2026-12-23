@@ -1,0 +1,4 @@
+import PoissonReserveBridgeSolution
+
+#print axioms PoissonReserve.R019.canonicalEdge_row_injective
+#print axioms PoissonReserve.Paper1.small_block_reserves

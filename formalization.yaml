@@ -1,39 +1,29 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Poisson reserves for marked matchings in networks of K₃,₂ blocks
-  description: |-
-    We compare coefficients of a random matching polynomial with the Poisson coefficients. For a finite output law μ, nonnegative edge loads w and intensity Λ, a factorial reserve γ through rank r means that μ is a probability weight and that the coefficient J_j of z^j in the mean of the product of (1+z w_e) over selected edges is at most Λ^j/j! times C_j(γ) = ∏_{0≤a<j}(1−aγ) for every j≤r. Coefficients above r vanish for arbitrary real loads. The intensity uses the exact output marginals.
+  name: The factorial reserve for marked networks with fewer than 48 blocks
+  description: 'We compare coefficients of a random matching polynomial with the Poisson coefficients.
+    For a finite output law μ, nonnegative edge loads w and intensity Λ, a factorial reserve γ through
+    rank r means that μ is a probability weight and that the coefficient J_j of z^j in the mean of the
+    product of (1+z w_e) over selected edges is at most Λ^j/j! times C_j(γ) = ∏_{0≤a<j}(1−aγ) for every
+    j≤r. Coefficients above r vanish for arbitrary real loads. The intensity uses the exact output marginals.
 
-    In the marked model all edge, block, row and bank types are finite with decidable equality in a common universe. The network has s≥1 complete K₃,₂ blocks and a physical vertex embedding into a bank with d+1 vertices, d odd and d≥5, and a nonempty type of bank states. Both parameters range over [0,1]. The laws are the finite weights and output maps in the Challenge. The library imports the uniform matching inclusion mass from the registered dependency.
 
-    In the separate two-bank model s counts rows and d counts columns per bank. All types are finite. Each row has a nonnegative distribution on its private type and two shared types, with total mass one. Write U=(d−s)/(s(d−1)), with real division by zero equal to zero, and T₁,T₂ for the intensity shares of the two banks. Load bounds use arbitrary nonnegative activities.
+    In the marked model all edge, block, row and bank types are finite with decidable equality in a common
+    universe. The network has s≥1 complete K₃,₂ blocks and a physical vertex embedding into a bank with
+    d+1 vertices, d odd and d≥5, and a nonempty type of bank states. Both parameters range over [0,1].
+    The laws are the finite weights and output maps in the Challenge. The library imports the uniform
+    matching inclusion mass from the registered dependency.
 
-    For the load examples use a complete embedded network with 48 blocks and 192 bank vertices, d=191 and rescue time one.
 
-    (1) paper1_main — Both marked laws admit γ=(18351/200000)/s through rank 2s on every such network in every universe.
-    (2) redirectionReserve_le_ceiling_univ — For any set I of block counts containing 8, if redirection admits g/s through rank 2s uniformly over these networks with s in I, then g≤58/553.
-    (3) optimal_common_constant_interval_univ — In each universe the supremum of the common numerators g over all block counts lies in [18351/200000,58/553].
-    (4) physical_gamma2 — For any physical incidence with s>0, h in [0,1] and nonnegative loads, the auxiliary unmarked law satisfies 2J₂≤(1−58/(553s))((3+h)∑w_e/18)².
-    (5) twoBank_rank_one — For s=1 and d≥1 every real γ is a reserve through rank one.
-    (6) twoBank_uniform_reserve — For 1≤s≤d the reserve U holds through rank s. This includes s=d=1, where U=0.
-    (7) twoBank_uniform_optimal — For 2≤s≤d, if one fixed shared type has positive mass in every row, every reserve through any rank r≥2 is at most U.
-    (8) twoBank_two_level — For 2≤j≤s≤d, j!J_j≤C_j(1/s)[R(j−1)Λ^j+(R(j)−R(j−1))(T₁^j+T₂^j)] where R(k)=d^k/(d)_k and (d)_k denotes a falling factorial.
-    (9) twoBank_adaptive_reserve — For 1≤s≤d let Tᵢ=αᵢΛ with αᵢ≥0 and α₁+α₂≤1. If h≥0 satisfies h∑_{0≤a<j} a/(1−aU)≤(j−1)(1−α₁^j−α₂^j)/d for each 2≤j≤s, the coefficient bound with U+h holds for j≤s.
-    (10) twoBank_table_16_32 — For (s,d)=(16,32) and all three type shares equal to Λ/3, the bound uses γ=(34393/40000)/16 through degree 16 with zero higher coefficients.
-    (11) twoBank_table_48_96 — For (s,d)=(48,96) and all three type shares equal to Λ/3, the bound uses γ=(425919/500000)/48 through degree 48 with zero higher coefficients.
-    (12) overload_example_unconditional — For any fixed set of 48 edges the mass of at least 26 hits is below 195248083/10¹².
-    (13) overload_example_above_rank — For any fixed edge set and threshold k>96 the hit tail is zero.
-    (14) composition_example_common_rate — For two independent stages and any sequence of fixed sets each of size 48, the mass of at least 52 total hits is below 6005924/10¹⁴.
-    (15) composition_example_integer — Under the same two-stage hypotheses the integer bound is 6010737/10¹⁴, again strict.
-    (16) weighted_example — For disjoint sets of 24 edges each, with costs one and two respectively and zero elsewhere, the mass of cost at least 42 is below 160249/10⁹.
-    (17) weighted_example_binomial — Under the same disjoint-set hypotheses that mass is also below 9/50000.
-    (18) exists_network_48_192 — There exist finite types in Type 0 with a complete 48-block network embedded into 192 bank vertices. The proof supplies a cycle. The statement is existential.
-    (19) canonicalEdge_row_injective — For any complete incidence, block injections and fixed block, the two canonical edges give distinct rows.
-    (20) rowEdge_injective — For every two-bank sample the map from rows to output edges is injective.
-    (21) rescue27_exact_reserve — For (s,d)=(2,7) rescue admits γ=22425197419/365142833064 through rank four in every universe.
-    (22) redirection27_exact_reserve — For (s,d)=(2,7) redirection admits the same γ through rank four in every universe.
-    (23) twoBlockOptimalReserve_isGreatest — For (s,d)=(2,7) this γ is the greatest common reserve in Type 0. Rescue27 and Redirection27 take the numerator 2γ. This result concerns only those parameters.
+    (1) canonicalEdge_row_injective. For any complete physical incidence, any family of block injection
+    states and any fixed block, the two canonical edges have distinct rows. The row map on the Boolean
+    labels of the two private columns is injective.
+
+
+    (2) small_block_reserves. For every allowed network with 1 ≤ s < 48 and every allowed bank, both marked
+    laws admit a factorial reserve of (1147/12500)/s through rank 2s at every time or intensity in [0,1].
+    The theorem holds in every universe.'
   authors:
   - Juan Pablo Traverso Gianini
   license: Apache-2.0
@@ -55,12 +45,11 @@ sources:
   - Juan Pablo Traverso Gianini
   type: paper
   relationship: formalizes
-  location: Author's manuscript, December 20, 2026, revision 2 for private review. Sections 2–7, Theorems
-    3.1, 3.2, 4.2 and 6.1, Proposition 3.3 and Appendix B.
+  location: Author's manuscript, December 20, 2026, revision 2 for private review. Sections 2 and 4, finite
+    range of Theorem 3.1, and Appendix B.
   author_endorsement: participated
-  note: The finite comparison fails at (s,d) = (2,7). The universal proof treats this pair directly. Theorem
-    4.2 separately gives its sharp reserve through the exact bank mass. The formal atlas checks its own
-    rational cover.
+  note: The finite comparison gives the bound for 1 ≤ s < 48 except for (s,d)=(2,7). An exact comparison
+    supplies that remaining case.
 related_formalizations:
 - id: PALOMAR-2026-12-11-000022
   relationship: builds-on
@@ -68,10 +57,8 @@ related_formalizations:
     (root lakefile with srcDir = "formalization"): the inclusion mass PoissonMatching.inclusionMass is
     imported, not copied.'
 status:
-  scope: The 23 items listed in the description are the comparison targets. The library includes additional
-    lemmas for the input law, exact bank mass and finite certificates. The atlas and bridge use kernel
-    reduction. The separate reference implementation and the manuscript's editorial discussion are outside
-    the comparison.
+  scope: The comparator checks the two declarations above. The bound for 48 ≤ s is proved in the companion
+    atlas development.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -92,101 +79,16 @@ fidelity:
     bound.
 review:
   status: agent-reviewed
-  notes: The review checked the cases s=1, s=d=1 in the two-bank model, the physical rank cutoff, the
-    two-block exception and the distinction between existence and the cycle construction. No independent
-    human review of this package is recorded.
+  notes: Checked that the finite bridge covers every allowed bank, including (s,d)=(2,7), and that the
+    reserve applies separately to both laws. No independent human review of this package is recorded.
 alignment:
   namespace: PoissonReserve
   statements:
-  - source: Theorem 3.1 (0), under the hypotheses of item 0 in the description
-    lean: PoissonReserve.Paper1.paper1_main
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 5 (1), under the hypotheses of item 1 in the description
-    lean: PoissonReserve.Paper1.WitnessP8Univ.redirectionReserve_le_ceiling_univ
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Theorem 3.2 (2), under the hypotheses of item 2 in the description
-    lean: PoissonReserve.Paper1.WitnessP8Univ.optimal_common_constant_interval_univ
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Proposition 3.3 (3), under the hypotheses of item 3 in the description
-    lean: PoissonReserve.Paper1.Gamma2.physical_gamma2
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 6 (4), under the hypotheses of item 4 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.twoBank_rank_one
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 6 (5), under the hypotheses of item 5 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.twoBank_uniform_reserve
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 6 (6), under the hypotheses of item 6 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.twoBank_uniform_optimal
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 6 (7), under the hypotheses of item 7 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.twoBank_two_level
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 6 (8), under the hypotheses of item 8 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.twoBank_adaptive_reserve
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 6 (9), under the hypotheses of item 9 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.twoBank_table_16_32
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 6 (10), under the hypotheses of item 10 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.twoBank_table_48_96
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 7.1 (11), under the hypotheses of item 11 in the description
-    lean: PoissonReserve.Paper1.overload_example_unconditional
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 7.1 (12), under the hypotheses of item 12 in the description
-    lean: PoissonReserve.Paper1.overload_example_above_rank
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 7.2 (13), under the hypotheses of item 13 in the description
-    lean: PoissonReserve.Paper1.composition_example_common_rate
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 7.2 (14), under the hypotheses of item 14 in the description
-    lean: PoissonReserve.Paper1.composition_example_integer
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 7.3 (15), under the hypotheses of item 15 in the description
-    lean: PoissonReserve.Paper1.weighted_example
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 7.3 (16), under the hypotheses of item 16 in the description
-    lean: PoissonReserve.Paper1.weighted_example_binomial
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 7.1 (17), under the hypotheses of item 17 in the description
-    lean: PoissonReserve.Paper1.exists_network_48_192
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Section 2 (18), under the hypotheses of item 18 in the description
+  - source: Section 2, canonical edges and the owner data
     lean: PoissonReserve.R019.canonicalEdge_row_injective
-    module: PoissonReserveChallenge
+    module: PoissonReserveBridgeChallenge
     status: proved
-  - source: Section 6 (19), under the hypotheses of item 19 in the description
-    lean: PoissonReserve.Paper1.TwoBanks.rowEdge_injective
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Theorem 4.2 (20), under the hypotheses of item 20 in the description
-    lean: PoissonReserve.Paper1.rescue27_exact_reserve
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Theorem 4.2 (21), under the hypotheses of item 21 in the description
-    lean: PoissonReserve.Paper1.redirection27_exact_reserve
-    module: PoissonReserveChallenge
-    status: proved
-  - source: Theorem 4.2 (22), under the hypotheses of item 22 in the description
-    lean: PoissonReserve.Paper1.twoBlockOptimalReserve_isGreatest
-    module: PoissonReserveChallenge
+  - source: Theorem 3.1, finite bridge range
+    lean: PoissonReserve.Paper1.small_block_reserves
+    module: PoissonReserveBridgeChallenge
     status: proved
