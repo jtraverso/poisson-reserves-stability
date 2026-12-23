@@ -69,6 +69,34 @@ def WS.adv (n : ℕ) (w : WS α) : WS α :=
   ⟨((w.ss.take n).getLast?).getD w.σ, (((w.cs.take n).getLast?).map hi).getD w.s,
     w.ss.drop n, w.cs.drop n⟩
 
+end part
+
+private theorem advanceLast {α β : Type} (l : List α) (a b : ℕ) (f : α → β) (z : β) :
+    ((((l.drop a).take b).getLast?).map f).getD (((l.take a).getLast?).map f |>.getD z) =
+      (((l.take (a + b)).getLast?).map f).getD z := by
+  rw [List.take_add, List.getLast?_append]
+  cases ((l.drop a).take b).getLast? <;> rfl
+
+theorem WS.adv_comp_eq {α : Type} (hi : α → ℚ) (a b : ℕ) (w : WS α) :
+    WS.adv hi b (WS.adv hi a w) = WS.adv hi (a + b) w := by
+  cases w with
+  | mk σ s ss cs =>
+    simp only [WS.adv, List.drop_drop]
+    congr 1
+    · simpa using advanceLast ss a b id σ
+    · exact advanceLast cs a b hi s
+
+theorem WS.adv_iterate_eq {α : Type} (hi : α → ℚ) (n k : ℕ) (w : WS α) :
+    (WS.adv hi n)^[k] w = WS.adv hi (k * n) w := by
+  induction k with
+  | zero =>
+    simp [WS.adv]
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih, WS.adv_comp_eq, Nat.succ_mul]
+
+section part
+variable {α : Type} (step : St → ℚ → St → α → Bool) (hi : α → ℚ)
+
 /-- The first `n` steps form an open segment. -/
 def WS.chunk (n : ℕ) (w : WS α) : Bool :=
   partSt step hi w.σ w.s (w.ss.take n) (w.cs.take n) (WS.adv hi n w).σ (WS.adv hi n w).s
@@ -146,32 +174,36 @@ def piecesWS (c : Cert) (ss : List St) : WS Piece := ⟨St.init c.A c.B, 0, ss, 
 
 /-- Chunk `k` (of size `n`) of the cells. -/
 def cellChunk (c : Cert) (ss : List St) (n k : ℕ) : Bool :=
-  WS.chunk (cellStep c.g c.S0 c.err c.hs) Cell.h n ((WS.adv Cell.h n)^[k] (cellsWS c ss))
+  WS.chunk (cellStep c.g c.S0 c.err c.hs) Cell.h n (WS.adv Cell.h (k * n) (cellsWS c ss))
 
 /-- The cells after the first `k` chunks of size `n`. -/
 def cellRest (c : Cert) (ss : List St) (n k : ℕ) : Bool :=
   WS.closed (cellStep c.g c.S0 c.err c.hs) Cell.h (cellLast c.g c.S0 c.err c.hs)
-    ((WS.adv Cell.h n)^[k] (cellsWS c ss))
+    (WS.adv Cell.h (k * n) (cellsWS c ss))
 
 def pieceChunk (c : Cert) (ss : List St) (n k : ℕ) : Bool :=
-  WS.chunk (pieceStep c.fuel c.prof) Piece.h n ((WS.adv Piece.h n)^[k] (piecesWS c ss))
+  WS.chunk (pieceStep c.fuel c.prof) Piece.h n (WS.adv Piece.h (k * n) (piecesWS c ss))
 
 def pieceRest (c : Cert) (ss : List St) (n k : ℕ) : Bool :=
   WS.closed (pieceStep c.fuel c.prof) Piece.h (pieceLast c.fuel c.prof)
-    ((WS.adv Piece.h n)^[k] (piecesWS c ss))
+    (WS.adv Piece.h (k * n) (piecesWS c ss))
 
 theorem certCells_of_chunks {c : Cert} {ss : List St} (n m : ℕ)
     (hc : ∀ k < m, cellChunk c ss n k = true) (hr : cellRest c ss n m = true) :
     certCells c ss = true := by
   have := WS.of_chunks (cellStep c.g c.S0 c.err c.hs) Cell.h (cellLast c.g c.S0 c.err c.hs) n m
-    (cellsWS c ss) hc hr
+    (cellsWS c ss)
+    (fun k hk => by simpa only [cellChunk, WS.adv_iterate_eq] using hc k hk)
+    (by simpa only [cellRest, WS.adv_iterate_eq] using hr)
   simpa [certCells, cellsSt_eq, WS.closed, cellsWS] using this
 
 theorem certWalk_of_chunks {c : Cert} {ss : List St} (n m : ℕ)
     (hc : ∀ k < m, pieceChunk c ss n k = true) (hr : pieceRest c ss n m = true) :
     certWalk c ss = true := by
   have := WS.of_chunks (pieceStep c.fuel c.prof) Piece.h (pieceLast c.fuel c.prof) n m
-    (piecesWS c ss) hc hr
+    (piecesWS c ss)
+    (fun k hk => by simpa only [pieceChunk, WS.adv_iterate_eq] using hc k hk)
+    (by simpa only [pieceRest, WS.adv_iterate_eq] using hr)
   simpa [certWalk, walkSt_eq, WS.closed, piecesWS] using this
 
 end PoissonReserve.Paper1

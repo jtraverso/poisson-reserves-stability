@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PoissonReserveAtlasChallenge",
+  "solution_module": "PoissonReserveAtlasSolution",
+  "theorem_names": [
+    "PoissonReserve.R019.canonicalEdge_row_injective",
+    "PoissonReserve.Paper1.large_block_reserves"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
