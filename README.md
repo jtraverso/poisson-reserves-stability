@@ -7,3 +7,5 @@ This formalization proves the finite range of Theorem 3.1 of *Poisson reserves f
 [PoissonReserveBridgeChallenge.lean](PoissonReserveBridgeChallenge.lean) states the complete hypotheses and the two compared declarations. The [solution](PoissonReserveBridgeSolution.lean) uses the finite bridge and the direct proof of its exceptional case. The source proof modules come from [commit 2737751](https://github.com/jtraverso/poisson-reserves-stability/commit/2737751c838b7594ce4d7160be6bad6a8737c72c).
 
 Build with `lake build`. On Linux with bubblewrap, run `lake comparator --config small-range.comparator.json` for the local comparison. The Palomar GitHub Actions preflight can also be started manually.
+
+The certificates for sizes 35 through 47 are checked in groups of up to five rows. Lean composes the row checks and checks the same boundary and bank conditions.

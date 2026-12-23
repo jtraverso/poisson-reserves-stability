@@ -32,7 +32,7 @@ needs = ["BridgeBatch002"]
 
 [[lean_lib]]
 name = "BridgeBatch004"
-roots = ["PoissonReserve.Paper1.LocalCatalogue", "PoissonReserve.FiniteLaw", "PoissonReserve.Paper1.BridgeRayCheck", "PoissonReserve.Paper1.LocalUse", "PoissonReserve.Paper1.LocalSound"]
+roots = ["PoissonReserve.Paper1.LocalCatalogue", "PoissonReserve.FiniteLaw", "PoissonReserve.Paper1.BridgeRayCheck", "PoissonReserve.Paper1.BridgeRayRows", "PoissonReserve.Paper1.LocalUse", "PoissonReserve.Paper1.LocalSound"]
 needs = ["BridgeBatch003"]
 
 [[lean_lib]]
