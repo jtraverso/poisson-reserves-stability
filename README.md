@@ -9,3 +9,5 @@ This formalization proves the atlas range of Theorem 3.1 of *Poisson reserves fo
 Build with `lake build`. On Linux with bubblewrap, run `lake comparator --config large-range.comparator.json` for the local comparison. The Palomar GitHub Actions preflight can also be started manually.
 
 The certificate checker computes each chunk's starting position directly and uses integer homogeneous Bernstein coefficients with a positive common denominator. Lean proves the sign test for the original rational polynomial. The stored certificate data are unchanged.
+
+The atlas checks the original covering tree in thirty subtrees and reassembles their coverage in Lean. Its readers look up pre-normalized prices, with an equality proof against the original price list.
