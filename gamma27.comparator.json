@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PoissonReserveSharp27Challenge",
+  "solution_module": "PoissonReserveSharp27Solution",
+  "theorem_names": [
+    "PoissonReserve.R019.canonicalEdge_row_injective",
+    "PoissonReserve.Paper1.rescue27_exact_reserve",
+    "PoissonReserve.Paper1.redirection27_exact_reserve",
+    "PoissonReserve.Paper1.twoBlockOptimalReserve_isGreatest"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

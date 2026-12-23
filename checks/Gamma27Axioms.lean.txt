@@ -1,0 +1,6 @@
+import PoissonReserveSharp27Solution
+
+#print axioms PoissonReserve.R019.canonicalEdge_row_injective
+#print axioms PoissonReserve.Paper1.rescue27_exact_reserve
+#print axioms PoissonReserve.Paper1.redirection27_exact_reserve
+#print axioms PoissonReserve.Paper1.twoBlockOptimalReserve_isGreatest
