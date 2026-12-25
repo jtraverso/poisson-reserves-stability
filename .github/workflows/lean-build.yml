@@ -63,6 +63,7 @@ jobs:
         working-directory: src
         run: |
           targets="+PoissonReserve.Paper1.WarmVertexSplit +PoissonReserve.Paper1.WarmAdaptiveSplit +PoissonReserve.Paper1.WarmAtlas +PoissonReserve.Paper1.QLit"
+          if [ -f PoissonReserve/Paper1/WarmNatBand.lean ]; then targets="$targets +PoissonReserve.Paper1.WarmNatBand"; fi
           if [ -f PoissonReserve/Paper1/WarmNatRec.lean ]; then targets="$targets +PoissonReserve.Paper1.WarmNatRec"; fi
           /usr/bin/time -v lake build $targets 2>&1 | grep -E 'Built PoissonReserve|error|completed|Elapsed|Maximum resident|User time' | tail -450
       - name: Save compiled base modules

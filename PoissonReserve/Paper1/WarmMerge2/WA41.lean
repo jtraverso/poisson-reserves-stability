@@ -3,6 +3,7 @@ module
 public import PoissonReserve.Paper1.WarmVertexSplit
 public import PoissonReserve.Paper1.WarmAdaptiveSplit
 public import PoissonReserve.Paper1.QLit
+public import PoissonReserve.Paper1.WarmNatBand
 
 @[expose] public section
 
@@ -1158,18 +1159,18 @@ noncomputable def WA_41_sw : List St :=
   ⟨344, [(qlit (-1216906974271947139726979930338783545117147447977934567622659406705631228786873694772164491202500122687899591507998632291313068377383189992018483252068602157450747956942125868183508222109) 47000817551841258981246337557234352529883779344854365777924904839505693716640241080048799900362457394651918646193735348091543857819684389056142889145601866304140468982015590400000000000000), (qlit (55712799751238705233556288931511022538509100747463691260269944192635050734213209913170420273231572301) 677556644512229822690196907465305557714376425927229122165617637669565961421359113463136256000000000000), (qlit (-7813764356038702669) 86867738290000000000), (qlit (117698004829152) 3393271026953125)], (qlit (-7813764356038702669) 43433869145000000000), (qlit (706188028974912) 3393271026953125), (qlit (1079865217578603142024093422849969265067686922688662691245092654906311411094418073742838607750230151704296632253896631404504769292645774370723968144402634524053548480982598233323452939556409) 1806136855045314763415291167299521346369859014547114420919190175644161000341658373902939734205900137385286993234617917266646021961474525398715807946696570644014336370202373369586025000000000), (qlit (139954388099142224853313365726679600914523909358676394973103744939926150720887032673309980435035224802426547273238144765256294116354995396044432200319544124915753094382690232894647952298097) 802727491131251005962351629910898376164381784243161964852973411397404889040737055067973215202622283282349774770941296562953787538433122399429247976309586952895260608978832608704900000000000)⟩,
   ⟨345, [(qlit (316476966621935587042714402515982887162243195178086914232302511357248706943995383107254095882179989496100040112604224533806020023176627764806962771806604268388011838449363873671) 5410618312051975836154388906587745411172000636285285490644596456605373616967487536971627064605420313936887540691343507533554302904331364635111520312335953452177817600000000000000), (qlit (-90944605795886693643051245099051854191517164683081158728919066660574509262437763696047273117) 857985166455348270077789541367183342014710198482769815857467055778369750811541504000000000000), (qlit (1) 20), (0 : ℚ)], (qlit (1) 10), (0 : ℚ), (qlit (1455748020806574322718932765609861931201902148662188612110756032806266936781474770422042978765245231143901986404613158431911756487508737537980364269073977984863698058646932698401659637028409) 1806136855045314763415291167299521346369859014547114420919190175644161000341658373902939734205900137385286993234617917266646021961474525398715807946696570644014336370202373369586025000000000), (qlit (364638021650726277399872637633301769220944839073068315967937661827709192615752109726430167313078091503301540958856268318831208153062008633487835480732342930364354603062311283024826277239877) 802727491131251005962351629910898376164381784243161964852973411397404889040737055067973215202622283282349774770941296562953787538433122399429247976309586952895260608978832608704900000000000)⟩]
 
-theorem WA_41_r : arecRest WA_41 = true := by decide +kernel
-theorem WA_41_b : arecBands WA_41 = true := by decide +kernel
-theorem WA_41_c0 : cellChunk WA_41.cert WA_41_sc 40 0 = true := by decide +kernel
-theorem WA_41_c1 : cellChunk WA_41.cert WA_41_sc 40 1 = true := by decide +kernel
-theorem WA_41_c2 : cellChunk WA_41.cert WA_41_sc 40 2 = true := by decide +kernel
-theorem WA_41_c3 : cellChunk WA_41.cert WA_41_sc 40 3 = true := by decide +kernel
-theorem WA_41_c4 : cellChunk WA_41.cert WA_41_sc 40 4 = true := by decide +kernel
-theorem WA_41_c5 : cellChunk WA_41.cert WA_41_sc 40 5 = true := by decide +kernel
-theorem WA_41_c6 : cellChunk WA_41.cert WA_41_sc 40 6 = true := by decide +kernel
-theorem WA_41_c7 : cellChunk WA_41.cert WA_41_sc 40 7 = true := by decide +kernel
-theorem WA_41_c8 : cellChunk WA_41.cert WA_41_sc 40 8 = true := by decide +kernel
-theorem WA_41_cR : cellRest WA_41.cert WA_41_sc 40 9 = true := by decide +kernel
+theorem WA_41_r : arecRest WA_41 = true := arecRest_of_nat (by decide +kernel)
+theorem WA_41_b : arecBands WA_41 = true := arecBands_of_nat (by decide +kernel)
+theorem WA_41_c0 : cellChunk WA_41.cert WA_41_sc 40 0 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c1 : cellChunk WA_41.cert WA_41_sc 40 1 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c2 : cellChunk WA_41.cert WA_41_sc 40 2 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c3 : cellChunk WA_41.cert WA_41_sc 40 3 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c4 : cellChunk WA_41.cert WA_41_sc 40 4 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c5 : cellChunk WA_41.cert WA_41_sc 40 5 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c6 : cellChunk WA_41.cert WA_41_sc 40 6 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c7 : cellChunk WA_41.cert WA_41_sc 40 7 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_c8 : cellChunk WA_41.cert WA_41_sc 40 8 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_41_cR : cellRest WA_41.cert WA_41_sc 40 9 = true := cellRest_of_nat (by decide +kernel)
 theorem WA_41_c : certCells WA_41.cert WA_41_sc = true :=
   certCells_of_chunks 40 9
   (fun k hk => match k, hk with
@@ -1184,15 +1185,15 @@ theorem WA_41_c : certCells WA_41.cert WA_41_sc = true :=
     | 8, _ => WA_41_c8
     | _ + 9, hk => absurd hk (by omega))
   WA_41_cR
-theorem WA_41_w0 : pieceChunk WA_41.cert WA_41_sw 40 0 = true := by decide +kernel
-theorem WA_41_w1 : pieceChunk WA_41.cert WA_41_sw 40 1 = true := by decide +kernel
-theorem WA_41_w2 : pieceChunk WA_41.cert WA_41_sw 40 2 = true := by decide +kernel
-theorem WA_41_w3 : pieceChunk WA_41.cert WA_41_sw 40 3 = true := by decide +kernel
-theorem WA_41_w4 : pieceChunk WA_41.cert WA_41_sw 40 4 = true := by decide +kernel
-theorem WA_41_w5 : pieceChunk WA_41.cert WA_41_sw 40 5 = true := by decide +kernel
-theorem WA_41_w6 : pieceChunk WA_41.cert WA_41_sw 40 6 = true := by decide +kernel
-theorem WA_41_w7 : pieceChunk WA_41.cert WA_41_sw 40 7 = true := by decide +kernel
-theorem WA_41_wR : pieceRest WA_41.cert WA_41_sw 40 8 = true := by decide +kernel
+theorem WA_41_w0 : pieceChunk WA_41.cert WA_41_sw 40 0 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_w1 : pieceChunk WA_41.cert WA_41_sw 40 1 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_w2 : pieceChunk WA_41.cert WA_41_sw 40 2 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_w3 : pieceChunk WA_41.cert WA_41_sw 40 3 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_w4 : pieceChunk WA_41.cert WA_41_sw 40 4 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_w5 : pieceChunk WA_41.cert WA_41_sw 40 5 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_w6 : pieceChunk WA_41.cert WA_41_sw 40 6 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_w7 : pieceChunk WA_41.cert WA_41_sw 40 7 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_41_wR : pieceRest WA_41.cert WA_41_sw 40 8 = true := pieceRest_of_nat (by decide +kernel)
 theorem WA_41_w : certWalk WA_41.cert WA_41_sw = true :=
   certWalk_of_chunks 40 8
   (fun k hk => match k, hk with

@@ -377,7 +377,7 @@ needs = ["AtlasBatch071"]
 
 [[lean_lib]]
 name = "AtlasBatch072N"
-roots = ["PoissonReserve.Paper1.WarmNatRec"]
+roots = ["PoissonReserve.Paper1.WarmNatRec", "PoissonReserve.Paper1.WarmNatBand"]
 needs = ["AtlasBatch072"]
 
 [[lean_lib]]

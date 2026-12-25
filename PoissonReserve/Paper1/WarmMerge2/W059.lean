@@ -2,7 +2,7 @@ module
 
 public import PoissonReserve.Paper1.WarmAtlas
 public import PoissonReserve.Paper1.WarmChunk
-public import PoissonReserve.Paper1.WarmNatRec
+public import PoissonReserve.Paper1.WarmNatBand
 public import PoissonReserve.Paper1.QLit
 
 @[expose] public section

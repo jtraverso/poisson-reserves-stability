@@ -3,6 +3,7 @@ module
 public import PoissonReserve.Paper1.WarmVertexSplit
 public import PoissonReserve.Paper1.WarmAdaptiveSplit
 public import PoissonReserve.Paper1.QLit
+public import PoissonReserve.Paper1.WarmNatBand
 
 @[expose] public section
 
@@ -796,10 +797,10 @@ noncomputable def WV_05_v0_sw : List St :=
   ⟨99, [(qlit (4339102574675197691) 838860800000000000000), (qlit (1501240918613) 163840000000000), (qlit (-162219017) 5000000000), (qlit (19629477) 1000000000)], (qlit (-162219017) 2500000000), (qlit (58888431) 500000000), (qlit (111800422143576844094869077798567557912742631) 847627347731225316153123480483920521500000000), (qlit (142350966239792141339579807016626984801478649) 941808164145805906836803867204356135000000000)⟩,
   ⟨100, [(qlit (49522900826450788091) 838860800000000000000), (qlit (-87046944650327) 819200000000000), (qlit (1) 20), (0 : ℚ)], (qlit (1) 10), (0 : ℚ), (qlit (52907827826185845311585468207120489598104041) 211906836932806329038280870120980130375000000), (qlit (297643460490495643575204154840938274436526367) 941808164145805906836803867204356135000000000)⟩]
 
-theorem WV_05_v0_h : certHead WV_05_v0.toCert = true := by decide +kernel
-theorem WV_05_v0_c0 : cellChunk WV_05_v0.toCert WV_05_v0_sc 40 0 = true := by decide +kernel
-theorem WV_05_v0_c1 : cellChunk WV_05_v0.toCert WV_05_v0_sc 40 1 = true := by decide +kernel
-theorem WV_05_v0_cR : cellRest WV_05_v0.toCert WV_05_v0_sc 40 2 = true := by decide +kernel
+theorem WV_05_v0_h : certHead WV_05_v0.toCert = true := certHead_of_nat (by decide +kernel)
+theorem WV_05_v0_c0 : cellChunk WV_05_v0.toCert WV_05_v0_sc 40 0 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v0_c1 : cellChunk WV_05_v0.toCert WV_05_v0_sc 40 1 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v0_cR : cellRest WV_05_v0.toCert WV_05_v0_sc 40 2 = true := cellRest_of_nat (by decide +kernel)
 theorem WV_05_v0_c : certCells WV_05_v0.toCert WV_05_v0_sc = true :=
   certCells_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -807,9 +808,9 @@ theorem WV_05_v0_c : certCells WV_05_v0.toCert WV_05_v0_sc = true :=
     | 1, _ => WV_05_v0_c1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v0_cR
-theorem WV_05_v0_w0 : pieceChunk WV_05_v0.toCert WV_05_v0_sw 40 0 = true := by decide +kernel
-theorem WV_05_v0_w1 : pieceChunk WV_05_v0.toCert WV_05_v0_sw 40 1 = true := by decide +kernel
-theorem WV_05_v0_wR : pieceRest WV_05_v0.toCert WV_05_v0_sw 40 2 = true := by decide +kernel
+theorem WV_05_v0_w0 : pieceChunk WV_05_v0.toCert WV_05_v0_sw 40 0 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v0_w1 : pieceChunk WV_05_v0.toCert WV_05_v0_sw 40 1 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v0_wR : pieceRest WV_05_v0.toCert WV_05_v0_sw 40 2 = true := pieceRest_of_nat (by decide +kernel)
 theorem WV_05_v0_w : certWalk WV_05_v0.toCert WV_05_v0_sw = true :=
   certWalk_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -817,7 +818,7 @@ theorem WV_05_v0_w : certWalk WV_05_v0.toCert WV_05_v0_sw = true :=
     | 1, _ => WV_05_v0_w1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v0_wR
-theorem WV_05_v0_q : vertRest WV_05 (WV_05.pts[0]!) WV_05_v0 = true := by decide +kernel
+theorem WV_05_v0_q : vertRest WV_05 (WV_05.pts[0]!) WV_05_v0 = true := vertRest_of_nat (by decide +kernel)
 theorem WV_05_v0_ok : vertOK WV_05 (WV_05.pts[0]!) (WV_05.certs[0]!) = true :=
   vertOK_of_parts (certOKJ_of_certOK (c := WV_05_v0) rfl (certOK_of_parts WV_05_v0_h WV_05_v0_c WV_05_v0_w)) WV_05_v0_q
 
@@ -1033,10 +1034,10 @@ noncomputable def WV_05_v1_sw : List St :=
   ⟨99, [(qlit (13006055933990962373) 2516582400000000000000), (qlit (1502919276797) 163840000000000), (qlit (-162219017) 5000000000), (qlit (19629477) 1000000000)], (qlit (-162219017) 2500000000), (qlit (58888431) 500000000), (qlit (3331271323693822319081219986047981777689) 21637553316449607646618932373450500000000), (qlit (13637527586855240108569450182732805762003) 86550213265798430586475729493802000000000)⟩,
   ⟨100, [(qlit (148557450689317733573) 2516582400000000000000), (qlit (-87038552859407) 819200000000000), (qlit (1) 20), (0 : ℚ)], (qlit (1) 10), (0 : ℚ), (qlit (293983722733147504441560137539159689001) 1081877665822480382330946618672525000000), (qlit (139542925601411778095846768326249964875283) 432751066328992152932378647469010000000000)⟩]
 
-theorem WV_05_v1_h : certHead WV_05_v1.toCert = true := by decide +kernel
-theorem WV_05_v1_c0 : cellChunk WV_05_v1.toCert WV_05_v1_sc 40 0 = true := by decide +kernel
-theorem WV_05_v1_c1 : cellChunk WV_05_v1.toCert WV_05_v1_sc 40 1 = true := by decide +kernel
-theorem WV_05_v1_cR : cellRest WV_05_v1.toCert WV_05_v1_sc 40 2 = true := by decide +kernel
+theorem WV_05_v1_h : certHead WV_05_v1.toCert = true := certHead_of_nat (by decide +kernel)
+theorem WV_05_v1_c0 : cellChunk WV_05_v1.toCert WV_05_v1_sc 40 0 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v1_c1 : cellChunk WV_05_v1.toCert WV_05_v1_sc 40 1 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v1_cR : cellRest WV_05_v1.toCert WV_05_v1_sc 40 2 = true := cellRest_of_nat (by decide +kernel)
 theorem WV_05_v1_c : certCells WV_05_v1.toCert WV_05_v1_sc = true :=
   certCells_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -1044,9 +1045,9 @@ theorem WV_05_v1_c : certCells WV_05_v1.toCert WV_05_v1_sc = true :=
     | 1, _ => WV_05_v1_c1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v1_cR
-theorem WV_05_v1_w0 : pieceChunk WV_05_v1.toCert WV_05_v1_sw 40 0 = true := by decide +kernel
-theorem WV_05_v1_w1 : pieceChunk WV_05_v1.toCert WV_05_v1_sw 40 1 = true := by decide +kernel
-theorem WV_05_v1_wR : pieceRest WV_05_v1.toCert WV_05_v1_sw 40 2 = true := by decide +kernel
+theorem WV_05_v1_w0 : pieceChunk WV_05_v1.toCert WV_05_v1_sw 40 0 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v1_w1 : pieceChunk WV_05_v1.toCert WV_05_v1_sw 40 1 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v1_wR : pieceRest WV_05_v1.toCert WV_05_v1_sw 40 2 = true := pieceRest_of_nat (by decide +kernel)
 theorem WV_05_v1_w : certWalk WV_05_v1.toCert WV_05_v1_sw = true :=
   certWalk_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -1054,7 +1055,7 @@ theorem WV_05_v1_w : certWalk WV_05_v1.toCert WV_05_v1_sw = true :=
     | 1, _ => WV_05_v1_w1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v1_wR
-theorem WV_05_v1_q : vertRest WV_05 (WV_05.pts[1]!) WV_05_v1 = true := by decide +kernel
+theorem WV_05_v1_q : vertRest WV_05 (WV_05.pts[1]!) WV_05_v1 = true := vertRest_of_nat (by decide +kernel)
 theorem WV_05_v1_ok : vertOK WV_05 (WV_05.pts[1]!) (WV_05.certs[1]!) = true :=
   vertOK_of_parts (certOKJ_of_certOK (c := WV_05_v1) rfl (certOK_of_parts WV_05_v1_h WV_05_v1_c WV_05_v1_w)) WV_05_v1_q
 
@@ -1270,10 +1271,10 @@ noncomputable def WV_05_v2_sw : List St :=
   ⟨99, [(qlit (3250787226954204721) 629145600000000000000), (qlit (18788380017149) 2048000000000000), (qlit (-64887611) 2000000000), (qlit (7851791) 400000000)], (qlit (-64887611) 1000000000), (qlit (23555373) 200000000), (qlit (1182233584728481384749162792557063411) 8885215491138372372684662652187500000), (qlit (72883334520431210678506307472010094009) 473878159527379859876515341450000000000)⟩,
   ⟨100, [(qlit (37138636778973660721) 629145600000000000000), (qlit (-217594499112451) 2048000000000000), (qlit (1) 20), (0 : ℚ)], (qlit (1) 10), (0 : ℚ), (qlit (35659302561987106624105183893028680851) 142163447858213957962954602435000000000), (qlit (151019972149977764863059677128549869959) 473878159527379859876515341450000000000)⟩]
 
-theorem WV_05_v2_h : certHead WV_05_v2.toCert = true := by decide +kernel
-theorem WV_05_v2_c0 : cellChunk WV_05_v2.toCert WV_05_v2_sc 40 0 = true := by decide +kernel
-theorem WV_05_v2_c1 : cellChunk WV_05_v2.toCert WV_05_v2_sc 40 1 = true := by decide +kernel
-theorem WV_05_v2_cR : cellRest WV_05_v2.toCert WV_05_v2_sc 40 2 = true := by decide +kernel
+theorem WV_05_v2_h : certHead WV_05_v2.toCert = true := certHead_of_nat (by decide +kernel)
+theorem WV_05_v2_c0 : cellChunk WV_05_v2.toCert WV_05_v2_sc 40 0 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v2_c1 : cellChunk WV_05_v2.toCert WV_05_v2_sc 40 1 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v2_cR : cellRest WV_05_v2.toCert WV_05_v2_sc 40 2 = true := cellRest_of_nat (by decide +kernel)
 theorem WV_05_v2_c : certCells WV_05_v2.toCert WV_05_v2_sc = true :=
   certCells_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -1281,9 +1282,9 @@ theorem WV_05_v2_c : certCells WV_05_v2.toCert WV_05_v2_sc = true :=
     | 1, _ => WV_05_v2_c1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v2_cR
-theorem WV_05_v2_w0 : pieceChunk WV_05_v2.toCert WV_05_v2_sw 40 0 = true := by decide +kernel
-theorem WV_05_v2_w1 : pieceChunk WV_05_v2.toCert WV_05_v2_sw 40 1 = true := by decide +kernel
-theorem WV_05_v2_wR : pieceRest WV_05_v2.toCert WV_05_v2_sw 40 2 = true := by decide +kernel
+theorem WV_05_v2_w0 : pieceChunk WV_05_v2.toCert WV_05_v2_sw 40 0 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v2_w1 : pieceChunk WV_05_v2.toCert WV_05_v2_sw 40 1 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v2_wR : pieceRest WV_05_v2.toCert WV_05_v2_sw 40 2 = true := pieceRest_of_nat (by decide +kernel)
 theorem WV_05_v2_w : certWalk WV_05_v2.toCert WV_05_v2_sw = true :=
   certWalk_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -1291,7 +1292,7 @@ theorem WV_05_v2_w : certWalk WV_05_v2.toCert WV_05_v2_sw = true :=
     | 1, _ => WV_05_v2_w1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v2_wR
-theorem WV_05_v2_q : vertRest WV_05 (WV_05.pts[2]!) WV_05_v2 = true := by decide +kernel
+theorem WV_05_v2_q : vertRest WV_05 (WV_05.pts[2]!) WV_05_v2 = true := vertRest_of_nat (by decide +kernel)
 theorem WV_05_v2_ok : vertOK WV_05 (WV_05.pts[2]!) (WV_05.certs[2]!) = true :=
   vertOK_of_parts (certOKJ_of_certOK (c := WV_05_v2) rfl (certOK_of_parts WV_05_v2_h WV_05_v2_c WV_05_v2_w)) WV_05_v2_q
 
@@ -1507,10 +1508,10 @@ noncomputable def WV_05_v3_sw : List St :=
   ⟨99, [(qlit (12991950306256437163) 2516582400000000000000), (qlit (37618077493427) 4096000000000000), (qlit (-64887611) 2000000000), (qlit (7851791) 400000000)], (qlit (-64887611) 1000000000), (qlit (23555373) 200000000), (qlit (43838506243846049375166812740846997) 281207887057721711267246941875000000), (qlit (3522715922750951504699755311504623831) 22496630964617736901379755350000000000)⟩,
   ⟨100, [(qlit (148543348514334261163) 2516582400000000000000), (qlit (-435147680765773) 4096000000000000), (qlit (1) 20), (0 : ℚ)], (qlit (1) 10), (0 : ℚ), (qlit (615666316758228692565266677885773751) 2249663096461773690137975535000000000), (qlit (7232131658055395670594805774930592681) 22496630964617736901379755350000000000)⟩]
 
-theorem WV_05_v3_h : certHead WV_05_v3.toCert = true := by decide +kernel
-theorem WV_05_v3_c0 : cellChunk WV_05_v3.toCert WV_05_v3_sc 40 0 = true := by decide +kernel
-theorem WV_05_v3_c1 : cellChunk WV_05_v3.toCert WV_05_v3_sc 40 1 = true := by decide +kernel
-theorem WV_05_v3_cR : cellRest WV_05_v3.toCert WV_05_v3_sc 40 2 = true := by decide +kernel
+theorem WV_05_v3_h : certHead WV_05_v3.toCert = true := certHead_of_nat (by decide +kernel)
+theorem WV_05_v3_c0 : cellChunk WV_05_v3.toCert WV_05_v3_sc 40 0 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v3_c1 : cellChunk WV_05_v3.toCert WV_05_v3_sc 40 1 = true := cellChunk_of_nat (by decide +kernel)
+theorem WV_05_v3_cR : cellRest WV_05_v3.toCert WV_05_v3_sc 40 2 = true := cellRest_of_nat (by decide +kernel)
 theorem WV_05_v3_c : certCells WV_05_v3.toCert WV_05_v3_sc = true :=
   certCells_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -1518,9 +1519,9 @@ theorem WV_05_v3_c : certCells WV_05_v3.toCert WV_05_v3_sc = true :=
     | 1, _ => WV_05_v3_c1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v3_cR
-theorem WV_05_v3_w0 : pieceChunk WV_05_v3.toCert WV_05_v3_sw 40 0 = true := by decide +kernel
-theorem WV_05_v3_w1 : pieceChunk WV_05_v3.toCert WV_05_v3_sw 40 1 = true := by decide +kernel
-theorem WV_05_v3_wR : pieceRest WV_05_v3.toCert WV_05_v3_sw 40 2 = true := by decide +kernel
+theorem WV_05_v3_w0 : pieceChunk WV_05_v3.toCert WV_05_v3_sw 40 0 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v3_w1 : pieceChunk WV_05_v3.toCert WV_05_v3_sw 40 1 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WV_05_v3_wR : pieceRest WV_05_v3.toCert WV_05_v3_sw 40 2 = true := pieceRest_of_nat (by decide +kernel)
 theorem WV_05_v3_w : certWalk WV_05_v3.toCert WV_05_v3_sw = true :=
   certWalk_of_chunks 40 2
   (fun k hk => match k, hk with
@@ -1528,7 +1529,7 @@ theorem WV_05_v3_w : certWalk WV_05_v3.toCert WV_05_v3_sw = true :=
     | 1, _ => WV_05_v3_w1
     | _ + 2, hk => absurd hk (by omega))
   WV_05_v3_wR
-theorem WV_05_v3_q : vertRest WV_05 (WV_05.pts[3]!) WV_05_v3 = true := by decide +kernel
+theorem WV_05_v3_q : vertRest WV_05 (WV_05.pts[3]!) WV_05_v3 = true := vertRest_of_nat (by decide +kernel)
 theorem WV_05_v3_ok : vertOK WV_05 (WV_05.pts[3]!) (WV_05.certs[3]!) = true :=
   vertOK_of_parts (certOKJ_of_certOK (c := WV_05_v3) rfl (certOK_of_parts WV_05_v3_h WV_05_v3_c WV_05_v3_w)) WV_05_v3_q
 

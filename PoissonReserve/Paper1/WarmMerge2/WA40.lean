@@ -3,7 +3,7 @@ module
 public import PoissonReserve.Paper1.WarmVertexSplit
 public import PoissonReserve.Paper1.WarmAdaptiveSplit
 public import PoissonReserve.Paper1.QLit
-public import PoissonReserve.Paper1.WarmNatRec
+public import PoissonReserve.Paper1.WarmNatBand
 
 @[expose] public section
 
@@ -436,7 +436,7 @@ noncomputable def WA_40_sw : List St :=
   ⟨117, [(qlit (37174936073033247397) 629145600000000000000), (qlit (-27242951968251) 256000000000000), (qlit (1) 20), (0 : ℚ)], (qlit (1) 10), (0 : ℚ), (qlit (2845167438441438518366302250251022324557) 3784303511207258264868885296254200000000), (qlit (364738368690450423080653389587994204321233) 946075877801814566217221324063550000000000)⟩]
 
 theorem WA_40_r : arecRest WA_40 = true := arecRest_of_nat (by decide +kernel)
-theorem WA_40_b : arecBands WA_40 = true := by decide +kernel
+theorem WA_40_b : arecBands WA_40 = true := arecBands_of_nat (by decide +kernel)
 theorem WA_40_c0 : cellChunk WA_40.cert WA_40_sc 40 0 = true := cellChunk_of_nat (by decide +kernel)
 theorem WA_40_c1 : cellChunk WA_40.cert WA_40_sc 40 1 = true := cellChunk_of_nat (by decide +kernel)
 theorem WA_40_c2 : cellChunk WA_40.cert WA_40_sc 40 2 = true := cellChunk_of_nat (by decide +kernel)

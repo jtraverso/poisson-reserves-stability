@@ -1,7 +1,7 @@
 module
 
 public import PoissonReserve.Paper1.WarmVertexSplit
-public import PoissonReserve.Paper1.WarmNatRec
+public import PoissonReserve.Paper1.WarmNatBand
 public import PoissonReserve.Paper1.QLit
 
 
@@ -5447,27 +5447,27 @@ theorem VR_1ae24ad1e58e_v7_ok : vertOK VR_1ae24ad1e58e (VR_1ae24ad1e58e.pts[7]!)
 
 theorem VR_1ae24ad1e58e_r : vrecRest VR_1ae24ad1e58e = true := by decide +kernel
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b0H : vbandHead VR_1ae24ad1e58e VR_1ae24ad1e58e_b0 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b0H : vbandHead VR_1ae24ad1e58e VR_1ae24ad1e58e_b0 = true := vbandHead_of_nat (by decide +kernel)
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b0S : vbandSegs VR_1ae24ad1e58e VR_1ae24ad1e58e_b0 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b0S : vbandSegs VR_1ae24ad1e58e VR_1ae24ad1e58e_b0 = true := vbandSegs_of_nat (by decide +kernel)
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b0C : vbandCells VR_1ae24ad1e58e VR_1ae24ad1e58e_b0 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b0C : vbandCells VR_1ae24ad1e58e VR_1ae24ad1e58e_b0 = true := vbandCells_of_nat (by decide +kernel)
 theorem VR_1ae24ad1e58e_b0ok : vbandOK VR_1ae24ad1e58e VR_1ae24ad1e58e_b0 = true :=
   vbandOK_of_parts VR_1ae24ad1e58e_b0H VR_1ae24ad1e58e_b0S VR_1ae24ad1e58e_b0C
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b1H : vbandHead VR_1ae24ad1e58e VR_1ae24ad1e58e_b1 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b1H : vbandHead VR_1ae24ad1e58e VR_1ae24ad1e58e_b1 = true := vbandHead_of_nat (by decide +kernel)
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b1S : vbandSegs VR_1ae24ad1e58e VR_1ae24ad1e58e_b1 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b1S : vbandSegs VR_1ae24ad1e58e VR_1ae24ad1e58e_b1 = true := vbandSegs_of_nat (by decide +kernel)
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b1C : vbandCells VR_1ae24ad1e58e VR_1ae24ad1e58e_b1 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b1C : vbandCells VR_1ae24ad1e58e VR_1ae24ad1e58e_b1 = true := vbandCells_of_nat (by decide +kernel)
 theorem VR_1ae24ad1e58e_b1ok : vbandOK VR_1ae24ad1e58e VR_1ae24ad1e58e_b1 = true :=
   vbandOK_of_parts VR_1ae24ad1e58e_b1H VR_1ae24ad1e58e_b1S VR_1ae24ad1e58e_b1C
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b2H : vbandHead VR_1ae24ad1e58e VR_1ae24ad1e58e_b2 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b2H : vbandHead VR_1ae24ad1e58e VR_1ae24ad1e58e_b2 = true := vbandHead_of_nat (by decide +kernel)
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b2S : vbandSegs VR_1ae24ad1e58e VR_1ae24ad1e58e_b2 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b2S : vbandSegs VR_1ae24ad1e58e VR_1ae24ad1e58e_b2 = true := vbandSegs_of_nat (by decide +kernel)
 set_option maxHeartbeats 0 in
-theorem VR_1ae24ad1e58e_b2C : vbandCells VR_1ae24ad1e58e VR_1ae24ad1e58e_b2 = true := by decide +kernel
+theorem VR_1ae24ad1e58e_b2C : vbandCells VR_1ae24ad1e58e VR_1ae24ad1e58e_b2 = true := vbandCells_of_nat (by decide +kernel)
 theorem VR_1ae24ad1e58e_b2ok : vbandOK VR_1ae24ad1e58e VR_1ae24ad1e58e_b2 = true :=
   vbandOK_of_parts VR_1ae24ad1e58e_b2H VR_1ae24ad1e58e_b2S VR_1ae24ad1e58e_b2C
 theorem VR_1ae24ad1e58e_b : vrecBands VR_1ae24ad1e58e = true := by
