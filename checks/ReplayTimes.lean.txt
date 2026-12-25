@@ -1,0 +1,60 @@
+/-
+Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Juan Pablo Traverso Gianini
+-/
+import Lean
+
+/-!
+Time Lean's kernel on every theorem of the given compiled modules, by kind of check.
+Usage: `lake env lean --run checks/ReplayTimes.lean.txt MODULE...`
+Each theorem is added again to the kernel environment under a fresh name, one at a time.
+-/
+
+open Lean
+
+def kinds : List (Name × String) :=
+  [(`pieceChunk, "pieces"), (`pieceRest, "pieces"), (`pieceChunkJ, "pieces"), (`pieceRestJ, "pieces"),
+   (`pieceChunkN, "pieces"), (`pieceRestN, "pieces"), (`pieceChunkJN, "pieces"),
+   (`pieceRestJN, "pieces"),
+   (`cellChunk, "cells"), (`cellRest, "cells"), (`cellChunkJ, "cells"), (`cellRestJ, "cells"),
+   (`cellChunkN, "cells"), (`cellRestN, "cells"), (`cellChunkJN, "cells"), (`cellRestJN, "cells"),
+   (`certHead, "certHead"), (`certHeadJS, "certHead"), (`vertRest, "vertRest"),
+   (`vrecRest, "vrecRest"), (`recRest, "recRest"), (`arecRest, "arecRest"),
+   (`vbandSegs, "bands"), (`vbandCells, "bands"), (`vbandHead, "bands"), (`bandOK, "bands"),
+   (`arecBands, "bands"), (`vrecBands, "bands")].map
+    fun (n, s) => (`PoissonReserve.Paper1 ++ n, s)
+
+def kindOf (type : Expr) : String :=
+  (kinds.findSome? fun (n, s) => if (type.find? (·.isConstOf n)).isSome then some s else none).getD
+    "other"
+
+unsafe def main (args : List String) : IO Unit := do
+  initSearchPath (← findSysroot)
+  for a in args do
+    let m := a.toName
+    withImportModules #[{ module := m }] {} fun env => do
+      let some idx := env.getModuleIdx? m | throw <| IO.userError s!"no module {m}"
+      let kenv := env.toKernelEnv
+      let mut acc : Std.HashMap String (Nat × Nat × Nat) := {}
+      let mut total := 0
+      for n in env.header.moduleData[idx]!.constNames do
+        let some ci := env.find? n | continue
+        let decl? : Option (Declaration × String) := match ci with
+          | .thmInfo v => some (.thmDecl { v with name := n ++ `replayed, all := [n ++ `replayed] },
+              kindOf v.type)
+          | .defnInfo v => some (.defnDecl { v with name := n ++ `replayed, all := [n ++ `replayed] },
+              "data")
+          | _ => none
+        let some (decl, k) := decl? | continue
+        let t0 ← IO.monoNanosNow
+        match kenv.addDecl {} decl with
+        | .ok _ => pure ()
+        | .error _ => IO.println s!"REJECTED {n}"
+        let dt := ((← IO.monoNanosNow) - t0) / 1000
+        total := total + dt
+        let (c, s, mx) := acc.getD k (0, 0, 0)
+        acc := acc.insert k (c + 1, s + dt, max mx dt)
+      IO.println s!"REPLAY {m} total={total / 1000}ms"
+      for (k, c, s, mx) in acc.toList do
+        IO.println s!"REPLAY   {k}: n={c} sum={s / 1000}ms max={mx / 1000}ms"

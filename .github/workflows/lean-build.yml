@@ -1,0 +1,91 @@
+name: Lean build and memory report
+# Manual measurement of single modules: compile time and memory, then replay time by kind of check
+# in Lean's kernel and in con-ron. The base modules are cached between runs.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Commit whose sources are measured
+        required: true
+        type: string
+      modules:
+        description: Items MODULE:THEOREM to measure, separated by spaces
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: tools
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.source }}
+          path: src
+      - name: Make room for the Mathlib cache on the hosted runner
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+      - name: Install elan
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install pinned toolchain and dependencies
+        working-directory: src
+        run: |
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json
+      - name: Restore compiled base modules
+        id: base
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: src/.lake/build
+          key: base-${{ hashFiles('src/PoissonReserve/*.lean', 'src/PoissonReserve/Paper1/*.lean', 'src/lakefile.toml') }}
+      - name: Build the base modules
+        working-directory: src
+        run: |
+          targets="+PoissonReserve.Paper1.WarmVertexSplit +PoissonReserve.Paper1.WarmAdaptiveSplit +PoissonReserve.Paper1.WarmAtlas +PoissonReserve.Paper1.QLit"
+          if [ -f PoissonReserve/Paper1/WarmNat.lean ]; then targets="$targets +PoissonReserve.Paper1.WarmNat"; fi
+          /usr/bin/time -v lake build $targets 2>&1 | grep -E 'Built PoissonReserve|error|completed|Elapsed|Maximum resident|User time' | tail -450
+      - name: Save compiled base modules
+        if: steps.base.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: src/.lake/build
+          key: ${{ steps.base.outputs.cache-primary-key }}
+      - name: Compile and replay each module alone
+        working-directory: src
+        env:
+          MODULES: ${{ inputs.modules }}
+        run: |
+          set -u
+          measure() { /usr/bin/time -f "MEAS $1 $2 wall=%e cpu=%U rss_kib=%M" "${@:3}"; }
+          for item in $MODULES; do
+            m="${item%%:*}"; thm="${item#*:}"
+            f="${m//.//}"; o=".lake/build/lib/lean/$f"; x="$RUNNER_TEMP/x.ndjson"
+            mkdir -p "$(dirname "$o")"
+            measure compile "$m" lake env lean -j1 -R . -o "$o.olean" -i "$o.ilean" "$f.lean" 2>&1 | tail -20
+            measure leanchecker "$m" lake env leanchecker "$m" 2>&1 | tail -3
+            lake env lean --run ../tools/checks/ReplayTimes.lean.txt "$m" 2>&1 | tail -20
+            measure export "$m" lake env leanexport "$m" -- "$thm" 2>&1 > "$x" | tail -3
+            ls -la "$x" | awk '{print "MEAS exportsize", $5}'
+            measure con-ron "$m" lake env con-ron --jobs=1 --verified "$x" 2>&1 | tail -3
+          done
