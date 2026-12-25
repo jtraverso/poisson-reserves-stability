@@ -357,7 +357,7 @@ needs = ["AtlasBatch067"]
 
 [[lean_lib]]
 name = "AtlasBatch069"
-roots = ["PoissonReserve.Paper1.WarmSplit", "PoissonReserve.Paper1.WarmMain"]
+roots = ["PoissonReserve.Paper1.WarmSplit", "PoissonReserve.Paper1.WarmMain", "PoissonReserve.Paper1.NatFrac"]
 needs = ["AtlasBatch068"]
 
 [[lean_lib]]
@@ -372,13 +372,18 @@ needs = ["AtlasBatch070"]
 
 [[lean_lib]]
 name = "AtlasBatch072"
-roots = ["PoissonReserve.Paper1.WarmCombinedV", "PoissonReserve.Paper1.WarmVertexSplit"]
+roots = ["PoissonReserve.Paper1.WarmCombinedV", "PoissonReserve.Paper1.WarmVertexSplit", "PoissonReserve.Paper1.WarmNat"]
 needs = ["AtlasBatch071"]
+
+[[lean_lib]]
+name = "AtlasBatch072N"
+roots = ["PoissonReserve.Paper1.WarmNatRec"]
+needs = ["AtlasBatch072"]
 
 [[lean_lib]]
 name = "AtlasBatch073"
 roots = ["PoissonReserve.Paper1.WarmMerge2.Tree", "PoissonReserve.Paper1.WarmMerge2.W041", "PoissonReserve.Paper1.WarmMerge2.W013", "PoissonReserve.Paper1.WarmMerge2.W001", "PoissonReserve.Paper1.WarmMerge2.W016", "PoissonReserve.Paper1.WarmMerge2.W045"]
-needs = ["AtlasBatch072"]
+needs = ["AtlasBatch072N"]
 
 [[lean_lib]]
 name = "AtlasBatch074"
