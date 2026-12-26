@@ -29,6 +29,9 @@ def kindOf (type : Expr) : String :=
   (kinds.findSome? fun (n, s) => if (type.find? (·.isConstOf n)).isSome then some s else none).getD
     "other"
 
+/-- No heartbeat limit: the kernel's count is cumulative over the declarations of a thread. -/
+def opts : Options := maxHeartbeats.set {} 0
+
 unsafe def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   for a in args do
@@ -48,9 +51,9 @@ unsafe def main (args : List String) : IO Unit := do
           | _ => none
         let some (decl, k) := decl? | continue
         let t0 ← IO.monoNanosNow
-        match kenv.addDecl {} decl with
+        match kenv.addDecl opts decl with
         | .ok _ => pure ()
-        | .error _ => IO.println s!"REJECTED {n}"
+        | .error e => IO.println s!"REJECTED {n}: {← (e.toMessageData {}).toString}"
         let dt := ((← IO.monoNanosNow) - t0) / 1000
         total := total + dt
         let (c, s, mx) := acc.getD k (0, 0, 0)

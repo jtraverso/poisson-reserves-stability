@@ -83,10 +83,14 @@ jobs:
             m="${item%%:*}"; thm="${item#*:}"
             f="${m//.//}"; o=".lake/build/lib/lean/$f"; x="$RUNNER_TEMP/x.ndjson"
             mkdir -p "$(dirname "$o")"
-            measure compile "$m" lake env lean -j1 -R . -o "$o.olean" -i "$o.ilean" "$f.lean" 2>&1 | tail -20
+            measure compile "$m" lake env lean -j1 -R . -o "$o.olean" -i "$o.ilean" "$f.lean" 2>&1 | tail -40
             measure leanchecker "$m" lake env leanchecker "$m" 2>&1 | tail -3
-            lake env lean --run ../tools/checks/ReplayTimes.lean.txt "$m" 2>&1 | tail -20
+            lake env lean --run ../tools/checks/ReplayTimes.lean.txt "$m" 2>&1 | tail -40
             measure export "$m" lake env leanexport "$m" -- "$thm" 2>&1 > "$x" | tail -3
             ls -la "$x" | awk '{print "MEAS exportsize", $5}'
-            measure con-ron "$m" lake env con-ron --jobs=1 --verified "$x" 2>&1 | tail -3
+            measure con-ron "$m" lake env con-ron --jobs=1 --verified --progress "$x" > "$RUNNER_TEMP/c.log" 2>&1
+            grep -v '^con-ron: \(install\|check\) [0-9]' "$RUNNER_TEMP/c.log" | tail -4
+            # the slowest checks: time between consecutive completions
+            awk '/^con-ron: check [0-9]/ { t = $NF; gsub(/[^0-9.]/, "", t); printf "SLOW %.2f %s\n", t - p, $5; p = t }
+              /^con-ron: install done/ { p = $NF; gsub(/[^0-9.]/, "", p) }' "$RUNNER_TEMP/c.log" | sort -k2 -rn | head -25
           done
