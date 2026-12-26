@@ -24,6 +24,68 @@ noncomputable section
 namespace PoissonReserve.Paper1
 open F
 
+/-! ## Common denominators -/
+
+/-- Numerator and denominator times `k`. -/
+def up (k : ℕ) (x : F) : F := ⟨Nat.mul x.p k, Nat.mul x.n k, Nat.mul x.d k⟩
+
+theorem up_rep {k : ℕ} {x : F} {q : ℚ} (hk : 0 < k) (h : F.Rep x q) : F.Rep (up k x) q := by
+  refine ⟨Nat.mul_pos h.1 hk, ?_⟩
+  simp only [up, Nat.mul_eq]; push_cast
+  linear_combination (k : ℚ) * h.2
+
+/-- The sum, over the same denominator when the two agree. -/
+def addE (x y : F) : F :=
+  bite (Nat.beq x.d y.d) ⟨Nat.add x.p y.p, Nat.add x.n y.n, x.d⟩ (x.add y)
+
+theorem addE_rep {x y : F} {a b : ℚ} (hx : F.Rep x a) (hy : F.Rep y b) :
+    F.Rep (addE x y) (a + b) := by
+  unfold addE
+  cases h : Nat.beq x.d y.d with
+  | false => exact hx.add hy
+  | true =>
+    have e := Nat.eq_of_beq_eq_true h
+    refine ⟨hx.1, ?_⟩
+    have hy2 := hy.2
+    rw [← e] at hy2
+    simp only [bite_true, Nat.add_eq]; push_cast
+    linear_combination hx.2 + hy2
+
+def subE (x y : F) : F := addE x y.neg
+
+theorem subE_rep {x y : F} {a b : ℚ} (hx : F.Rep x a) (hy : F.Rep y b) :
+    F.Rep (subE x y) (a - b) := (addE_rep hx hy.neg).of_eq (by ring)
+
+/-- The fraction over the denominator `D`, if this is a multiple of its own. -/
+def atD (D : ℕ) (x : F) : F :=
+  let k := Nat.div D x.d
+  bite (Nat.ble 1 D &&& Nat.beq (Nat.mul x.d k) D) ⟨Nat.mul x.p k, Nat.mul x.n k, D⟩ x
+
+theorem atD_rep {D : ℕ} {x : F} {q : ℚ} (h : F.Rep x q) : F.Rep (atD D x) q := by
+  show F.Rep (bite (Nat.ble 1 D &&& Nat.beq (Nat.mul x.d (Nat.div D x.d)) D)
+    ⟨Nat.mul x.p (Nat.div D x.d), Nat.mul x.n (Nat.div D x.d), D⟩ x) q
+  generalize Nat.div D x.d = k
+  cases hb : (Nat.ble 1 D &&& Nat.beq (Nat.mul x.d k) D) with
+  | false => exact h
+  | true =>
+    rw [cand_eq_true] at hb
+    have h2 := Nat.eq_of_beq_eq_true hb.2
+    have h3 : (D : ℚ) = x.d * k := by rw [← h2, Nat.mul_eq]; push_cast; ring
+    rw [bite_true]
+    refine ⟨Nat.le_of_ble_eq_true hb.1, ?_⟩
+    simp only [Nat.mul_eq]; push_cast
+    rw [h3]; linear_combination (k : ℚ) * h.2
+
+/-- A common multiple of `d` and the denominators of a list. -/
+def lcmD (l : List ℚ) (d : ℕ) : ℕ :=
+  List.rec (motive := fun _ => ℕ → ℕ) (fun d => d)
+    (fun q _ ih d => ih (Nat.mul d (Nat.div q.den (Nat.gcd d q.den)))) l d
+
+/-- A common multiple of `d` and the denominators of the values of a step function. -/
+def lcmV (c : List (ℚ × ℚ)) (d : ℕ) : ℕ :=
+  List.rec (motive := fun _ => ℕ → ℕ) (fun d => d)
+    (fun q _ ih d => ih (Nat.mul d (Nat.div q.2.den (Nat.gcd d q.2.den)))) c d
+
 /-! ## Step functions -/
 
 /-- `stepQ v c z`. -/
@@ -127,36 +189,42 @@ structure F4 where
   (a b c d : F)
 
 /-- The integrals `integ1`, …, `integ4` over the segments of `a :: l`, where `Fa` is the primitive
-at `a`. On a segment the primitive is `c + D₀ z - D₁ z²`, and the shifted density `h₀ - h₁ z`. -/
-def integN (v w0 w1 h0 : F) (H0 e0 : ℚ) (Hc ec : List (ℚ × ℚ)) (l : List ℚ) (a : ℚ) (Fa : F) : F4 :=
+at `a`. On a segment the primitive is `c + D₀ z - D₁ z²`, and the shifted density `h₀ - h₁ z`. The
+breakpoints are taken over the denominator `Dx` and the values of the step functions over `Dh` and
+`De`; the factors `up` then give the terms of every sum the same denominator. -/
+def integN (Dx Dh De : ℕ) (v w0 w1 h0 : F) (H0 e0 : ℚ) (Hc ec : List (ℚ × ℚ)) (l : List ℚ) (a : ℚ)
+    (Fa : F) : F4 :=
   List.rec (motive := fun _ => ℚ → F → F4) (fun _ _ => ⟨⟨0, 0, 1⟩, ⟨0, 0, 1⟩, ⟨0, 0, 1⟩, ⟨0, 0, 1⟩⟩)
     (fun b _ ih a Fa =>
-      let x := ofQ a
-      let y := ofQ b
-      let m := (x.add y).divN 2
-      let dm := stepN m Hc H0
-      let em := stepN m ec e0
+      let x := atD Dx (ofQ a)
+      let y := atD Dx (ofQ b)
+      let m := (addE x y).divN 2
+      let dm := atD Dh (stepN m Hc H0)
+      let em := atD De (stepN m ec e0)
       let D0 := w0.mul dm
       let D1 := (w1.mul dm).divN 2
+      let D0' := up (Nat.mul 2 Dx) D0
       let x2 := x.mul x
       let y2 := y.mul y
-      let c := Fa.sub ((D0.mul x).sub (D1.mul x2))
-      let e1 := y.sub x
-      let e2 := (y2.sub x2).divN 2
-      let e3 := ((y2.mul y).sub (x2.mul x)).divN 3
-      let e4 := ((y2.mul y2).sub (x2.mul x2)).divN 4
-      let r := ih b ((c.add (D0.mul y)).sub (D1.mul y2))
+      let c := subE Fa (x.mul (subE D0' (D1.mul x)))
+      let e1 := subE y x
+      let e2 := (subE y2 x2).divN 2
+      let e3 := (subE (y2.mul y) (x2.mul x)).divN 3
+      let e4 := (subE (y2.mul y2) (x2.mul x2)).divN 4
+      let r := ih b (addE c (y.mul (subE D0' (D1.mul y))))
       let g := bite (y.le v) (⟨h0, ⟨0, 0, 1⟩⟩ : F × F)
-        (let hm := stepN (m.sub v) Hc H0
-         ⟨(w0.add (w1.mul v)).mul hm, w1.mul hm⟩)
-      ⟨(em.mul (((c.mul e1).add (D0.mul e2)).sub (D1.mul e3))).add r.a,
-        (em.mul (((c.mul e2).add (D0.mul e3)).sub (D1.mul e4))).add r.b,
-        (em.mul ((g.1.mul e1).sub (g.2.mul e2))).add r.c,
-        (em.mul ((g.1.mul e2).sub (g.2.mul e3))).add r.d⟩) l a Fa
+        (let hm := atD Dh (stepN (subE m v) Hc H0)
+         ⟨(addE (up Dx w0) (w1.mul v)).mul hm, w1.mul hm⟩)
+      ⟨addE (em.mul (subE (addE (up 3 (c.mul e1)) (up 3 (D0'.mul (e2)))) (up 2 (D1.mul e3)))) r.a,
+        addE (em.mul (subE (addE (up 6 (c.mul e2)) (up 4 (D0'.mul e3))) (up 3 (D1.mul e4)))) r.b,
+        addE (em.mul (subE (up 2 (g.1.mul e1)) (g.2.mul e2))) r.c,
+        addE (em.mul (subE (up 3 (g.1.mul e2)) (up 2 (g.2.mul e3)))) r.d⟩) l a Fa
 
-theorem integN_rep (bc : ABonus) : ∀ (l : List ℚ) (a : ℚ) (Fa : F) (fa : ℚ), F.Rep Fa fa →
-    let r := integN (ofQ bc.v) (ofQ bc.w0) (ofQ bc.w1) ((ofQ bc.w0).mul (stepN ⟨0, 0, 1⟩ bc.Hc bc.H0))
-      bc.H0 bc.e0 bc.Hc bc.ec l a Fa
+theorem integN_rep (bc : ABonus) {Dx : ℕ} (Dh De : ℕ) (hD : 0 < Dx) {h0 : F}
+    (rh0 : F.Rep h0 (bc.w0 * stepQ bc.H0 bc.Hc 0)) {v w0 w1 : F} (rv : F.Rep v bc.v)
+    (r0 : F.Rep w0 bc.w0) (r1 : F.Rep w1 bc.w1) :
+    ∀ (l : List ℚ) (a : ℚ) (Fa : F) (fa : ℚ), F.Rep Fa fa →
+    let r := integN Dx Dh De v w0 w1 h0 bc.H0 bc.e0 bc.Hc bc.ec l a Fa
     let S := ABonus.segData bc fa (a :: l)
     F.Rep r.a (segSum (S.map fun sd => (sd.a, sd.b, scaleP sd.em sd.Fp))) ∧
     F.Rep r.b (segSum (S.map fun sd => (sd.a, sd.b, mulP [0, 1] (scaleP sd.em sd.Fp)))) ∧
@@ -164,68 +232,75 @@ theorem integN_rep (bc : ABonus) : ∀ (l : List ℚ) (a : ℚ) (Fa : F) (fa : �
     F.Rep r.d (segSum (S.map fun sd => (sd.a, sd.b, mulP [0, 1] (scaleP sd.em sd.Hh))))
   | [], a, Fa, fa, h => ⟨rep_zero, rep_zero, rep_zero, rep_zero⟩
   | b :: l, a, Fa, fa, h => by
-    have ra := rep_ofQ a
-    have rb := rep_ofQ b
-    have rv := rep_ofQ bc.v
-    have r0 := rep_ofQ bc.w0
-    have r1 := rep_ofQ bc.w1
-    have rm : F.Rep (((ofQ a).add (ofQ b)).divN 2) ((a + b) / 2) := by
-      simpa using (ra.add rb).divN (k := 2) (by norm_num)
-    have rd := stepN_rep rm bc.Hc bc.H0
-    have re := stepN_rep rm bc.ec bc.e0
-    have rz := stepN_rep rep_zero bc.Hc bc.H0
-    have rs := stepN_rep (rm.sub rv) bc.Hc bc.H0
+    have ra := atD_rep (D := Dx) (rep_ofQ a)
+    have rb := atD_rep (D := Dx) (rep_ofQ b)
+    have rm : F.Rep ((addE (atD Dx (ofQ a)) (atD Dx (ofQ b))).divN 2) ((a + b) / 2) := by
+      simpa using (addE_rep ra rb).divN (k := 2) (by norm_num)
+    have rd := atD_rep (D := Dh) (stepN_rep rm bc.Hc bc.H0)
+    have re := atD_rep (D := De) (stepN_rep rm bc.ec bc.e0)
+    have rs := atD_rep (D := Dh) (stepN_rep (subE_rep rm rv) bc.Hc bc.H0)
     have rD0 := r0.mul rd
     have rD1 := (r1.mul rd).divN (k := 2) (by norm_num)
+    have rD0' := up_rep (k := Nat.mul 2 Dx) (Nat.mul_pos (by norm_num) hD) rD0
     have rx2 := ra.mul ra
     have ry2 := rb.mul rb
-    have rc := h.sub ((rD0.mul ra).sub (rD1.mul rx2))
-    have e1 := rb.sub ra
-    have e2 := (ry2.sub rx2).divN (k := 2) (by norm_num)
-    have e3 := ((ry2.mul rb).sub (rx2.mul ra)).divN (k := 3) (by norm_num)
-    have e4 := ((ry2.mul ry2).sub (rx2.mul rx2)).divN (k := 4) (by norm_num)
-    obtain ⟨i1, i2, i3, i4⟩ := integN_rep bc l b _
+    have rc := subE_rep h (ra.mul (subE_rep rD0' (rD1.mul ra)))
+    have e1 := subE_rep rb ra
+    have e2 := (subE_rep ry2 rx2).divN (k := 2) (by norm_num)
+    have e3 := (subE_rep (ry2.mul rb) (rx2.mul ra)).divN (k := 3) (by norm_num)
+    have e4 := (subE_rep (ry2.mul ry2) (rx2.mul rx2)).divN (k := 4) (by norm_num)
+    obtain ⟨i1, i2, i3, i4⟩ := integN_rep bc Dh De hD rh0 rv r0 r1 l b _
       (fa + integQ (ABonus.segHp bc a b) a b)
-      (((rc.add (rD0.mul rb)).sub (rD1.mul ry2)).of_eq (by
+      ((addE_rep rc (rb.mul (subE_rep rD0' (rD1.mul rb)))).of_eq (by
         simp only [ABonus.segHp, integQ, antiP, antiAux, integQ.evalQ']; push_cast; ring))
     refine ⟨?_, ?_, ?_, ?_⟩
-    · refine ((re.mul (((rc.mul e1).add (rD0.mul e2)).sub (rD1.mul e3))).add i1).of_eq ?_
+    · refine (addE_rep (re.mul (subE_rep (addE_rep (up_rep (k := 3) (by norm_num) (rc.mul e1))
+        (up_rep (k := 3) (by norm_num) (rD0'.mul e2)))
+        (up_rep (k := 2) (by norm_num) (rD1.mul e3)))) i1).of_eq ?_
       simp only [ABonus.segData, List.map_cons, segSum]
       congr 1
       simp only [ABonus.segHp, integQ, antiP, antiAux, integQ.evalQ', evQ, addP, scaleP,
         List.map_cons, List.map_nil]
       push_cast; ring
-    · refine ((re.mul (((rc.mul e2).add (rD0.mul e3)).sub (rD1.mul e4))).add i2).of_eq ?_
+    · refine (addE_rep (re.mul (subE_rep (addE_rep (up_rep (k := 6) (by norm_num) (rc.mul e2))
+        (up_rep (k := 4) (by norm_num) (rD0'.mul e3)))
+        (up_rep (k := 3) (by norm_num) (rD1.mul e4)))) i2).of_eq ?_
       simp only [ABonus.segData, List.map_cons, segSum]
       congr 1
       simp only [ABonus.segHp, integQ, antiP, antiAux, integQ.evalQ', evQ, addP, scaleP, mulP,
         List.map_cons, List.map_nil]
       push_cast; ring
     · simp only [ABonus.segData, List.map_cons, segSum]
-      refine F.Rep.add ?_ i3
-      cases hb : (ofQ b).le (ofQ bc.v) with
+      refine addE_rep ?_ i3
+      cases hb : (atD Dx (ofQ b)).le v with
       | true =>
         rw [ite_eq_left ((rb.le_iff rv).1 hb)]
-        refine (re.mul (((r0.mul rz).mul e1).sub (rep_zero.mul e2))).of_eq ?_
+        refine (re.mul (subE_rep (up_rep (k := 2) (by norm_num) (rh0.mul e1))
+          (rep_zero.mul e2))).of_eq ?_
         simp only [integQ, antiP, antiAux, integQ.evalQ', scaleP, List.map_cons, List.map_nil]
         push_cast; ring
       | false =>
         rw [ite_eq_right (fun e => by rw [(rb.le_iff rv).2 e] at hb; simp at hb)]
-        refine (re.mul ((((r0.add (r1.mul rv)).mul rs).mul e1).sub ((r1.mul rs).mul e2))).of_eq ?_
+        refine (re.mul (subE_rep (up_rep (k := 2) (by norm_num)
+          (((addE_rep (up_rep hD r0) (r1.mul rv)).mul rs).mul e1))
+          ((r1.mul rs).mul e2))).of_eq ?_
         simp only [integQ, antiP, antiAux, integQ.evalQ', scaleP, List.map_cons, List.map_nil]
         push_cast; ring
     · simp only [ABonus.segData, List.map_cons, segSum]
-      refine F.Rep.add ?_ i4
-      cases hb : (ofQ b).le (ofQ bc.v) with
+      refine addE_rep ?_ i4
+      cases hb : (atD Dx (ofQ b)).le v with
       | true =>
         rw [ite_eq_left ((rb.le_iff rv).1 hb)]
-        refine (re.mul (((r0.mul rz).mul e2).sub (rep_zero.mul e3))).of_eq ?_
+        refine (re.mul (subE_rep (up_rep (k := 3) (by norm_num) (rh0.mul e2))
+          (up_rep (k := 2) (by norm_num) (rep_zero.mul e3)))).of_eq ?_
         simp only [integQ, antiP, antiAux, integQ.evalQ', scaleP, mulP, addP, List.map_cons,
           List.map_nil]
         push_cast; ring
       | false =>
         rw [ite_eq_right (fun e => by rw [(rb.le_iff rv).2 e] at hb; simp at hb)]
-        refine (re.mul ((((r0.add (r1.mul rv)).mul rs).mul e2).sub ((r1.mul rs).mul e3))).of_eq ?_
+        refine (re.mul (subE_rep (up_rep (k := 3) (by norm_num)
+          (((addE_rep (up_rep hD r0) (r1.mul rv)).mul rs).mul e2))
+          (up_rep (k := 2) (by norm_num) ((r1.mul rs).mul e3)))).of_eq ?_
         simp only [integQ, antiP, antiAux, integQ.evalQ', scaleP, mulP, addP, List.map_cons,
           List.map_nil]
         push_cast; ring
@@ -239,9 +314,15 @@ def bonusOKN (bc : ABonus) : Bool :=
     let L := ofQ bc.L
     isZ a &&& (ofQ (lastR l a)).eq L &&& bpsN v bc.Hc bc.ec l a &&& decN bc.Hc bc.H0 &&&
       decN bc.ec bc.e0 &&& L.nonneg &&& w1.nonneg &&& (w0.sub (w1.mul L)).nonneg &&&
-      (let r := integN v w0 w1 (w0.mul (stepN ⟨0, 0, 1⟩ bc.Hc bc.H0)) bc.H0 bc.e0 bc.Hc bc.ec l a
+      (let Dx := lcmD bc.bps bc.v.den
+       let Dh := lcmV bc.Hc bc.H0.den
+       let De := lcmV bc.ec bc.e0.den
+       let Dw := Nat.mul w0.d (Nat.div w1.d (Nat.gcd w0.d w1.d))
+       let w0' := atD Dw w0
+       let r := integN Dx Dh De (atD Dx v) w0' (atD Dw w1)
+          (up Dx (w0'.mul (atD Dh (stepN ⟨0, 0, 1⟩ bc.Hc bc.H0)))) bc.H0 bc.e0 bc.Hc bc.ec l a
           ⟨0, 0, 1⟩
-       (ofQ bc.A0).le r.a &&& r.b.le (ofQ bc.A1) &&& r.c.le (ofQ bc.B0) &&&
+       Nat.ble 1 Dx &&& (ofQ bc.A0).le r.a &&& r.b.le (ofQ bc.A1) &&& r.c.le (ofQ bc.B0) &&&
          (ofQ bc.B1).le r.d)) bc.bps
 
 theorem bonusOK_of_nat {bc : ABonus} (h : bonusOKN bc = true) : bc.ok = true := by
@@ -250,8 +331,11 @@ theorem bonusOK_of_nat {bc : ABonus} (h : bonusOKN bc = true) : bc.ok = true := 
   · rw [e] at h; simp at h
   · rw [e] at h
     simp only [cand_eq_true] at h
-    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩ := h
-    obtain ⟨i1, i2, i3, i4⟩ := integN_rep bc l a _ 0 rep_zero
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, hD, h9, h10, h11, h12⟩ := h
+    have hD := Nat.le_of_ble_eq_true hD
+    obtain ⟨i1, i2, i3, i4⟩ := integN_rep bc _ _ hD
+      (up_rep hD ((atD_rep (rep_ofQ _)).mul (atD_rep (stepN_rep rep_zero bc.Hc bc.H0))))
+      (atD_rep (rep_ofQ _)) (atD_rep (rep_ofQ _)) (atD_rep (rep_ofQ _)) l a _ 0 rep_zero
     have ha := isZ_iff.1 h1
     rw [(rep_ofQ _).eq_iff (rep_ofQ _), lastR_eq] at h2
     rw [(rep_ofQ _).nonneg_iff] at h6 h7
@@ -304,22 +388,26 @@ theorem tailN_sound (ec : List (ℚ × ℚ)) : ∀ (l : List ℚ) (a : ℚ), tai
     rw [tailOK, decide_eq_true (((rep_ofQ a).lt_iff (rep_ofQ b)).1 h'.1),
       noCutN_sound (rep_ofQ a) (rep_ofQ b) _ h'.2.1, tailN_sound ec l b h'.2.2]; rfl
 
-/-- `∫ (Tc - z) e(z)` over the segments of `a :: l`. -/
-def tailIntN (e0 : ℚ) (ec : List (ℚ × ℚ)) (Tc : F) (l : List ℚ) (a : ℚ) : F :=
+/-- `∫ (Tc - z) e(z)` over the segments of `a :: l`, with the breakpoints over the denominator `Dx`
+and the values of `e` over `De`. -/
+def tailIntN (Dx De : ℕ) (e0 : ℚ) (ec : List (ℚ × ℚ)) (Tc : F) (l : List ℚ) (a : ℚ) : F :=
   List.rec (motive := fun _ => ℚ → F) (fun _ => ⟨0, 0, 1⟩) (fun b _ ih a =>
-    let x := ofQ a
-    let y := ofQ b
-    let m := (x.add y).divN 2
-    ((stepN m ec e0).mul ((y.sub x).mul (Tc.sub m))).add (ih b)) l a
+    let x := atD Dx (ofQ a)
+    let y := atD Dx (ofQ b)
+    let m := (addE x y).divN 2
+    addE ((atD De (stepN m ec e0)).mul ((subE y x).mul (subE Tc m))) (ih b)) l a
 
-theorem tailIntN_rep (e0 : ℚ) (ec : List (ℚ × ℚ)) (Tc : ℚ) : ∀ (l : List ℚ) (a : ℚ),
-    F.Rep (tailIntN e0 ec (ofQ Tc) l a) (segSum (tailSegs e0 ec Tc (a :: l)))
+theorem tailIntN_rep (Dx De : ℕ) (e0 : ℚ) (ec : List (ℚ × ℚ)) {T : F} {Tc : ℚ} (hT : F.Rep T Tc) :
+    ∀ (l : List ℚ) (a : ℚ),
+      F.Rep (tailIntN Dx De e0 ec T l a) (segSum (tailSegs e0 ec Tc (a :: l)))
   | [], _ => rep_zero
   | b :: l, a => by
-    have rm : F.Rep (((ofQ a).add (ofQ b)).divN 2) ((a + b) / 2) := by
-      simpa using ((rep_ofQ a).add (rep_ofQ b)).divN (k := 2) (by norm_num)
-    refine (((stepN_rep rm ec e0).mul (((rep_ofQ b).sub (rep_ofQ a)).mul
-      ((rep_ofQ Tc).sub rm))).add (tailIntN_rep e0 ec Tc l b)).of_eq ?_
+    have ra := atD_rep (D := Dx) (rep_ofQ a)
+    have rb := atD_rep (D := Dx) (rep_ofQ b)
+    have rm : F.Rep ((addE (atD Dx (ofQ a)) (atD Dx (ofQ b))).divN 2) ((a + b) / 2) := by
+      simpa using (addE_rep ra rb).divN (k := 2) (by norm_num)
+    refine (addE_rep ((atD_rep (D := De) (stepN_rep rm ec e0)).mul ((subE_rep rb ra).mul
+      (subE_rep hT rm))) (tailIntN_rep Dx De e0 ec hT l b)).of_eq ?_
     simp only [tailSegs, segSum]
     congr 1
     simp only [integQ, antiP, antiAux, integQ.evalQ']
@@ -366,7 +454,9 @@ def segN (b : ABand) (L : ℚ) (sg : ASeg) : Bool :=
     u.le M &&& ((ofQ b.w0).sub ((ofQ b.w1).mul l)).le wb &&& d.nonneg &&&
     (d.mul (M.mul M)).le one &&& (⟨1, 0, 48⟩ : F).le k &&& M.pos &&& tailN b.ab.ec pts sg.l &&&
     (ofQ (lastR pts sg.l)).eq (ofQ L) &&&
-    (tailIntN b.ab.e0 b.ab.ec (ofQ b.Tc) pts sg.l).le (((ofQ b.Tc).sub l).mul U) &&&
+    (let Dx := lcmD b.ab.bps b.Tc.den
+     (tailIntN Dx (lcmV b.ab.ec b.ab.e0.den) b.ab.e0 b.ab.ec (atD (Nat.mul Dx 2) (ofQ b.Tc)) pts
+      sg.l).le (((ofQ b.Tc).sub l).mul U)) &&&
     bite sg.jt (one.le (((ofQ sg.g).mulN 2).mul q) &&& (U.mul M).le ((E.mulN 2).mul q) &&&
       ((U.mul wp).mul M).le (τ.mul q) &&& (ofQ sg.Bm).nonneg &&&
       ((ofQ sg.R).mul q).le (((k.sub ⟨1, 0, 48⟩).mul (ofQ sg.Bm)).mul (U.mul wp))) true
@@ -427,7 +517,7 @@ theorem segN_sound {b : ABand} {L : ℚ} {sg : ASeg} (h : segN b L sg = true) :
   have hp : sg.l :: filtR (ofQ sg.l) b.ab.bps = sg.pts b.ab := by rw [filtR_eq]; rfl
   have h18 := tailN_sound _ _ _ h18
   rw [(rep_ofQ _).eq_iff (rep_ofQ _), lastR_eq, hp] at h19
-  rw [(tailIntN_rep _ _ _ _ _).le_iff (((rep_ofQ b.Tc).sub l).mul U), hp] at h20
+  rw [(tailIntN_rep _ _ _ _ (atD_rep (rep_ofQ b.Tc)) _ _).le_iff (((rep_ofQ b.Tc).sub l).mul U), hp] at h20
   rw [hp] at h18
   have h3' : 2 * sg.f * (1 + sg.wb * sg.U) ≤ 1 := by push_cast at h3; linarith
   have h15' : sg.d * sg.M ^ 2 ≤ 1 := by rw [sq]; exact h15
