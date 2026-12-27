@@ -1,0 +1,21 @@
+{
+  "version": "review-draft-4",
+  "stage": "review",
+  "approval": false,
+  "commit": "10d06090f97a1b0be074efcdfdd79296c249807c",
+  "tag": "paper1-lean-r3-20261227",
+  "run": 52134293688,
+  "url": "https://github.com/jtraverso/poisson-reserves-stability/actions/runs/52134293688",
+  "targets": [
+    "PoissonReserveSolution",
+    "PoissonReserveChallenge",
+    "PoissonReserve"
+  ],
+  "imports_for_axiom_check": [
+    "PoissonReserveSolution"
+  ],
+  "distinct": 120,
+  "comparison_types": 23,
+  "cached_build": true,
+  "proof_manifest_sha256": "47827fa7b3496a5d531acf0745c35ad0cc1f7e6d912c981923c2e7a4962e288f"
+}

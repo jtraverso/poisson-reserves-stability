@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "This version is for review. Please cite the frozen proof commit when discussing the Lean results."
+type: software
+title: "Poisson reserves for marked matchings in networks of K₃,₂ blocks"
+version: "review-draft-4"
+repository-code: "https://github.com/jtraverso/poisson-reserves-stability"
+authors:
+  - family-names: "Traverso Gianini"
+    given-names: "Juan Pablo"
+    orcid: "https://orcid.org/0009-0003-6068-4096"
+preferred-citation:
+  type: unpublished
+  title: "Poisson reserves for marked matchings in networks of K₃,₂ blocks"
+  authors:
+    - family-names: "Traverso Gianini"
+      given-names: "Juan Pablo"
+      orcid: "https://orcid.org/0009-0003-6068-4096"
+  version: "review-draft-4"
+  year: 2026
