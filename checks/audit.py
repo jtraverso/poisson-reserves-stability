@@ -24,7 +24,7 @@ for name in names+more:
  m=re.search("'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",output)
  assert m and set(re.findall(r'[\w.]+',m[1]))<=set(cfg['permitted_axioms']),name
 print('Checked axiom dependencies for',len(names+more),'declarations',flush=True)
-body='set_option pp.all true\nset_option pp.width 1000000\n'+'\n'.join('#check @'+n for n in names)
+body='set_option pp.all true\nset_option format.width 1000000\n'+'\n'.join('#check @'+n for n in names)
 def read(mod):return [s for s in lean([mod],body).splitlines() if any(n in s for n in names)]
 a,b=map(read,[cfg['challenge_module'],solution])
 assert len(a)==len(b)==len(names),(len(a),len(b))
