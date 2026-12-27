@@ -1,6 +1,6 @@
 # Poisson reserves for marked matchings in networks of \(K_{3,2}\) blocks
 
-Lean formalization by Juan Pablo Traverso Gianini, accompanying the December 20, 2026 manuscript (revision 2). The two marked
+Lean formalization by Juan Pablo Traverso Gianini, accompanying the manuscript revision 3 and its weighted supplement. The two marked
 laws have a common factorial reserve of \(18351/(200000s)\) for every complete
 network of \(s\geq 1\) blocks embedded in a bank on \(d+1\) vertices, with odd
 \(d\geq 5\). The law parameters lie in \([0,1]\). The coefficient bounds apply
@@ -35,7 +35,11 @@ independent stages with a 48-edge set for each stage have total-load tail at
 level 52 below \(6005924\cdot10^{-14}\) and \(6010737\cdot10^{-14}\), by the real
 and integer capacity methods respectively. Disjoint 24-edge sets carrying
 costs one and two have tail at level 42 below \(160249\cdot10^{-9}\) and
-\(9/50000\). The existence theorem asserts that such a network exists. Its proof uses a cycle.
+\(9/50000\). The degree-16 coefficient gives a bound of
+\(109462\cdot10^{-9}\) (`weighted_example_r3`). Combining degree 15
+at activities (8, 27) with degree 16 at (11, 29) gives
+\(99537\cdot10^{-9}\) (`weighted_example_pair`). Both tests use the same
+sample and the exact marginal. The existence theorem asserts that such a network exists. Its proof uses a cycle.
 
 `PoissonReserveChallenge.lean` states the compared declarations.
 `PoissonReserveSolution.lean` imports their proofs and `comparator.json` lists
@@ -64,8 +68,16 @@ Use the pinned Lean toolchain and the committed Lake manifest from the repositor
 ~~~sh
 lake exe cache get
 lake build
-lake env lean checks/ComparedAxioms.lean.txt
+python3 checks/audit.py
 ~~~
+
+The local audit checks dependencies on axioms for the 23 target theorems, the
+106 declarations in the manuscript audit (18 overlap), and nine weighted
+declarations. It compares the fully printed types of the 23 targets in two
+separate Lean environments. A Palomar preflight with independent kernel
+replay is a separate operation. The four Complete modules under
+`PoissonReserveSolution/` include the manuscript proofs for the linear
+program, two banks, the witness limit, and the numerical examples.
 
 The Challenge contains statement placeholders for comparison. Its only import
 is Mathlib. The solution imports the proofs. The comparison covers 23 theorems.

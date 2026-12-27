@@ -3,7 +3,7 @@ module
 public import PoissonReserve.Paper1.ExamplesP10P12
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Algebra.BigOperators.NatAntidiagonal
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
@@ -56,7 +56,7 @@ theorem single (a : ℝ) (n k : ℕ) :
   | succ n ih =>
     rw [pow_succ, mul_add, mul_one, ← mul_assoc, coeff_add]
     cases k with
-    | zero => simp [ih, coeff_mul_X]
+    | zero => simp [ih]
     | succ k =>
       rw [coeff_mul_X, coeff_mul_C, ih, ih, Nat.choose, Nat.cast_add, pow_succ]
       ring

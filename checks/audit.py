@@ -1,15 +1,21 @@
 from pathlib import Path
-import json,re,subprocess,tempfile,difflib
+import json,re,subprocess,tempfile
 cfg=json.loads(Path('comparator.json').read_text())
 names=cfg['theorem_names']
 assert len(names)==len(set(names))==23
 extra=Path('checks/Additional.txt')
-more=extra.read_text().splitlines() if extra.exists() else []
+more=extra.read_text().splitlines()
+assert len(names+more)==len(set(names+more))==120
+assert set(cfg['permitted_axioms'])=={'propext','Classical.choice','Quot.sound'}
 def lean(imports,body):
  with tempfile.TemporaryDirectory() as tmp:
   src=Path(tmp)/'Check.lean'
   src.write_text(''.join('import '+m+'\n' for m in imports)+body+'\n')
-  return subprocess.check_output(['lake','env','lean',str(src)],text=True)
+  proc=subprocess.run(['lake','env','lean',str(src)],text=True,stdout=subprocess.PIPE)
+  if proc.returncode:
+   print(proc.stdout,flush=True)
+   proc.check_returncode()
+  return proc.stdout
 solution=cfg['solution_module']
 output=lean([solution],'\n'.join('#print axioms '+n for n in names+more))
 print(output,flush=True)
