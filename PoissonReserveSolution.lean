@@ -24,3 +24,10 @@ public import PoissonReserve.Paper1.SectionFourFactsExample
 public import PoissonReserve.Paper1.SectionFourFactsSlack27
 public import PoissonReserve.Paper1.SectionFourFiniteCounts
 public import PoissonReserve.Paper1.SectionFourWarmCounts
+public import PoissonReserve.ConcreteCompletionPosterior
+public import PoissonReserve.OptimizationRescueOptimality
+public import PoissonReserveSolution.CompleteExamples
+public import PoissonReserveSolution.CompleteLP
+public import PoissonReserveSolution.CompleteP8
+public import PoissonReserveSolution.CompleteTwoBanks
+public import PoissonReserveSolution.WeightedPair

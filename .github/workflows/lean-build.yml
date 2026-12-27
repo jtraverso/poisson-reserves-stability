@@ -1,5 +1,11 @@
 name: Lean build and memory report
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      isolated:
+        description: Check the generic weighted inequality in isolation
+        type: boolean
+        default: false
 permissions:
   contents: read
 
@@ -34,12 +40,26 @@ jobs:
           lean --version
           lake exe cache get
           git diff --exit-code -- lake-manifest.json
+      - name: Compile generic weighted inequality against the interface
+        if: inputs.isolated
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build PoissonReserveChallenge
+          sed -e 's/import PoissonReserve.Paper1.ExamplesP10P12/import PoissonReserveChallenge/' \
+            -e '/^universe u$/,$d' PoissonReserveSolution/WeightedPair.lean > "$RUNNER_TEMP/Test.lean"
+          for n in combine evaluate evaluateR3 hit hitR3; do
+            echo "#print axioms WeightedPair.$n" >> "$RUNNER_TEMP/Test.lean"
+          done
+          lake env lean "$RUNNER_TEMP/Test.lean"
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !inputs.isolated }}
         id: lean-cache
         with:
           path: .lake/build
           key: lean-r3-linux-${{ hashFiles('lean-toolchain','lake-manifest.json','lakefile.toml','PoissonReserve/**/*.lean') }}
       - name: Compile solution and sample Lean memory
+        if: ${{ !inputs.isolated }}
         shell: bash
         run: |
           set -euo pipefail
@@ -63,9 +83,10 @@ jobs:
             tail -40 "$RUNNER_TEMP/build.log"
           fi
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        if: success() && steps.lean-cache.outputs.cache-hit != 'true'
+        if: success() && !inputs.isolated && steps.lean-cache.outputs.cache-hit != 'true'
         with:
           path: .lake/build
           key: ${{ steps.lean-cache.outputs.cache-primary-key }}
       - name: Check axioms for all compared declarations
+        if: ${{ !inputs.isolated }}
         run: python3 checks/audit.py
