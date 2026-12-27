@@ -140,37 +140,145 @@ theorem evalH_nonneg {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) :
 
 /-! ## The checker -/
 
-/-- Bernstein test on `[l, h]`. -/
+namespace IntegerBernstein
+
+def addZ : List ℤ → List ℤ → List ℤ
+  | [], q => q
+  | p, [] => p
+  | a :: p, b :: q => (a + b) :: addZ p q
+
+def scaleZ (c : ℤ) (p : List ℤ) : List ℤ := p.map (c * ·)
+
+def binomZ : ℕ → List ℤ
+  | 0 => [1]
+  | n + 1 => addZ (0 :: binomZ n) (binomZ n ++ [0])
+
+private def asRat (p : List ℤ) : List ℚ := p.map ((↑) : ℤ → ℚ)
+
+private theorem asRat_add : ∀ p q, asRat (addZ p q) = addP (asRat p) (asRat q)
+  | [], _ => rfl
+  | _ :: _, [] => rfl
+  | a :: p, b :: q => by
+    have ih := asRat_add p q
+    simp only [asRat, addZ, addP, List.map_cons, Int.cast_add] at ih ⊢
+    rw [ih]
+
+private theorem asRat_scale (c : ℤ) (p : List ℤ) :
+    asRat (scaleZ c p) = scaleP (c : ℚ) (asRat p) := by
+  simp [scaleZ, scaleP, asRat, List.map_map, Function.comp_def]
+
+private theorem asRat_binom : ∀ n, asRat (binomZ n) = binomRow n
+  | 0 => by simp [asRat, binomZ, binomRow]
+  | n+1 => by
+    simp only [binomZ, asRat_add, binomRow]
+    have ih := asRat_binom n
+    simp only [asRat, List.map_cons, List.map_append, List.map_nil, Int.cast_zero] at ih ⊢
+    rw [ih]
+
+/-- Return a positive denominator and the corresponding integer homogeneous coefficients. -/
+def homZ (l h : ℚ) : List ℚ → ℤ × List ℤ
+  | [] => (1, [])
+  | a :: p =>
+    let (d, q) := homZ l h p
+    let e : ℤ := (l.den : ℤ) * h.den
+    (d * e * a.den, addZ (scaleZ (d * e * a.num) (binomZ p.length))
+      (addZ (scaleZ (l.num * h.den * a.den) q ++ [0]) (0 :: scaleZ (h.num * l.den * a.den) q)))
+
+private theorem homZ_pos (l h : ℚ) : ∀ p, 0 < (homZ l h p).1
+  | [] => by simp [homZ]
+  | a :: p => by
+    have hd := homZ_pos l h p
+    have hl := l.den_pos
+    have hh := h.den_pos
+    have ha := a.den_pos
+    simp only [homZ]
+    positivity
+
+private theorem homZ_length (l h : ℚ) : ∀ p, (homZ l h p).2.length = p.length
+  | [] => rfl
+  | a :: p => by
+    have hp := homZ_length l h p
+    generalize hq : homZ l h p = r at hp ⊢
+    obtain ⟨d, q⟩ := r
+    rw [homZ, hq]
+    change (addZ _ (addZ _ _)).length = _
+    have length_asRat (v : List ℤ) : (asRat v).length = v.length := by simp [asRat]
+    rw [← length_asRat, asRat_add, asRat_add, asRat_scale, asRat_binom]
+    simp only [asRat, List.map_append, List.map_cons, List.map_nil, Int.cast_zero]
+    change (addP _ (addP (asRat (scaleZ _ q) ++ [0]) (0 :: asRat (scaleZ _ q)))).length = _
+    rw [asRat_scale, asRat_scale]
+    have hleft (b : ℚ) : (scaleP b (asRat q) ++ [0]).length = p.length + 1 := by
+      simp [scaleP, length_asRat, hp]
+    have hright (b : ℚ) : (0 :: scaleP b (asRat q)).length = p.length + 1 := by
+      simp [scaleP, length_asRat, hp]
+    have houter (b : ℚ) : (scaleP b (binomRow p.length)).length = p.length + 1 := by
+      simp [scaleP, binomRow_length]
+    rw [addP_length _ _ (by rw [addP_length _ _ ((hleft _).trans (hright _).symm)]; exact (houter _).trans (hleft _).symm)]
+    exact houter _
+
+private theorem homZ_eval (l h : ℚ) (t s : ℝ) (hts : t + s = 1) :
+    ∀ p, evalH (asRat (homZ l h p).2) t s =
+      ((homZ l h p).1 : ℝ) * evalP p ((l : ℝ) * s + (h : ℝ) * t)
+  | [] => by simp [homZ, asRat, evalH, evalP]
+  | a :: p => by
+    have hp := homZ_length l h p
+    have he := homZ_eval l h t s hts p
+    generalize hq : homZ l h p = r at hp he ⊢
+    obtain ⟨d, q⟩ := r
+    rw [homZ, hq]
+    simp only [asRat_add, asRat_scale, asRat_binom]
+    simp only [asRat, List.map_append, List.map_cons, List.map_nil, Int.cast_zero]
+    change evalH (addP _ (addP (asRat (scaleZ _ q) ++ [0])
+      (0 :: asRat (scaleZ _ q)))) t s = _
+    rw [asRat_scale, asRat_scale]
+    have hlen : (asRat q).length = p.length := by simpa [asRat] using hp
+    have hleft (b : ℚ) : (scaleP b (asRat q) ++ [0]).length = p.length + 1 := by simp [scaleP, hlen]
+    have hright (b : ℚ) : (0 :: scaleP b (asRat q)).length = p.length + 1 := by simp [scaleP, hlen]
+    rw [evalH_addP _ _ _ _ (by rw [addP_length _ _ ((hleft _).trans (hright _).symm)]; simp [scaleP, binomRow_length, hlen])]
+    rw [evalH_addP _ _ _ _ ((hleft _).trans (hright _).symm)]
+    simp only [evalH_scaleP, evalH_snoc, evalH_binomRow, hts, one_pow, mul_one, evalH,
+      Rat.cast_zero, zero_mul, zero_add, he, evalP]
+    push_cast
+    rw [Rat.cast_def a, Rat.cast_def l, Rat.cast_def h]
+    have hl : (l.den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr l.den_ne_zero
+    have hh : (h.den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr h.den_ne_zero
+    have ha : (a.den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr a.den_ne_zero
+    field_simp
+
+end IntegerBernstein
+
+open IntegerBernstein
+
 def bernOK (p : List ℚ) (l h : ℚ) : Bool :=
-  (toHom (compP l (h - l) p)).all (fun a => decide (0 ≤ a))
+  (homZ l h p).2.all (fun a => decide (0 ≤ a))
 
-theorem bernOK_sound {p : List ℚ} {l h : ℚ} (hb : bernOK p l h = true) (hlh : l ≤ h) :
-    ∀ x : ℝ, (l : ℝ) ≤ x → x ≤ h → 0 ≤ evalP p x := by
-  intro x hlx hxh
-  have hall : ∀ a ∈ toHom (compP l (h - l) p), 0 ≤ a := by
+theorem bernOK_sound {p : List ℚ} {l h : ℚ} (hb : bernOK p l h = true)
+    (hlh : l ≤ h) : ∀ x : ℝ, (l : ℝ) ≤ x → x ≤ h → 0 ≤ evalP p x := by
+  have hall : ∀ a ∈ asRat (homZ l h p).2, 0 ≤ a := by
     intro a ha
-    have := List.all_eq_true.1 hb a ha
-    simpa using this
-  rcases eq_or_lt_of_le hlh with heq | hlt
-  · have hx : x = l := by
-      have : (h : ℝ) = l := by exact_mod_cast heq.symm
-      linarith
-    have := evalH_nonneg (t := 0) (s := 1 - 0) le_rfl (by norm_num) _ hall
-    rw [evalH_toHom, evalP_compP] at this
-    simpa [hx] using this
-  · have hw : (0 : ℝ) < (h : ℝ) - l := by
-      have : (l : ℝ) < h := by exact_mod_cast hlt
-      linarith
-    set t : ℝ := (x - l) / ((h : ℝ) - l) with ht
-    have ht0 : 0 ≤ t := div_nonneg (by linarith) hw.le
-    have ht1 : t ≤ 1 := by rw [ht, div_le_one hw]; linarith
-    have := evalH_nonneg (t := t) (s := 1 - t) ht0 (by linarith) _ hall
-    rw [evalH_toHom, evalP_compP] at this
-    have hx : (l : ℝ) + ((h - l : ℚ) : ℝ) * t = x := by
-      rw [ht]; push_cast; field_simp; ring
-    rwa [hx] at this
+    obtain ⟨b, hb', rfl⟩ := List.mem_map.mp ha
+    exact_mod_cast of_decide_eq_true (List.all_eq_true.mp hb b hb')
+  have hd : 0 < ((homZ l h p).1 : ℝ) := by exact_mod_cast homZ_pos l h p
+  have ht (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
+      0 ≤ evalP p ((l : ℝ) * (1 - t) + (h : ℝ) * t) := by
+    have hh := evalH_nonneg h0 (sub_nonneg.mpr h1) _ hall
+    rw [homZ_eval l h t (1-t) (by ring)] at hh
+    exact nonneg_of_mul_nonneg_right hh hd
+  intro x hlx hxh
+  rcases eq_or_lt_of_le hlh with rfl | hlt
+  · have hx : x = (l : ℝ) := le_antisymm hxh hlx
+    simpa [hx] using ht 0 le_rfl zero_le_one
+  · have hw : 0 < (h : ℝ) - (l : ℝ) := sub_pos.mpr (by exact_mod_cast hlt)
+    let t : ℝ := (x - (l : ℝ)) / ((h : ℝ) - (l : ℝ))
+    have ht0 : 0 ≤ t := div_nonneg (sub_nonneg.mpr hlx) hw.le
+    have ht1 : t ≤ 1 := (div_le_one hw).mpr (sub_le_sub_right hxh _)
+    have hx : (l : ℝ) * (1 - t) + (h : ℝ) * t = x := by
+      dsimp [t]
+      field_simp
+      ring
+    rw [← hx]
+    exact ht t ht0 ht1
 
-/-- Bisection with fuel. -/
 def certRec : ℕ → List ℚ → ℚ → ℚ → Bool
   | 0, p, l, h => bernOK p l h
   | f + 1, p, l, h => bernOK p l h || (certRec f p l ((l + h) / 2) && certRec f p ((l + h) / 2) h)

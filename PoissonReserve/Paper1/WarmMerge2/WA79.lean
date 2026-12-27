@@ -3,6 +3,7 @@ module
 public import PoissonReserve.Paper1.WarmVertexSplit
 public import PoissonReserve.Paper1.WarmAdaptiveSplit
 public import PoissonReserve.Paper1.QLit
+public import PoissonReserve.Paper1.WarmNatBand
 
 @[expose] public section
 
@@ -817,14 +818,14 @@ noncomputable def WA_79_sw : List St :=
   ⟨208, [(qlit (-25867211789796626999) 838860800000000000000), (qlit (379564045719983) 4096000000000000), (qlit (-1942439453) 20000000000), (qlit (36326413) 1000000000)], (qlit (-1942439453) 10000000000), (qlit (108979239) 500000000), (qlit (36633760073360003355688629335629) 57918500702907466395427500000000), (qlit (11832420414319860305621516707721) 105306364914377211628050000000000)⟩,
   ⟨209, [(qlit (49107313032618323401) 838860800000000000000), (qlit (-433961614245457) 4096000000000000), (qlit (1) 20), (0 : ℚ)], (qlit (1) 10), (0 : ℚ), (qlit (24628794167303822453036076697487) 28959250351453733197713750000000), (qlit (21409090345963853873735992426693) 52653182457188605814025000000000)⟩]
 
-theorem WA_79_r : arecRest WA_79 = true := by decide +kernel
-theorem WA_79_b : arecBands WA_79 = true := by decide +kernel
-theorem WA_79_c0 : cellChunk WA_79.cert WA_79_sc 40 0 = true := by decide +kernel
-theorem WA_79_c1 : cellChunk WA_79.cert WA_79_sc 40 1 = true := by decide +kernel
-theorem WA_79_c2 : cellChunk WA_79.cert WA_79_sc 40 2 = true := by decide +kernel
-theorem WA_79_c3 : cellChunk WA_79.cert WA_79_sc 40 3 = true := by decide +kernel
-theorem WA_79_c4 : cellChunk WA_79.cert WA_79_sc 40 4 = true := by decide +kernel
-theorem WA_79_cR : cellRest WA_79.cert WA_79_sc 40 5 = true := by decide +kernel
+theorem WA_79_r : arecRest WA_79 = true := arecRest_of_nat (by decide +kernel)
+theorem WA_79_b : arecBands WA_79 = true := arecBands_of_nat (by decide +kernel)
+theorem WA_79_c0 : cellChunk WA_79.cert WA_79_sc 40 0 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_79_c1 : cellChunk WA_79.cert WA_79_sc 40 1 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_79_c2 : cellChunk WA_79.cert WA_79_sc 40 2 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_79_c3 : cellChunk WA_79.cert WA_79_sc 40 3 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_79_c4 : cellChunk WA_79.cert WA_79_sc 40 4 = true := cellChunk_of_nat (by decide +kernel)
+theorem WA_79_cR : cellRest WA_79.cert WA_79_sc 40 5 = true := cellRest_of_nat (by decide +kernel)
 theorem WA_79_c : certCells WA_79.cert WA_79_sc = true :=
   certCells_of_chunks 40 5
   (fun k hk => match k, hk with
@@ -835,12 +836,12 @@ theorem WA_79_c : certCells WA_79.cert WA_79_sc = true :=
     | 4, _ => WA_79_c4
     | _ + 5, hk => absurd hk (by omega))
   WA_79_cR
-theorem WA_79_w0 : pieceChunk WA_79.cert WA_79_sw 40 0 = true := by decide +kernel
-theorem WA_79_w1 : pieceChunk WA_79.cert WA_79_sw 40 1 = true := by decide +kernel
-theorem WA_79_w2 : pieceChunk WA_79.cert WA_79_sw 40 2 = true := by decide +kernel
-theorem WA_79_w3 : pieceChunk WA_79.cert WA_79_sw 40 3 = true := by decide +kernel
-theorem WA_79_w4 : pieceChunk WA_79.cert WA_79_sw 40 4 = true := by decide +kernel
-theorem WA_79_wR : pieceRest WA_79.cert WA_79_sw 40 5 = true := by decide +kernel
+theorem WA_79_w0 : pieceChunk WA_79.cert WA_79_sw 40 0 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_79_w1 : pieceChunk WA_79.cert WA_79_sw 40 1 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_79_w2 : pieceChunk WA_79.cert WA_79_sw 40 2 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_79_w3 : pieceChunk WA_79.cert WA_79_sw 40 3 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_79_w4 : pieceChunk WA_79.cert WA_79_sw 40 4 = true := pieceChunk_of_nat (by decide +kernel)
+theorem WA_79_wR : pieceRest WA_79.cert WA_79_sw 40 5 = true := pieceRest_of_nat (by decide +kernel)
 theorem WA_79_w : certWalk WA_79.cert WA_79_sw = true :=
   certWalk_of_chunks 40 5
   (fun k hk => match k, hk with

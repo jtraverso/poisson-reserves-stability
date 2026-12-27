@@ -34,6 +34,11 @@ jobs:
           lean --version
           lake exe cache get
           git diff --exit-code -- lake-manifest.json
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: lean-cache
+        with:
+          path: .lake/build
+          key: lean-r3-linux-${{ hashFiles('lean-toolchain','lake-manifest.json','lakefile.toml','PoissonReserve/**/*.lean') }}
       - name: Compile solution and sample Lean memory
         shell: bash
         run: |
@@ -47,7 +52,8 @@ jobs:
           ) &
           monitor=$!
           trap 'kill "$monitor" 2>/dev/null || true' EXIT
-          lake build PoissonReserveSolution 2>&1 | tee "$RUNNER_TEMP/build.log" | grep --line-buffered -E 'Built |Building |error:|failed|Killed|exited|completed successfully'
+          sha256sum --quiet -c SHA256SUMS
+          lake build PoissonReserveSolution PoissonReserveChallenge PoissonReserve 2>&1 | tee "$RUNNER_TEMP/build.log" | grep --line-buffered -E 'Built |Building |error:|failed|Killed|exited|completed successfully'
       - name: Report first errors and completed modules
         if: always()
         run: |
@@ -56,5 +62,10 @@ jobs:
             find .lake/build/lib/lean -name '*.olean' | wc -l
             tail -40 "$RUNNER_TEMP/build.log"
           fi
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: success() && steps.lean-cache.outputs.cache-hit != 'true'
+        with:
+          path: .lake/build
+          key: ${{ steps.lean-cache.outputs.cache-primary-key }}
       - name: Check axioms for all compared declarations
-        run: lake env lean checks/ComparedAxioms.lean.txt
+        run: python3 checks/audit.py

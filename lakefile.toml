@@ -27,7 +27,7 @@ roots = ["PoissonReserve.Paper1.RayNumerics", "PoissonReserve.Paper1.BridgeRayLi
 
 [[lean_lib]]
 name = "ReserveBatch001"
-roots = ["PoissonReserve.Paper1.QLit", "PoissonReserve.Paper1.TwoBanksTableQ", "PoissonReserve.Paper1.BridgeRound", "PoissonReserve.Paper1.TangentCells", "PoissonReserve.Paper1.Bernstein", "PoissonReserve.Core", "PoissonReserve.Paper1.NeumannReserve"]
+roots = ["PoissonReserve.Paper1.QLit", "PoissonReserve.Paper1.NatFrac", "PoissonReserve.Paper1.TwoBanksTableQ", "PoissonReserve.Paper1.BridgeRound", "PoissonReserve.Paper1.TangentCells", "PoissonReserve.Paper1.Bernstein", "PoissonReserve.Core", "PoissonReserve.Paper1.NeumannReserve"]
 needs = ["ReserveNumerics"]
 
 [[lean_lib]]
@@ -37,7 +37,7 @@ needs = ["ReserveBatch001"]
 
 [[lean_lib]]
 name = "ReserveBatch003"
-roots = ["PoissonReserve.Paper1.Gamma2Form", "PoissonReserve.Paper1.LocalCatalogue", "PoissonReserve.FiniteLaw", "PoissonReserve.Paper1.BridgeRayCheck", "PoissonReserve.Paper1.LocalUse", "PoissonReserve.Paper1.LocalSound", "PoissonReserve.Paper1.Gamma2Assembly"]
+roots = ["PoissonReserve.Paper1.Gamma2Form", "PoissonReserve.Paper1.LocalCatalogue", "PoissonReserve.FiniteLaw", "PoissonReserve.Paper1.BridgeRayCheck", "PoissonReserve.Paper1.BridgeRayRows", "PoissonReserve.Paper1.LocalUse", "PoissonReserve.Paper1.LocalSound", "PoissonReserve.Paper1.Gamma2Assembly"]
 needs = ["ReserveBatch002"]
 
 [[lean_lib]]
@@ -522,7 +522,7 @@ needs = ["ReserveBatch098"]
 
 [[lean_lib]]
 name = "ReserveBatch100"
-roots = ["PoissonReserve.Paper1.WarmCombinedV", "PoissonReserve.Paper1.WarmVertexSplit"]
+roots = ["PoissonReserve.Paper1.WarmCombinedV", "PoissonReserve.Paper1.WarmVertexSplit", "PoissonReserve.Paper1.WarmNat", "PoissonReserve.Paper1.WarmNatRec", "PoissonReserve.Paper1.WarmNatBand"]
 needs = ["ReserveBatch099"]
 
 [[lean_lib]]

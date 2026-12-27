@@ -195,31 +195,35 @@ def cellsWSJ (c : CertJ) (ss : List St) : WS Cell := ⟨St.init c.A c.B, 0, ss, 
 def piecesWSJ (c : CertJ) (ss : List St) : WS Piece := ⟨St.init c.A c.B, 0, ss, c.pieces⟩
 
 def cellChunkJ (c : CertJ) (ss : List St) (n k : ℕ) : Bool :=
-  WS.chunk (cellStepJ c.g c.S0 c.err c.hs c.js) Cell.h n ((WS.adv Cell.h n)^[k] (cellsWSJ c ss))
+  WS.chunk (cellStepJ c.g c.S0 c.err c.hs c.js) Cell.h n (WS.adv Cell.h (k * n) (cellsWSJ c ss))
 
 def cellRestJ (c : CertJ) (ss : List St) (n k : ℕ) : Bool :=
   WS.closed (cellStepJ c.g c.S0 c.err c.hs c.js) Cell.h (cellLastJ c.g c.S0 c.err c.hs c.js)
-    ((WS.adv Cell.h n)^[k] (cellsWSJ c ss))
+    (WS.adv Cell.h (k * n) (cellsWSJ c ss))
 
 def pieceChunkJ (c : CertJ) (ss : List St) (n k : ℕ) : Bool :=
-  WS.chunk (pieceStepJ c.fuel c.prof c.js) Piece.h n ((WS.adv Piece.h n)^[k] (piecesWSJ c ss))
+  WS.chunk (pieceStepJ c.fuel c.prof c.js) Piece.h n (WS.adv Piece.h (k * n) (piecesWSJ c ss))
 
 def pieceRestJ (c : CertJ) (ss : List St) (n k : ℕ) : Bool :=
   WS.closed (pieceStepJ c.fuel c.prof c.js) Piece.h (pieceLastJ c.fuel c.prof c.js)
-    ((WS.adv Piece.h n)^[k] (piecesWSJ c ss))
+    (WS.adv Piece.h (k * n) (piecesWSJ c ss))
 
 theorem certCellsJ_of_chunks {c : CertJ} {ss : List St} (n m : ℕ)
     (hc : ∀ k < m, cellChunkJ c ss n k = true) (hr : cellRestJ c ss n m = true) :
     certCellsJ c ss = true := by
   have := WS.of_chunks (cellStepJ c.g c.S0 c.err c.hs c.js) Cell.h
-    (cellLastJ c.g c.S0 c.err c.hs c.js) n m (cellsWSJ c ss) hc hr
+    (cellLastJ c.g c.S0 c.err c.hs c.js) n m (cellsWSJ c ss)
+    (fun k hk => by simpa only [cellChunkJ, WS.adv_iterate_eq] using hc k hk)
+    (by simpa only [cellRestJ, WS.adv_iterate_eq] using hr)
   simpa [certCellsJ, WS.closed, cellsWSJ] using this
 
 theorem certWalkJ_of_chunks {c : CertJ} {ss : List St} (n m : ℕ)
     (hc : ∀ k < m, pieceChunkJ c ss n k = true) (hr : pieceRestJ c ss n m = true) :
     certWalkJ c ss = true := by
   have := WS.of_chunks (pieceStepJ c.fuel c.prof c.js) Piece.h (pieceLastJ c.fuel c.prof c.js) n m
-    (piecesWSJ c ss) hc hr
+    (piecesWSJ c ss)
+    (fun k hk => by simpa only [pieceChunkJ, WS.adv_iterate_eq] using hc k hk)
+    (by simpa only [pieceRestJ, WS.adv_iterate_eq] using hr)
   simpa [certWalkJ, WS.closed, piecesWSJ] using this
 
 end PoissonReserve.Paper1
