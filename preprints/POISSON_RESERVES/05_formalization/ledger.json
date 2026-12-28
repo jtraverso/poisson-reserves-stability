@@ -1,0 +1,1197 @@
+{
+  "commit": "10d06090f97a1b0be074efcdfdd79296c249807c",
+  "run": 52134293688,
+  "distinct": 120,
+  "declarations": [
+    {
+      "name": "PoissonReserve.Paper1.paper1_main",
+      "target": true,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WitnessP8Univ.redirectionReserve_le_ceiling_univ",
+      "target": true,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WitnessP8Univ.optimal_common_constant_interval_univ",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.Gamma2.physical_gamma2",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_rank_one",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_uniform_reserve",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_uniform_optimal",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_two_level",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_adaptive_reserve",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_table_16_32",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_table_48_96",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.overload_example_unconditional",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.overload_example_above_rank",
+      "target": true,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composition_example_common_rate",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composition_example_integer",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.weighted_example",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.weighted_example_binomial",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.exists_network_48_192",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.canonicalEdge_row_injective",
+      "target": true,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.rowEdge_injective",
+      "target": true,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.rescue27_exact_reserve",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.redirection27_exact_reserve",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.twoBlockOptimalReserve_isGreatest",
+      "target": true,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedRedirection_marginal_exact",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedPath_marginal_nat",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R020.markedArchitecture_poisson_optimum_91",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.paper1_main2",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.Gamma2.gamma2_exact",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.Gamma2.gamma2_optimal",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.contraction_principle",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.uniform_contraction",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.gate_aware_bank_comparison",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.gateAwareCost_bound",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.rescue_from_auxiliary",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.redirection_from_auxiliary",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WarmMerge2.warm_obligation2",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WarmMerge2.warmTree2_ok",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.warmBoxCount",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.warmTreeCounts",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.warmTreeUsedRecords",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.warmRecordCount",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.warmCreditCount",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.adaptiveRecordCount",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.vertexRecordCount",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.vertexProfileCount",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.vertexProfilesWithJumps",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.vertexPriceJumpCount",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.exRec_cells",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.exRec_hinges",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.exRec_pieces",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.exRec_box",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.exRec_profile",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.RayCert.finiteBridge",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.RayCert.one_block_bridge",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.rayData_total",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.finList_length",
+      "target": false,
+      "research": true,
+      "axioms": []
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.finiteBridgeRows_interval_count",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.rootTab_length",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.bridge27_fails_665",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.bridge27_fails_one",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.bridge27_support_holds_664",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.SectionFour.rescue27_hAC_slack_one_bounds",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.rescue27",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.redirection27",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.optimalWitness_rescue_equality",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.rescue_inclusion_exact",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.redirection_inclusion_exact",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.rank_four_quadratic_bounds",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.deg2_four_bernstein",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.optimal_profile",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.rescue_four_pair_polynomials",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.redirection_four_pair_polynomials",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.optimalReserve_deg3_three",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.optimalReserve_deg3_four",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.optimalReserve_deg4_four",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WitnessP8.aux_degree_two_exact",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WitnessP8.witness_normalized_tendsto",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WitnessP8.marked_degree_two_bank_limit",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WitnessCorrelation.witness_positive_pair",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_strict_adaptive_reserve",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.LP.lp_greedy",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.LP.lp_exact",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.TwoBanks.twoBank_greedy",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.FactorialReserve.overload",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.FactorialReserve.overload_above_rank",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composed_binomial_moment",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.futureLoad_adaptive_budget",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composed_common_rate_moment",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composed_common_rate_tail",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.FactorialReserve.weighted_load",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.FactorialReserve.weighted_load_lt_poisson",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.poisson_exponential_lower",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.cycle_overload",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.cycle_composition",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.cycle_weighted",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.overload_min_atlas",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composition_min_atlas",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composition_min_integer",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.composition_min_r020",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedJoint_factorization",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.completionJointWeight_factor",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.inputLaw_inclusion_formula",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedJoint_auxiliary_marginal",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedJoint_conditional_independence",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedJoint_conditional_auxiliary_law",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedJoint_conditional_bank_law",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedInput_formula4_given_P",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.markedInput_formula4_given_aux",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.R019.marked_bank_requirement_density_domination",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.marked_bank_exact",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.physicalRequirement_exact_mass",
+      "target": false,
+      "research": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WeightedPair.hit",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WeightedPair.expandMass",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WeightedPair.eventBound",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WeightedPair.evaluate",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WeightedPair.combine",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.weighted_example_pair",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.weighted_example_r3",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WeightedPair.hitR3",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "PoissonReserve.Paper1.WeightedPair.evaluateR3",
+      "target": false,
+      "research": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

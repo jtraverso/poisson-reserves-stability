@@ -1,0 +1,16 @@
+{
+  "old_sha256": "64bfea814b82d7bb0d77dcd82464ce161c364356c50402baef8bb2db9bd3f19d",
+  "new_sha256": "cb26613a33981bc9bb67db31523b50865b16f5f3eb403cfb8471bf6fe5de01c0",
+  "statement_blocks": 20,
+  "preserved_displays_verbatim": 74,
+  "preserved_displays_after_intensity_rename": 75,
+  "total_displays": 87,
+  "updated_references": [
+    3
+  ],
+  "previous_commit": "337d7c5fde2c33af09f90495bc3e1fc02f36076a",
+  "previous_display_changes": [
+    "corrected forward difference in proof of (8)",
+    "single-stage intensity notation in Section 7.3"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "poisson_reserves_en.pdf": {
+    "pages": 31,
+    "rendered": 31,
+    "pdf_sha256": "ab0997c1e5e8d31f7848e31439c37656d1f91a8f2595221e45eb61e2a9924f45"
+  },
+  "poisson_reserves_es.pdf": {
+    "pages": 32,
+    "rendered": 32,
+    "pdf_sha256": "bfc62dc8ed9f75298246e69075a0a51e8c64c89d80008b6c553d0e5c9e95b31d"
+  },
+  "companion_en.pdf": {
+    "pages": 2,
+    "rendered": 2,
+    "pdf_sha256": "c16224c2982b50a66ac2407e5a7c3932105826e04765fec8d7b044839db30b68"
+  },
+  "companion_es.pdf": {
+    "pages": 2,
+    "rendered": 2,
+    "pdf_sha256": "ddadb0f74bbf1c4baf1f569c5e20325403600c77e0dcae3c3ee335440d6178ec"
+  },
+  "proof_ledger_en.pdf": {
+    "pages": 3,
+    "rendered": 3,
+    "pdf_sha256": "8fd2e4772f1523d85a13403c386f9559c08f3ab5237947ce8ea09119df1d6edf"
+  },
+  "proof_ledger_es.pdf": {
+    "pages": 3,
+    "rendered": 3,
+    "pdf_sha256": "f3bca33e3fc60f321ecc0e661344cf4f9a92c9fc8835d33084d48a3d599132b4"
+  }
+}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[
+  row/.style={circle,draw,minimum size=6.5mm,inner sep=0pt},
+  col/.style={rectangle,draw,minimum size=6mm,inner sep=0pt},
+  every node/.style={font=\small}]
+ \node[row] (r1) at (0,1.8) {$v_1$};
+ \node[row] (r2) at (1.6,1.8) {$v_2$};
+ \node[row] (r3) at (3.2,1.8) {$v_3$};
+ \node[col] (c1) at (0.8,0) {$c_1$};
+ \node[col] (c2) at (2.4,0) {$c_2$};
+ \foreach \rr in {r1,r2,r3}{\foreach \cc in {c1,c2}{\draw[gray!70] (\rr)--(\cc);}}
+ \draw[very thick] (r1)--(c1);
+ \draw[very thick] (r3)--(c2);
+ \node[row,dashed] (o1) at (5.2,1.8) {};
+ \node[col,dashed] (o2) at (4.6,0) {};
+ \node[col,dashed] (o3) at (5.8,0) {};
+ \draw[dashed,gray] (r3) .. controls (4.2,1.2) .. (o2);
+ \draw[dashed,gray] (r3) .. controls (4.6,1.0) .. (o3);
+ \draw[dashed,gray] (o1)--(o2) (o1)--(o3);
+ \node[anchor=west] at (6.3,0.9) {\parbox{4.2cm}{\raggedright other block\\ requested by $v_3$}};
+ \node[anchor=east] at (-0.5,1.8) {$D_i$};
+ \node[anchor=east] at (-0.5,0) {$C_i$};
+\end{tikzpicture}

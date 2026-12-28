@@ -1,0 +1,2 @@
+certo-math==0.41.0
+sympy==1.14.0

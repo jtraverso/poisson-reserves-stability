@@ -1,0 +1,154 @@
+https://github.com/jtraverso/poisson-reserves-stability/actions/runs/52134293688
+Commit 10d06090f97a1b0be074efcdfdd79296c249807c
+Selected build and audit lines, timestamps removed.
+Cache restored from key: lean-r3-linux-d634f2e6162a2e7ff0b7981c866a3a45c66143fe917b19685567742f972cea83
+⚠ [9821/9829] Built PoissonReserveSolution.CompleteLP (2.7s)
+⚠ [9823/9832] Built PoissonReserveSolution.CompleteP8 (4.4s)
+✔ [9828/9832] Built PoissonReserveSolution.CompleteExamples (5.1s)
+✔ [9829/9832] Built PoissonReserveSolution.CompleteTwoBanks (3.2s)
+✔ [9830/9832] Built PoissonReserveSolution.WeightedPair (133s)
+✔ [9831/9832] Built PoissonReserveSolution (2.4s)
+Build completed successfully (9832 jobs).
+'PoissonReserve.Paper1.paper1_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WitnessP8Univ.redirectionReserve_le_ceiling_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.WitnessP8Univ.optimal_common_constant_interval_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.Gamma2.physical_gamma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_uniform_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_uniform_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_two_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_adaptive_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_table_16_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_table_48_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.overload_example_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.overload_example_above_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composition_example_common_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composition_example_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.weighted_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.weighted_example_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.exists_network_48_192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.canonicalEdge_row_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.rowEdge_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rescue27_exact_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.redirection27_exact_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.twoBlockOptimalReserve_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedRedirection_marginal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedPath_marginal_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R020.markedArchitecture_poisson_optimum_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.paper1_main2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.Gamma2.gamma2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.Gamma2.gamma2_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.contraction_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.uniform_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.gate_aware_bank_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.gateAwareCost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rescue_from_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.redirection_from_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WarmMerge2.warm_obligation2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WarmMerge2.warmTree2_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.warmBoxCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.warmTreeCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.warmTreeUsedRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.warmRecordCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.warmCreditCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.adaptiveRecordCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.vertexRecordCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.vertexProfileCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.vertexProfilesWithJumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.vertexPriceJumpCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.exRec_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.exRec_hinges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.exRec_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.exRec_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.exRec_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.RayCert.finiteBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.RayCert.one_block_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.rayData_total' depends on axioms: [propext]
+'PoissonReserve.Paper1.SectionFour.finList_length' does not depend on any axioms
+'PoissonReserve.Paper1.SectionFour.finiteBridgeRows_interval_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.SectionFour.rootTab_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.bridge27_fails_665' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.bridge27_fails_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.SectionFour.bridge27_support_holds_664' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.SectionFour.rescue27_hAC_slack_one_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.rescue27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.redirection27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.optimalWitness_rescue_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rescue_inclusion_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.redirection_inclusion_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rank_four_quadratic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.deg2_four_bernstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.optimal_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.rescue_four_pair_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.redirection_four_pair_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.optimalReserve_deg3_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.optimalReserve_deg3_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.optimalReserve_deg4_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WitnessP8.aux_degree_two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WitnessP8.witness_normalized_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WitnessP8.marked_degree_two_bank_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.WitnessCorrelation.witness_positive_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_strict_adaptive_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.LP.lp_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.LP.lp_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.TwoBanks.twoBank_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.FactorialReserve.overload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.FactorialReserve.overload_above_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composed_binomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.futureLoad_adaptive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composed_common_rate_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composed_common_rate_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.FactorialReserve.weighted_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.FactorialReserve.weighted_load_lt_poisson' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.poisson_exponential_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.cycle_overload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.cycle_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.cycle_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.overload_min_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composition_min_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composition_min_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.composition_min_r020' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedJoint_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.completionJointWeight_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.inputLaw_inclusion_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedJoint_auxiliary_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedJoint_conditional_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedJoint_conditional_auxiliary_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedJoint_conditional_bank_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedInput_formula4_given_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.markedInput_formula4_given_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.R019.marked_bank_requirement_density_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PoissonReserve.Paper1.marked_bank_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.physicalRequirement_exact_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WeightedPair.hit' depends on axioms: [propext]
+'PoissonReserve.Paper1.WeightedPair.expandMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WeightedPair.eventBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WeightedPair.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WeightedPair.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.weighted_example_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.weighted_example_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoissonReserve.Paper1.WeightedPair.hitR3' depends on axioms: [propext]
+'PoissonReserve.Paper1.WeightedPair.evaluateR3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked axiom dependencies for 120 declarations
+Matched all 23 fully printed Lean types

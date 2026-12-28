@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\linewidth, height=6.2cm,
+  xlabel={grado $j$}, ylabel={cota de $\Prob(X_F\ge26)$},
+  ymode=log, xmin=9.5, xmax=22.5, ymin=1.5e-4, ymax=2.8e-3,
+  restrict x to domain=10:22,
+  ytick={0.0002,0.0005,0.001,0.002},
+  yticklabels={$2\cdot10^{-4}$,$5\cdot10^{-4}$,$10^{-3}$,$2\cdot10^{-3}$},
+  xtick={10,12,14,16,18,20,22},
+  legend cell align=left,
+  legend style={at={(0.48,0.99)},anchor=north,draw=none,font=\footnotesize},
+  tick label style={font=\small}]
+ \addplot[thick,dashed,mark=o,mark size=1.3pt] table[x=j,y=poisson]{figures/overload.dat};
+ \addlegendentry{Comparación de Poisson}
+ \addplot[thick,dotted,mark=square,mark size=1.3pt] table[x=j,y=r020]{figures/overload.dat};
+ \addlegendentry{reserva $1/(91s)$}
+ \addplot[thick,mark=*,mark size=1.3pt] table[x=j,y=atlas]{figures/overload.dat};
+ \addlegendentry{reserva $0.091755/s$}
+ \addplot[gray,domain=10:22,samples=2] {2e-4};
+ \addlegendentry{umbral $2\cdot10^{-4}$}
+\end{axis}
+\end{tikzpicture}

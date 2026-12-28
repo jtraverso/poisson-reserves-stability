@@ -1,0 +1,66 @@
+\input{../01_manuscript/series_en}
+
+\hypersetup{pdflang={en-US},pdfauthor={Juan Pablo Traverso Gianini},pdftitle={Formal companion},colorlinks=true,urlcolor=blue}
+
+\title{Formal companion\\[4pt]\large Poisson reserves for marked matchings}\author{Juan Pablo Traverso Gianini}\date{Preprint 1.0}\begin{document}\raggedbottom\maketitle
+
+Frozen revision \path{10d06090f97a1b0be074efcdfdd79296c249807c}.
+
+\section*{What the proof guarantees}
+
+Theorem 3.1 covers every admissible network and nonnegative activity for each of the two laws. The scale is the exact output intensity. At degree two the deficit is at least 0.091755 divided by the number of blocks. The eight-block limit gives the upper endpoint 58/553 for the common numerator. The interval remains open between these endpoints.
+
+Read Appendix B before Section 4.2. The conditioning keeps the marks, respects rejected edges, and uses fixed injections. Once the inclusion bound is available, compression preserves intensity. The two-bank model in Section 6 has its own sampling law. For one row its rank is one.
+
+\section*{Following the bank comparison}
+
+Equation (7) charges the joint cost of rescue triggers before taking the product of second-moment norms. See \path{PoissonReserve/Paper1/GateAwareTransfer.lean}. The helper is present in the frozen source and is outside the list of individual axiom queries. Equation (8) uses the time-one specialization of \path{gateAwareCost_bound} in \path{PoissonReserve/Paper1/BankCharge.lean}. Lean covers bank parameters from 13 onward. The paper gives a direct proof for the needed range starting at 167.
+
+Lean uses 866 warm records and 2,208 rays plus the one-block argument. The 1,938 records and 2,209 rays in Section 8 belong to an alternate rational computation. Only the former partition enters the formal proof.
+
+For Proposition 7.4 the event is fixed before sampling. Both coefficients use the same outcome. Their combination gives an upper bound below 0.000099537. The separate interval in Table 4 encloses the minimum of the Poisson comparator. Its Taylor evaluation is an auxiliary arithmetic check.
+
+\section*{Reproduce the formal audit}
+
+Extract \path{lean-source.zip} on Linux and run the following from its root with elan and the pinned dependencies. The first build needs access to Mathlib.
+
+{\small\begin{verbatim}
+sha256sum -c SHA256SUMS
+lake exe cache get
+lake build PoissonReserveSolution PoissonReserveChallenge PoissonReserve
+python3 checks/audit.py
+\end{verbatim}}
+
+Run 52134293688 used a build cache. The audit compared 23 fully printed types and checked the axiom dependencies of 120 distinct declarations. The specification placeholders in Challenge are separate from the proof imported by Solution. Compare \path{lean.log} and \path{ledger.json}.
+
+\section*{From paper to code}
+
+Names are relative to PoissonReserve.Paper1, except R019 and R020, which start in PoissonReserve.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.265\linewidth}>{\raggedright\arraybackslash}p{.70\linewidth}@{}}\toprule Location & Declaration\\\midrule \endfirsthead\toprule Location & Declaration\\\midrule \endhead\bottomrule\endfoot
+2.1, 2.2 Exact marginals & \path{R019.markedRedirection_marginal_exact}, \path{R019.markedPath_marginal_nat}\\
+Sec. 2.4 Marginal ceiling & \path{R020.markedArchitecture_poisson_optimum_91}\\
+3.1 Universal reserve & \path{paper1_main2}\\
+3.2 Universal interval & \path{WitnessP8Univ.optimal_common_constant_interval_univ}\\
+3.3 Degree two & \path{Gamma2.physical_gamma2}, \path{Gamma2.gamma2_optimal}\\
+Sec. 4.2 Transfer & \path{rescue_from_auxiliary}, \path{redirection_from_auxiliary}\\
+(7) Gate comparison & \path{markedPath_gate_aware_comparison}\\
+(8) Bank charge & \path{gateAwareCost_bound}\\
+4.1 Contraction & \path{contraction_principle}, \path{uniform_contraction}\\
+Sec. 4.5 Warm window & \path{WarmMerge2.warm_obligation2}, \path{SectionFour.warmTreeUsedRecords}\\
+Sec. 4.6 Finite bridge & \path{RayCert.finiteBridge}, \path{SectionFour.finiteBridgeRows_interval_count}\\
+4.2 Optimal reserve & \path{rescue27_exact_reserve}, \path{redirection27_exact_reserve}, \path{twoBlockOptimalReserve_isGreatest}\\
+Sec. 5 Witness and limit & \path{WitnessP8.aux_degree_two_exact}, \path{WitnessP8.witness_normalized_tendsto}\\
+6.1 Two banks & \path{TwoBanks.twoBank_uniform_optimal}, \path{TwoBanks.twoBank_adaptive_reserve}, \path{LP.lp_exact}\\
+7.1 Overload & \path{FactorialReserve.overload}\\
+7.2 Composition & \path{composed_binomial_moment}, \path{futureLoad_adaptive_budget}, \path{composed_common_rate_moment}\\
+7.3 Weighted loads & \path{FactorialReserve.weighted_load}, \path{FactorialReserve.weighted_load_lt_poisson}\\
+Sec. 7.3 Single coefficient & \path{weighted_example_r3}\\
+7.4 Two coefficients & \path{WeightedPair.eventBound}, \path{WeightedPair.combine}, \path{weighted_example_pair}\\
+Sec. 7 Cycle & \path{exists_network_48_192}, \path{cycle_overload}, \path{cycle_composition}, \path{cycle_weighted}\\
+B.2, B.3 Input law & \path{R019.markedJoint_factorization}, \path{R019.inputLaw_inclusion_formula}, \path{R019.markedJoint_conditional_independence}\\
+B.4 One edge & \path{R019.markedInput_formula4_given_P}\\
+B.5 Bank comparison & \path{R019.marked_bank_requirement_density_domination}\\
+(B.4) Exact mass & \path{marked_bank_exact}, \path{physicalRequirement_exact_mass}\\\end{longtable}}
+
+\end{document}
