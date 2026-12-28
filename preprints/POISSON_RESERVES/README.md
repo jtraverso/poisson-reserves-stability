@@ -1,6 +1,6 @@
 # Poisson reserves for marked matchings in networks of $K_{3,2}$ blocks
 
-**Juan Pablo Traverso Gianini** · [ORCID](https://orcid.org/0009-0003-6068-4096) · **Preprint 1.0** · December 27, 2026 · [v1.0](https://github.com/jtraverso/poisson-reserves-stability/tree/v1.0)
+**Juan Pablo Traverso Gianini** · [ORCID](https://orcid.org/0009-0003-6068-4096) · **Preprint 1.0** · December 27, 2026 · [v1.0](https://github.com/jtraverso/poisson-reserves-stability/tree/v1.0) · [Read on alphaXiv / Leer en alphaXiv](https://www.alphaxiv.org/abs/2612.poisson-reserves-marked-matchings)
 
 **[Read the paper in English](01_manuscript/poisson_reserves_en.pdf) · [Leer el artículo en español](01_manuscript/poisson_reserves_es.pdf)**
 
