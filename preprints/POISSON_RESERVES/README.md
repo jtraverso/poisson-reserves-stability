@@ -8,7 +8,7 @@ For the redirection and rescue laws, the factorial moments of marked matchings i
 
 Las leyes de redirección y rescate conservan sus marginales exactas. El artículo acota la mejor constante común por $18351/200000\le g^*\le 58/553$. En un ejemplo de 48 bloques, la proposición 7.4 da $\Pr(X+2Y\ge 42)<0.000099537$ para dos conjuntos disjuntos de 24 aristas fijados antes del muestreo.
 
-**GitHub edition / Edición en GitHub** · DOI reserved / DOI reservado `10.5281/zenodo.25700866`. Until the Zenodo deposit is published, cite the [versioned GitHub edition](https://github.com/jtraverso/poisson-reserves-stability/tree/v1.0). El depósito de Zenodo está pendiente.
+**[Zenodo · 6 PDF](https://zenodo.org/records/25700866)** · [DOI 10.5281/zenodo.25700866](https://doi.org/10.5281/zenodo.25700866) · [Full archive / Paquete completo (ZIP)](https://github.com/jtraverso/poisson-reserves-stability/releases/download/v1.0/poisson-reserves-1.0.zip)
 
 ## Read the paper / Leer el artículo
 

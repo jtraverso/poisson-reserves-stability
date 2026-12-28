@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Preprint 1.0 via the GitHub version URL while the Zenodo DOI is reserved."
+message: "Please cite Preprint 1.0 on Zenodo using DOI 10.5281/zenodo.25700866."
 type: software
 title: "Poisson reserves for marked matchings in networks of K₃,₂ blocks"
 version: "1.0"
@@ -10,7 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0003-6068-4096"
 preferred-citation:
   type: unpublished
-  url: "https://github.com/jtraverso/poisson-reserves-stability/tree/v1.0"
+  url: "https://zenodo.org/records/25700866"
   doi: "10.5281/zenodo.25700866"
   title: "Poisson reserves for marked matchings in networks of K₃,₂ blocks"
   authors:

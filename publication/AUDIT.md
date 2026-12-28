@@ -4,7 +4,7 @@
 
 | Control | Result | Evidence |
 |---|---|---|
-| DOI reservation | PASS | Zenodo confirmed 10.5281/zenodo.25700866 for the preprint, version 1.0, unsubmitted and without files. Both PDF title pages were checked for the DOI and its link. |
+| Zenodo publication | PASS | [DOI 10.5281/zenodo.25700866](https://doi.org/10.5281/zenodo.25700866) identifies the [public preprint](https://zenodo.org/records/25700866). All six PDF checksums match the GitHub v1.0 archive. The full archive is hosted on GitHub. |
 | Frozen source and recorded proof | PASS | 887 source hashes. The tag paper1-lean-r3-20261227 and [successful build](https://github.com/jtraverso/poisson-reserves-stability/actions/runs/52134293688) point to 10d06090f97a1b0be074efcdfdd79296c249807c. |
 | Types and axioms | PASS | 23 fully printed target types and 120 distinct dependency reports, including the declaration with no axioms. |
 | Manuscript against R4 | PASS | [Statement and display comparison](../preprints/POISSON_RESERVES/02_validation/source-comparison.json). The two additional rows of Table 5 distinguish a source helper from an individually audited theorem. |

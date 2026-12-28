@@ -1,6 +1,6 @@
 # Preprint 1.0 · Edition notes
 
-Zenodo reserved 10.5281/zenodo.25700866 for this edition. The preprint is available on GitHub. The Zenodo deposit is pending.
+Preprint 1.0 is available on GitHub and [Zenodo](https://zenodo.org/records/25700866). [DOI 10.5281/zenodo.25700866](https://doi.org/10.5281/zenodo.25700866).
 
 ## Final review corrections / Correcciones de la última revisión
 
@@ -8,7 +8,7 @@ In the proof of (8), the product rule contributes another $2n\Delta^n\rho_r$ on 
 
 Section 4.3 defines complete reciprocal pairs and distinguishes the two excesses. Section 4.6 specifies the corresponding initial bounds. Sections 2.4, 4.2 and 6 explain the second rescue option, the intensity ratio and the two-bank comparison. Section 7.3 uses $\Lambda_F$ for the single-stage experiment. The declaration audit and software citation have been consolidated. The Spanish converter now recognizes the unnumbered main theorem before numbered theorems.
 
-La edición conserva la versión 1.0, el DOI reservado y las pruebas congeladas. Se corrige el coeficiente de la recurrencia de la prueba de (8) y se explicitan las condiciones de los pares recíprocos completos y del exceso en ambos arreglos. Las leyes y las marginales permanecen intactas.
+La edición conserva la versión 1.0, el DOI y las pruebas congeladas. Se corrige el coeficiente de la recurrencia de la prueba de (8) y se explicitan las condiciones de los pares recíprocos completos y del exceso en ambos arreglos. Las leyes y las marginales permanecen intactas.
 
 Relative to review draft 4, Section 4.2 now proves (7) and (8) in the text. Appendix B derives the avoidance estimate by inserting two vertices. Table 5 names both Lean lemmas. Section 8 isolates the historical rational calculations. Table 4 gives a two-sided interval for the best Poisson exponential comparison in the weighted example.
 
