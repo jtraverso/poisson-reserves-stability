@@ -67,7 +67,21 @@ jobs:
         run: |
           set -euo pipefail
           cd "$HALL"
-          python3 clean_build.py "$PACKAGES/poissonReserve" "$PACKAGES/poisson_matching/formalization" "$RUNNER_TEMP/base" --jobs 2
+          # Paper 1's pinned Git blobs are LF, but the frozen source digests use its CRLF checkout.
+          git clone --quiet --no-checkout -c core.autocrlf=true "$PACKAGES/poissonReserve" "$RUNNER_TEMP/paper1"
+          git -C "$RUNNER_TEMP/paper1" checkout --quiet --detach 10d06090f97a1b0be074efcdfdd79296c249807c
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          plan = json.loads(Path("freeze/sources.json").read_bytes())["sources"]
+          pinned = {k:v for k,v in plan.items() if k.startswith("PoissonReserve.")}
+          assert len(pinned) == 98
+          for key, expected in pinned.items():
+              src = Path(os.environ["RUNNER_TEMP"], "paper1", key.replace(".", "/") + ".lean")
+              assert hashlib.sha256(src.read_bytes()).hexdigest() == expected, key
+          print("Paper 1 working tree verified against all 98 frozen digests")
+          PY
+          python3 clean_build.py "$RUNNER_TEMP/paper1" "$PACKAGES/poisson_matching/formalization" "$RUNNER_TEMP/base" --jobs 2
       - name: Check the frozen declarations and WECR adapter
         run: |
           set -euo pipefail
