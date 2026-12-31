@@ -1,0 +1,1018 @@
+Probe.lean:145:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Probe.lean:193:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ResidualHall.Extension.Both : ℕ → ℕ → ℝ → (ℕ → ℝ) → ℝ → Prop
+'ResidualHall.Extension.Both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.Cyclic : {s : ℕ} → [NeZero s] → (Finset (ResidualHall.Extension.Idx s) → ℝ) → Prop
+'ResidualHall.Extension.Cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.Idx : ℕ → Type
+'ResidualHall.Extension.Idx' does not depend on any axioms
+ResidualHall.Extension.P : ℕ → ℕ → ℝ
+'ResidualHall.Extension.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.Safe : ℕ → (ℕ → ℝ) → ℝ → ℕ → Prop
+'ResidualHall.Extension.Safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.Spins : ℕ → Type
+'ResidualHall.Extension.Spins' does not depend on any axioms
+ResidualHall.Extension.T : ℕ → ℕ → ℝ
+'ResidualHall.Extension.T' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.Valid : {Ω : Type} → [Fintype Ω] → ℕ → ℝ → (ℕ → ℝ) → (Ω → ℝ) → (Ω → ℕ) → Prop
+'ResidualHall.Extension.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.Weighted : {Ω : Type} →
+  [Fintype Ω] → (n : ℕ) → ℝ → (ℕ → ℝ) → (Ω → ℝ) → (Ω → Finset (Fin n)) → Prop
+'ResidualHall.Extension.Weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.WeightedMax : ℕ → ℕ → ℝ → (ℕ → ℝ) → ℝ → Prop
+'ResidualHall.Extension.WeightedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.abstract_cycle : ∀ {s : ℕ} [inst : NeZero s] {Ω : Type} [inst_1 : Fintype Ω] (p : Ω → ℝ)
+  (X : Ω → Finset (ResidualHall.Extension.Idx s)),
+  (∀ (w : Ω), 0 ≤ p w) →
+    ∑ w, p w = 1 →
+      ∀ (q : Finset (ResidualHall.Extension.Idx s) → ℝ),
+        ResidualHall.Extension.Cyclic q →
+          ∀ (z r : ℝ),
+            0 < z →
+              0 ≤ r →
+                ↑s * r < 1 →
+                  (∀ (A : Finset (ResidualHall.Extension.Idx s)),
+                      q A = z ^ A.card * ResidualHall.Extension.kept p X A) →
+                    (∀ (i : ResidualHall.Extension.Idx s), 1 - ResidualHall.Extension.kept p X {i} ≤ r) →
+                      ∀ (x : ResidualHall.Extension.Idx s → ℝ),
+                        (∀ (i : ResidualHall.Extension.Idx s), 0 ≤ x i) →
+                          ∀ (j : ℕ),
+                            j + 2 ≤ s →
+                              PoissonReserve.R019.arrayCoefficient q x (j + 2) ≤
+                                ((∑ i, x i) / ↑s) ^ (j + 2) *
+                                  PoissonReserve.R019.arrayCoefficient q (fun x => 1) (j + 2)
+'ResidualHall.Extension.abstract_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.all_caps : ∀ {Ω : Type} [inst : Fintype Ω] {p : Ω → ℝ} {n : ℕ} {M : Ω → Finset (Fin n)} {μ : ℝ}
+  {B : ℕ → ℝ},
+  B 0 = 1 →
+    B 1 = μ →
+      (ResidualHall.Extension.Weighted n μ B p M ↔
+        PoissonReserve.probabilityWeights p ∧
+          (∀ (i : Fin n), PoissonReserve.marginalMass p M i = μ / ↑n) ∧
+            ∀ j ≤ n,
+              ∀ (w : Fin n → ℝ),
+                (∀ (i : Fin n), 0 ≤ w i) →
+                  ↑j.factorial * PoissonReserve.homogeneousMoment p M j w ≤ B j * ((∑ i, w i) / ↑n) ^ j)
+'ResidualHall.Extension.all_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.all_degrees : ∀ {s : ℕ} [inst : NeZero s] (q : Finset (ResidualHall.Extension.Idx s) → ℝ),
+  ResidualHall.Extension.Cyclic q →
+    ∀ (S : Finset (ResidualHall.Extension.Idx s) → ℝ) (z r : ℝ),
+      0 < z →
+        0 ≤ r →
+          ↑s * r < 1 →
+            (∀ (A : Finset (ResidualHall.Extension.Idx s)), q A = z ^ A.card * S A) →
+              S ∅ = 1 →
+                (∀ (A : Finset (ResidualHall.Extension.Idx s)) (i : ResidualHall.Extension.Idx s),
+                    S (insert i A) ≤ S A ∧ S A ≤ S (insert i A) + r) →
+                  ∀ (x : ResidualHall.Extension.Idx s → ℝ),
+                    (∀ (i : ResidualHall.Extension.Idx s), 0 ≤ x i) →
+                      ∀ j ≤ s,
+                        PoissonReserve.R019.arrayCoefficient q x j ≤
+                          ((∑ i, x i) / ↑s) ^ j * PoissonReserve.R019.arrayCoefficient q (fun x => 1) j
+'ResidualHall.Extension.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.alpha : ℝ → ℝ
+'ResidualHall.Extension.alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.arrowsAt : {s : ℕ} →
+  [NeZero s] → ResidualHall.Extension.Spins s → ResidualHall.Extension.Idx s → ℝ
+'ResidualHall.Extension.arrowsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.averaging : ∀ {s : ℕ} [inst : NeZero s] (q : Finset (ResidualHall.Extension.Idx s) → ℝ),
+  ResidualHall.Extension.Cyclic q →
+    ∀ (S : Finset (ResidualHall.Extension.Idx s) → ℝ) (z r : ℝ),
+      0 < z →
+        0 ≤ r →
+          ↑s * r < 1 →
+            (∀ (A : Finset (ResidualHall.Extension.Idx s)), q A = z ^ A.card * S A) →
+              S ∅ = 1 →
+                (∀ (A : Finset (ResidualHall.Extension.Idx s)) (i : ResidualHall.Extension.Idx s),
+                    S (insert i A) ≤ S A ∧ S A ≤ S (insert i A) + r) →
+                  ∀ (x : ResidualHall.Extension.Idx s → ℝ),
+                    (∀ (i : ResidualHall.Extension.Idx s), 0 ≤ x i) →
+                      ∀ (j : ℕ),
+                        j + 2 ≤ s →
+                          PoissonReserve.R019.arrayCoefficient q x (j + 2) ≤
+                            ((∑ i, x i) / ↑s) ^ (j + 2) * PoissonReserve.R019.arrayCoefficient q (fun x => 1) (j + 2)
+'ResidualHall.Extension.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.bitsMass : {s : ℕ} → ResidualHall.Extension.Spins s → ℝ
+'ResidualHall.Extension.bitsMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.bound : ℕ → ℝ → ℝ → ℕ → ℝ
+'ResidualHall.Extension.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.cap_endpoints : ∀ (n : ℕ) (μ c : ℝ),
+  ResidualHall.Extension.bound n μ c 0 = 1 ∧ ResidualHall.Extension.bound n μ c 1 = μ
+'ResidualHall.Extension.cap_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.clock_range : ∀ {d : ℝ},
+  11 ≤ d → 0 ≤ ResidualHall.Extension.alpha d ∧ ResidualHall.Extension.alpha d ≤ 1
+'ResidualHall.Extension.clock_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.combine : ∀ {a i : ℕ},
+  10 ≤ a → i < a → ResidualHall.Extension.P a i + ResidualHall.Extension.T a (a - i) ≤ 1
+'ResidualHall.Extension.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.corollary63 : (∀ (j : ℕ),
+    ResidualHall.Extension.Safe 48 (ResidualHall.capN 48 ResidualHall.Private.best) (1 / 5000) j ↔ j ≤ 25) ∧
+  (∀ (j : ℕ), ResidualHall.Extension.Safe 48 (ResidualHall.Tariff.envelope 1) (1 / 5000) j ↔ j ≤ 25) ∧
+    (∀ (j : ℕ),
+        ResidualHall.Extension.Safe 96 (ResidualHall.capN 96 ResidualHall.Private.best) (7 / 100000000) j ↔ j ≤ 50) ∧
+      ∀ (j : ℕ), ResidualHall.Extension.Safe 96 (ResidualHall.Tariff.envelope 2) (7 / 100000000) j ↔ j ≤ 50
+'ResidualHall.Extension.corollary63' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.count_bound : ∀ {n : ℕ} {μ : ℝ} {B : ℕ → ℝ} {Ω : Type} [inst : Fintype Ω] {p : Ω → ℝ}
+  {M : Ω → Finset (Fin n)},
+  0 < n → ResidualHall.Extension.Weighted n μ B p M → ResidualHall.Extension.Valid n μ B p fun u => (M u).card
+'ResidualHall.Extension.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.cutoff : ∀ {n : ℕ} {B : ℕ → ℝ} {k : ℕ} {b : ℝ},
+  k < n →
+    ResidualHall.Tariff.Side n (n - k + 1) B b true →
+      ResidualHall.Tariff.Side n (n - k) B b false → ∀ (j : ℕ), ResidualHall.Extension.Safe n B b j ↔ j ≤ k
+'ResidualHall.Extension.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.decay : ∀ {a : ℝ}, 128 ≤ a → Real.exp (-a / 20) ≤ 1 / (4 * a)
+'ResidualHall.Extension.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.decreases : ∀ {s : ℕ} [inst : NeZero s] {d u b : ℝ},
+  4 * ↑s - 1 ≤ d →
+    0 ≤ u →
+      0 ≤ b →
+        u + 2 * b ≤ 1 →
+          ∀ (R : Finset (ResidualHall.Extension.Idx s)),
+            ∀ i ∉ R,
+              2 * (↑s - ↑R.card) * ResidualHall.Extension.rejects d u b (insert i R) ≤
+                ResidualHall.Extension.rejects d u b R
+'ResidualHall.Extension.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.denom : ∀ {s : ℕ} {d : ℝ},
+  4 * ↑s - 1 ≤ d → ∀ {h : ℕ}, h ≤ 2 * s → 0 < PoissonReserve.bankDenominator d h
+'ResidualHall.Extension.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.envelope_endpoints : ∀ (m : ℕ),
+  ResidualHall.Tariff.envelope (m + 1) 0 = 1 ∧
+    ResidualHall.Tariff.envelope (m + 1) 1 = ResidualHall.meanN (48 * (m + 1))
+'ResidualHall.Extension.envelope_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.equal_gradient : ∀ {s : ℕ} [inst : NeZero s] (q : Finset (ResidualHall.Extension.Idx s) → ℝ),
+  ResidualHall.Extension.Cyclic q →
+    ∀ (k : ℕ) (i l : ResidualHall.Extension.Idx s),
+      PoissonReserve.R019.arrayIterate (fun x => 1) q k {i} = PoissonReserve.R019.arrayIterate (fun x => 1) q k {l}
+'ResidualHall.Extension.equal_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.eta : {s : ℕ} → [NeZero s] → Finset (ResidualHall.Extension.Idx s) → ℝ
+'ResidualHall.Extension.eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.eta_inc : ∀ {s : ℕ} [inst : NeZero s] (U : Finset (ResidualHall.Extension.Idx s)),
+  ∀ i ∉ U, ResidualHall.Extension.eta (insert i U) ≤ 2 * ResidualHall.Extension.eta U
+'ResidualHall.Extension.eta_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.eta_pos : ∀ {s : ℕ} [inst : NeZero s] (U : Finset (ResidualHall.Extension.Idx s)),
+  0 ≤ ResidualHall.Extension.eta U
+'ResidualHall.Extension.eta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.eta_zero : ∀ {s : ℕ} [inst : NeZero s], ResidualHall.Extension.eta ∅ = 1
+'ResidualHall.Extension.eta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.excess : ℕ → ℕ → ℝ
+'ResidualHall.Extension.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.ffpos : ∀ {x j : ℕ}, j ≤ x → 0 < ResidualHall.ff j x
+'ResidualHall.Extension.ffpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.ffstep : ∀ {x j : ℕ}, j ≤ x → ResidualHall.ff (j + 1) x = ResidualHall.ff j x * (↑x - ↑j)
+'ResidualHall.Extension.ffstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.ffzero : ∀ {x j : ℕ}, x < j → ResidualHall.ff j x = 0
+'ResidualHall.Extension.ffzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.gap_le_ff : ∀ (j b L : ℕ), b ≤ L → ResidualHall.gap (ResidualHall.ff j) b L ≤ ResidualHall.ff j L
+'ResidualHall.Extension.gap_le_ff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.high : ∀ {a n L : ℕ} {μ θ : ℝ} {B : ℕ → ℝ},
+  10 ≤ a →
+    ↑a ≤ μ →
+      μ < ↑a + 1 →
+        0 ≤ θ →
+          θ ≤ 1 / 2 →
+            2 * a + 3 ≤ L →
+              L ≤ n →
+                (∀ (j : ℕ), B (j + 1) = B j * (μ - ↑j * θ)) →
+                  B 1 = μ →
+                    (∀ i ≤ n, 0 < B i) →
+                      ∃ i,
+                        1 ≤ i ∧
+                          i ≤ L ∧
+                            L + 1 ≤ 2 * i ∧
+                              (∀ (j : ℕ), 1 ≤ j → j ≤ L → B i / ResidualHall.ff i L ≤ B j / ResidualHall.ff j L) ∧
+                                ResidualHall.Extension.Both n L μ B (B i / ResidualHall.ff i L)
+'ResidualHall.Extension.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.interpolated : ∀ {a : ℕ} {μ θ : ℝ} {B : ℕ → ℝ},
+  10 ≤ a →
+    ↑a ≤ μ →
+      μ < ↑a + 1 →
+        0 ≤ θ →
+          θ ≤ 1 / 2 →
+            (∀ (j : ℕ), B (j + 1) = B j * (μ - ↑j * θ)) →
+              B 1 = μ →
+                (∀ i ≤ a + 2, 0 ≤ B i) →
+                  ∀ i < a, ResidualHall.line (ResidualHall.ff (i + 2)) a μ ≤ ResidualHall.Extension.P a i * B (i + 2)
+'ResidualHall.Extension.interpolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.kept : {E : Type} →
+  [DecidableEq E] → {Ω : Type} → [Fintype Ω] → (Ω → ℝ) → (Ω → Finset E) → Finset E → ℝ
+'ResidualHall.Extension.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.lemma61 : ∀ {s : ℕ} [inst : NeZero s] {Ω Ψ : Type} [inst_1 : Fintype Ω] [inst_2 : Fintype Ψ]
+  (p : Ω → ℝ) (X : Ω → Finset (ResidualHall.Extension.Idx s)) (c : Ψ → ℝ)
+  (Y : Ψ → Finset (ResidualHall.Extension.Idx s)),
+  PoissonReserve.probabilityWeights c →
+    ∀ (z r : ℝ),
+      0 < z →
+        0 ≤ r →
+          ↑s * r < 1 →
+            (∀ (A : Finset (ResidualHall.Extension.Idx s)),
+                PoissonMatching.inclusionMass p X A = z ^ A.card * ResidualHall.Extension.kept c Y A) →
+              (∀ (i : ResidualHall.Extension.Idx s), 1 - ResidualHall.Extension.kept c Y {i} ≤ r) →
+                (∀ (j : ℕ),
+                    j + 2 ≤ s →
+                      ResidualHall.Polar.Live (PoissonMatching.inclusionMass p X) (j + 2) ∧
+                        ResidualHall.Polar.Good (PoissonMatching.inclusionMass p X) j) ∧
+                  (ResidualHall.Extension.Cyclic (PoissonMatching.inclusionMass p X) →
+                    ∀ (x : ResidualHall.Extension.Idx s → ℝ),
+                      (∀ (i : ResidualHall.Extension.Idx s), 0 ≤ x i) →
+                        ∀ j ≤ s,
+                          PoissonReserve.homogeneousMoment p X j x ≤
+                            (∑ w, p w * ↑((X w).card.choose j)) * ((∑ i, x i) / ↑s) ^ j)
+'ResidualHall.Extension.lemma61' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.loss : ∀ {E : Type} [inst : DecidableEq E] {Ω : Type} [inst_1 : Fintype Ω] (p : Ω → ℝ)
+  (X : Ω → Finset E),
+  (∀ (w : Ω), 0 ≤ p w) →
+    ∑ w, p w = 1 →
+      ∀ {r : ℝ},
+        (∀ (i : E), 1 - ResidualHall.Extension.kept p X {i} ≤ r) →
+          ∀ (A : Finset E) (i : E),
+            ResidualHall.Extension.kept p X (insert i A) ≤ ResidualHall.Extension.kept p X A ∧
+              ResidualHall.Extension.kept p X A ≤ ResidualHall.Extension.kept p X (insert i A) + r
+'ResidualHall.Extension.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.lower_line : ∀ {a : ℕ} {μ : ℝ},
+  ↑a ≤ μ →
+    μ < ↑a + 1 → ∀ (j b : ℕ), ResidualHall.line (ResidualHall.ff j) b μ ≤ ResidualHall.line (ResidualHall.ff j) a μ
+'ResidualHall.Extension.lower_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.next_den : ∀ (d : ℝ) (n : ℕ),
+  PoissonReserve.bankDenominator d (n + 1) = PoissonReserve.bankDenominator d n * (d - 2 * ↑n)
+'ResidualHall.Extension.next_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.nonneg : ∀ {s : ℕ} [inst : NeZero s] {d u b : ℝ},
+  4 * ↑s - 1 ≤ d →
+    0 ≤ u → 0 ≤ b → ∀ (R : Finset (ResidualHall.Extension.Idx s)), 0 ≤ ResidualHall.Extension.rejects d u b R
+'ResidualHall.Extension.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.normalize : ∀ {s : ℕ} [inst : NeZero s] (d z u b : ℝ),
+  0 < z →
+    ∀ (T : Finset (ResidualHall.Extension.Idx s)),
+      ResidualHall.Extension.privateLaw d z u b T =
+        z ^ T.card * ResidualHall.Extension.sieve (ResidualHall.Extension.rejects d (u / z) (b / z)) ∅ T
+'ResidualHall.Extension.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.on_grid : ∀ (j a : ℕ) (w : ℝ),
+  ResidualHall.line (ResidualHall.ff j) a w = (↑a + 1 - w) * ResidualHall.ff j a + (w - ↑a) * ResidualHall.ff j (a + 1)
+'ResidualHall.Extension.on_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.pd : ℕ → ℕ → ℕ
+'ResidualHall.Extension.pd' does not depend on any axioms
+ResidualHall.Extension.pdpos : ∀ (a i : ℕ), i < a → 0 < ResidualHall.Extension.pd a i
+'ResidualHall.Extension.pdpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.pexp : ∀ (a i : ℕ),
+  128 ≤ a → i < a → ResidualHall.Extension.P a i ≤ ResidualHall.Extension.P a 0 * Real.exp (-(↑i * (↑i - 1)) / (4 * ↑a))
+'ResidualHall.Extension.pexp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.pn : ℕ → ℕ → ℕ
+'ResidualHall.Extension.pn' does not depend on any axioms
+ResidualHall.Extension.pp : ∀ (a i : ℕ), 0 ≤ ResidualHall.Extension.P a i
+'ResidualHall.Extension.pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.privateLaw : {s : ℕ} → [NeZero s] → ℝ → ℝ → ℝ → ℝ → Finset (ResidualHall.Extension.Idx s) → ℝ
+'ResidualHall.Extension.privateLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.psucc : ∀ (a i : ℕ),
+  i + 1 < a → ResidualHall.Extension.P a (i + 1) = ResidualHall.Extension.P a i * ((↑a - 1 - ↑i) / (↑a - 1 - ↑i / 2))
+'ResidualHall.Extension.psucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.pzero : ∀ (a : ℕ), 10 ≤ a → ResidualHall.Extension.P a 0 = 1 - (2 * ↑a - 1) / (4 * (↑a + 1) ^ 2)
+'ResidualHall.Extension.pzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.rate : ℝ → ℝ
+'ResidualHall.Extension.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.rejects : {s : ℕ} → [NeZero s] → ℝ → ℝ → ℝ → Finset (ResidualHall.Extension.Idx s) → ℝ
+'ResidualHall.Extension.rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.rescue_cycle : ∀ {s : ℕ} [inst : NeZero s],
+  3 ≤ s →
+    ∀ (d : ℝ),
+      4 * ↑s - 1 ≤ d →
+        have q :=
+          ResidualHall.Extension.privateLaw d (ResidualHall.Extension.rate d) (ResidualHall.Extension.rate d - 1 / 8)
+            (ResidualHall.Extension.alpha d / 16);
+        (∀ (j : ℕ), j + 2 ≤ s → ResidualHall.Polar.Live q (j + 2) ∧ ResidualHall.Polar.Good q j) ∧
+          ∀ (x : ResidualHall.Extension.Idx s → ℝ),
+            (∀ (i : ResidualHall.Extension.Idx s), 0 ≤ x i) →
+              ∀ j ≤ s,
+                PoissonReserve.R019.arrayCoefficient q x j ≤
+                  ((∑ i, x i) / ↑s) ^ j * PoissonReserve.R019.arrayCoefficient q (fun x => 1) j
+'ResidualHall.Extension.rescue_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.sampler48 : ∀ (T : Finset (ResidualHall.Extension.Idx 48)),
+  PoissonMatching.inclusionMass ResidualHall.Private.rescue ResidualHall.Private.spent T =
+    ResidualHall.Extension.privateLaw 191 (ResidualHall.Extension.rate 191) (ResidualHall.Extension.rate 191 - 1 / 8)
+      (ResidualHall.Extension.alpha 191 / 16) T
+'ResidualHall.Extension.sampler48' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.sieve : {s : ℕ} →
+  (Finset (ResidualHall.Extension.Idx s) → ℝ) →
+    Finset (ResidualHall.Extension.Idx s) → Finset (ResidualHall.Extension.Idx s) → ℝ
+'ResidualHall.Extension.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.sieve_bounds : ∀ {s : ℕ} (g : Finset (ResidualHall.Extension.Idx s) → ℝ),
+  (∀ (R : Finset (ResidualHall.Extension.Idx s)), 0 ≤ g R) →
+    (∀ (R : Finset (ResidualHall.Extension.Idx s)), ∀ i ∉ R, (↑s - ↑R.card) * g (insert i R) ≤ g R) →
+      ∀ (A R : Finset (ResidualHall.Extension.Idx s)),
+        Disjoint R A →
+          0 ≤ ResidualHall.Extension.sieve g R A ∧
+            ResidualHall.Extension.sieve g R A ≤ g R ∧
+              g R - ↑A.card * (g R / (↑s - ↑R.card)) ≤ ResidualHall.Extension.sieve g R A
+'ResidualHall.Extension.sieve_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.signature : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E] (q S : Finset E → ℝ)
+  (z r : ℝ),
+  0 < z →
+    0 ≤ r →
+      ↑(Fintype.card E) * r < 1 →
+        (∀ (A : Finset E), q A = z ^ A.card * S A) →
+          S ∅ = 1 →
+            (∀ (A : Finset E) (i : E), S (insert i A) ≤ S A ∧ S A ≤ S (insert i A) + r) →
+              ∀ (j : ℕ), j + 2 ≤ Fintype.card E → ResidualHall.Polar.Live q (j + 2) ∧ ResidualHall.Polar.Good q j
+'ResidualHall.Extension.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.small_table : ((List.range 118).all fun b =>
+    (List.range (b + 10)).all (ResidualHall.Extension.test (b + 10))) =
+  true
+'ResidualHall.Extension.small_table' does not depend on any axioms
+@ResidualHall.Extension.spin_law : ∀ {s : ℕ} [inst : NeZero s] (d z u b : ℝ),
+  ResidualHall.Extension.Cyclic (ResidualHall.Extension.privateLaw d z u b)
+'ResidualHall.Extension.spin_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.spun : {s : ℕ} →
+  ResidualHall.Extension.Idx s → ResidualHall.Extension.Spins s → ResidualHall.Extension.Spins s
+'ResidualHall.Extension.spun' does not depend on any axioms
+@ResidualHall.Extension.step : ∀ {s : ℕ} (g : Finset (ResidualHall.Extension.Idx s) → ℝ)
+  (R A : Finset (ResidualHall.Extension.Idx s)),
+  ∀ i ∉ A,
+    ResidualHall.Extension.sieve g R (insert i A) =
+      ResidualHall.Extension.sieve g R A - ResidualHall.Extension.sieve g (insert i R) A
+'ResidualHall.Extension.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.td : ℕ → ℕ → ℕ
+'ResidualHall.Extension.td' does not depend on any axioms
+ResidualHall.Extension.tdpos : ∀ (a h : ℕ), 0 < ResidualHall.Extension.td a h
+'ResidualHall.Extension.tdpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.term : {s : ℕ} →
+  [NeZero s] → ℝ → ℝ → ℝ → Finset (ResidualHall.Extension.Idx s) → Finset (ResidualHall.Extension.Idx s) → ℝ
+'ResidualHall.Extension.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.test : ℕ → ℕ → Bool
+'ResidualHall.Extension.test' does not depend on any axioms
+ResidualHall.Extension.texp : ∀ (a h : ℕ),
+  128 ≤ a → h ≤ a → ResidualHall.Extension.T a h ≤ Real.exp (-(↑h * (↑h + 1)) / (4 * ↑a + 6))
+'ResidualHall.Extension.texp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.theorem42 : ∀ {n L : ℕ} {μ : ℝ} {a : ℕ},
+  10 ≤ a →
+    ↑a ≤ μ →
+      μ < ↑a + 1 →
+        ∀ {c : ℝ},
+          0 ≤ c →
+            c ≤ 1 →
+              2 * a + 3 ≤ L →
+                L ≤ n →
+                  have Q := ResidualHall.Extension.bound n μ c;
+                  ∃ i,
+                    1 ≤ i ∧
+                      i ≤ L ∧
+                        L + 1 ≤ 2 * i ∧
+                          (∀ (j : ℕ), 1 ≤ j → j ≤ L → Q i / ResidualHall.ff i L ≤ Q j / ResidualHall.ff j L) ∧
+                            ResidualHall.Extension.Both n L μ Q (Q i / ResidualHall.ff i L) ∧
+                              ResidualHall.Extension.WeightedMax n L μ Q (Q i / ResidualHall.ff i L)
+'ResidualHall.Extension.theorem42' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.three_atoms : ∀ {n L a i : ℕ} {μ x y v : ℝ} {B : ℕ → ℝ},
+  L ≤ n →
+    a + 2 ≤ L →
+      2 ≤ i →
+        i ≤ L →
+          L - 1 ≤ 2 * (i - 1) →
+            0 ≤ x →
+              0 ≤ y →
+                0 ≤ v →
+                  x + y + v = 1 →
+                    x * ↑a + y * (↑a + 1) + v * ↑L = μ →
+                      B i = v * ResidualHall.ff i L →
+                        (∀ (j : ℕ), L < j → j ≤ n → 0 ≤ B j) →
+                          (∀ (j : ℕ),
+                              2 ≤ j →
+                                j ≤ L →
+                                  x * ResidualHall.ff j a + y * ResidualHall.ff j (a + 1) + v * ResidualHall.ff j L ≤
+                                    B j) →
+                            ResidualHall.Extension.Both n L μ B v
+'ResidualHall.Extension.three_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.threshold : ∀ {a n L : ℕ} {μ : ℝ},
+  10 ≤ a →
+    ↑a ≤ μ →
+      μ < ↑a + 1 →
+        ∀ {c : ℝ},
+          0 ≤ c →
+            c ≤ 1 →
+              2 * a + 3 ≤ L →
+                L ≤ n →
+                  have B := ResidualHall.Extension.bound n μ c;
+                  ∃ i,
+                    1 ≤ i ∧
+                      i ≤ L ∧
+                        L + 1 ≤ 2 * i ∧
+                          (∀ (j : ℕ), 1 ≤ j → j ≤ L → B i / ResidualHall.ff i L ≤ B j / ResidualHall.ff j L) ∧
+                            ResidualHall.Extension.Both n L μ B (B i / ResidualHall.ff i L)
+'ResidualHall.Extension.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.tn : ℕ → ℕ → ℕ
+'ResidualHall.Extension.tn' does not depend on any axioms
+ResidualHall.Extension.tp : ∀ (a h : ℕ), 0 ≤ ResidualHall.Extension.T a h
+'ResidualHall.Extension.tp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Extension.tsucc : ∀ (a h : ℕ),
+  ResidualHall.Extension.T a (h + 1) = ResidualHall.Extension.T a h * ((↑a + 1) / (↑a + 2 + ↑h))
+'ResidualHall.Extension.tsucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.turn : {s : ℕ} →
+  [NeZero s] → ResidualHall.Extension.Idx s → ResidualHall.Extension.Idx s ↪ ResidualHall.Extension.Idx s
+'ResidualHall.Extension.turn' depends on axioms: [propext, Quot.sound]
+@ResidualHall.Extension.turn_eta : ∀ {s : ℕ} [inst : NeZero s] (a : ResidualHall.Extension.Idx s)
+  (U : Finset (ResidualHall.Extension.Idx s)),
+  ResidualHall.Extension.eta (Finset.map (ResidualHall.Extension.turn a) U) = ResidualHall.Extension.eta U
+'ResidualHall.Extension.turn_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.turn_sum : ∀ {s : ℕ} [inst : NeZero s] (a : ResidualHall.Extension.Idx s)
+  (T : Finset (ResidualHall.Extension.Idx s)) (f : Finset (ResidualHall.Extension.Idx s) → ℝ),
+  ∑ R ∈ (Finset.map (ResidualHall.Extension.turn a) T).powerset, f R =
+    ∑ R ∈ T.powerset, f (Finset.map (ResidualHall.Extension.turn a) R)
+'ResidualHall.Extension.turn_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.upper_atom : ∀ {a L : ℕ} {μ θ : ℝ} {B : ℕ → ℝ},
+  10 ≤ a →
+    μ < ↑a + 1 →
+      0 ≤ θ →
+        2 * a + 3 ≤ L →
+          (∀ (j : ℕ), B (j + 1) = B j * (μ - ↑j * θ)) →
+            (∀ i ≤ a + 2, 0 ≤ B i) →
+              ∀ {v : ℝ},
+                v * ResidualHall.ff (a + 2) L ≤ B (a + 2) →
+                  ∀ (h j : ℕ), h + j = a + 2 → v * ResidualHall.ff j L ≤ ResidualHall.Extension.T a h * B j
+'ResidualHall.Extension.upper_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.weighted_attainment : ∀ {n L : ℕ} {μ v : ℝ} {B : ℕ → ℝ},
+  ResidualHall.Extension.Both n L μ B v →
+    ∃ Ω x p M,
+      PoissonReserve.probabilityWeights p ∧
+        (∀ (i : Fin n), PoissonReserve.marginalMass p M i = μ / ↑n) ∧
+          (∀ (j : ℕ),
+              2 ≤ j →
+                j ≤ n →
+                  ∀ (w : Fin n → ℝ),
+                    (∀ (i : Fin n), 0 ≤ w i) →
+                      ↑j.factorial * PoissonReserve.homogeneousMoment p M j w ≤ B j * ((∑ i, w i) / ↑n) ^ j) ∧
+            ResidualHall.avg p (fun x => (M x).card) (ResidualHall.hit L) = v ∧
+              ResidualHall.avg p (fun x => (M x).card) (ResidualHall.Extension.excess L) = v
+'ResidualHall.Extension.weighted_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Extension.weighted_max : ∀ {n L : ℕ} {μ v : ℝ} {B : ℕ → ℝ},
+  0 < n → ResidualHall.Extension.Both n L μ B v → ResidualHall.Extension.WeightedMax n L μ B v
+'ResidualHall.Extension.weighted_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.agree : {s : ℕ} → [NeZero s] → (Fin s → Bool) → Fin s → Bool → ℝ
+'ResidualHall.General.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.bitsMass : {s : ℕ} → (Fin s → Bool) → ℝ
+'ResidualHall.General.bitsMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.canonical : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)]
+  (u : Fin s → PoissonReserve.R019.InjectionState) (i : Fin s) (b : Bool),
+  PoissonReserve.R019.canonicalEdge ResidualHall.General.cycleNet u i b =
+    (i, PoissonReserve.R019.injectionRow (u i) (PoissonReserve.R019.boolColumn b), PoissonReserve.R019.boolColumn b)
+'ResidualHall.General.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.card_vertices : ∀ {s : ℕ} (d : ℕ) [size : Fact (4 * s ≤ d + 1)],
+  Fintype.card ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) = d + 1
+'ResidualHall.General.card_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.collisionFree : {s : ℕ} → [NeZero s] → Finset (Fin s) → ℝ
+'ResidualHall.General.collisionFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cycLabel : {s : ℕ} → Fin s × Fin 3 × Fin 2 → Bool
+'ResidualHall.General.cycLabel' depends on axioms: [propext]
+@ResidualHall.General.cycRequester : {s : ℕ} → [NeZero s] → Fin s × Fin 3 × Fin 2 → Option (Fin s)
+'ResidualHall.General.cycRequester' depends on axioms: [propext]
+@ResidualHall.General.cycRow : {s : ℕ} → [NeZero s] → Fin s × Fin 3 × Fin 2 → Fin s ⊕ Fin s
+'ResidualHall.General.cycRow' depends on axioms: [propext]
+@ResidualHall.General.cycRowOf : {s : ℕ} → [NeZero s] → Fin s → Fin 3 → Fin s ⊕ Fin s
+'ResidualHall.General.cycRowOf' depends on axioms: [propext]
+@ResidualHall.General.cycRowOf_injective : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (b : Fin s) (k k' : Fin 3),
+  ResidualHall.General.cycRowOf b k = ResidualHall.General.cycRowOf b k' → k = k'
+'ResidualHall.General.cycRowOf_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cycSlot : {s : ℕ} → Fin s → Fin s × Fin 3 × Fin 2 → Fin 3
+'ResidualHall.General.cycSlot' depends on axioms: [propext]
+@ResidualHall.General.cycTouch : {s : ℕ} → [NeZero s] → Fin s → Fin s × Fin 3 × Fin 2 → Prop
+'ResidualHall.General.cycTouch' depends on axioms: [propext]
+@ResidualHall.General.cyc_labelSameSource : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)]
+  (e f : Fin s × Fin 3 × Fin 2),
+  ResidualHall.General.cycRow e = ResidualHall.General.cycRow f →
+    e.1 = f.1 → ResidualHall.General.cycLabel e = ResidualHall.General.cycLabel f
+'ResidualHall.General.cyc_labelSameSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cyc_noLoop : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (e : Fin s × Fin 3 × Fin 2),
+  ResidualHall.General.cycRequester e ≠ some e.1
+'ResidualHall.General.cyc_noLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cyc_requesterSameSource : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)]
+  (e f : Fin s × Fin 3 × Fin 2),
+  ResidualHall.General.cycRow e = ResidualHall.General.cycRow f →
+    e.1 = f.1 → ResidualHall.General.cycRequester e = ResidualHall.General.cycRequester f
+'ResidualHall.General.cyc_requesterSameSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cyc_requesterShared : ∀ {s : ℕ} [inst : NeZero s] (e : Fin s × Fin 3 × Fin 2),
+  (ResidualHall.General.cycRequester e).isSome = (ResidualHall.General.cycRow e).isRight
+'ResidualHall.General.cyc_requesterShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cyc_row_slot : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (b : Fin s)
+  (e : Fin s × Fin 3 × Fin 2),
+  ResidualHall.General.cycTouch b e →
+    ResidualHall.General.cycRow e = ResidualHall.General.cycRowOf b (ResidualHall.General.cycSlot b e)
+'ResidualHall.General.cyc_row_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cycleEmb : {s : ℕ} →
+  (d : ℕ) →
+    PoissonReserve.R019.PhysicalVertexEmbedding (Fin s) (Fin s ⊕ Fin s)
+      ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s))
+'ResidualHall.General.cycleEmb' depends on axioms: [propext]
+@ResidualHall.General.cycleIncidence : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] → PoissonReserve.R019.PhysicalIncidence (Fin s × Fin 3 × Fin 2) (Fin s) (Fin s ⊕ Fin s)
+'ResidualHall.General.cycleIncidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.cycleNet : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] → PoissonReserve.R019.CompletePhysicalIncidence (Fin s × Fin 3 × Fin 2) (Fin s) (Fin s ⊕ Fin s)
+'ResidualHall.General.cycleNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.data : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] →
+      (d : ℕ) →
+        PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s) →
+          PoissonReserve.R019.OwnedColumnData (Fin s) ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s))
+'ResidualHall.General.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.dcol : {s : ℕ} → (U : Finset (Fin s)) → Fin s ⊕ ↥U → Fin s × Bool
+'ResidualHall.General.dcol' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.differing : ∀ {s : ℕ} [inst : NeZero s] (e f : Fin s × Fin 3 × Fin 2),
+  ResidualHall.General.cycRow e = ResidualHall.General.cycRow f →
+    e.1 ≠ f.1 →
+      ResidualHall.General.cycLabel e ≠ ResidualHall.General.cycLabel f ∧ ResidualHall.General.cycRequester e = some f.1
+'ResidualHall.General.differing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.direction_average : ∀ {s : ℕ} [inst : NeZero s] (U : Finset (Fin s)) (c : Fin s → Bool),
+  ∑ v, ResidualHall.Extension.bitsMass v * ∏ i ∈ U, ResidualHall.General.agree v i (c i) =
+    PoissonReserve.R019.realIndicator (Set.InjOn (fun i => ResidualHall.General.target i (c i)) ↑U)
+'ResidualHall.General.direction_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.drow : {s : ℕ} →
+  [NeZero s] →
+    PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s) → (U : Finset (Fin s)) → Fin s ⊕ ↥U → Fin s ⊕ Fin s
+'ResidualHall.General.drow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.ends : {s : ℕ} → (d : ℕ) → Fin s × Bool ↪ (Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)
+'ResidualHall.General.ends' depends on axioms: [propext]
+@ResidualHall.General.equation10 : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) [size : Fact (4 * s ≤ d + 1)]
+  [odd : Fact (Odd d)] (T R : Finset (Fin s)),
+  R ⊆ T →
+    ∑ w, ResidualHall.General.rescue d w * ResidualHall.General.rejectEvent d T R w =
+      ResidualHall.Extension.rate ↑d ^ (T.card - R.card) *
+        ∑ U ∈ R.powerset,
+          (ResidualHall.Extension.rate ↑d - 1 / 8) ^ (R.card - U.card) *
+                (ResidualHall.Extension.alpha ↑d / 16) ^ U.card *
+              ResidualHall.Extension.eta U /
+            PoissonReserve.bankDenominator (↑d) (R.card + U.card)
+'ResidualHall.General.equation10' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.eta_coins : ∀ {s : ℕ} [inst : NeZero s] (U : Finset (Fin s)),
+  ResidualHall.Extension.eta U = ResidualHall.General.collisionFree U
+'ResidualHall.General.eta_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.evalLoc : {s : ℕ} →
+  ℕ →
+    (Fin s → (Fin s → Bool) → PoissonReserve.R019.InjectionState → Bool → Bool → Bool → ℝ) → (Fin s → Bool) → Fin s → ℝ
+'ResidualHall.General.evalLoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.exactHits : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] → ℕ → PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s) → Finset (Fin s) → ℝ
+'ResidualHall.General.exactHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.exact_bank : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) [size : Fact (4 * s ≤ d + 1)]
+  [odd : Fact (Odd d)] (θ : PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s)) (R : Finset (Fin s)),
+  (∀ i ∈ R, PoissonReserve.R019.injectionRow (θ.1 i) 0 = 0) →
+    (∀ i ∈ R, false ∉ (ResidualHall.General.data d θ).occupied i) →
+      PoissonReserve.R019.markedBankEventMass (ResidualHall.General.data d θ) Finset.univ
+          (PoissonReserve.R019.bankMatches (ResidualHall.General.ends d) R) =
+        ResidualHall.General.exactHits d θ R
+'ResidualHall.General.exact_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.exact_term : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) [size : Fact (4 * s ≤ d + 1)]
+  [odd : Fact (Odd d)] (T R U : Finset (Fin s)),
+  R ⊆ T →
+    U ⊆ R →
+      (∑ w,
+          ResidualHall.General.rescue d w *
+            if T ⊆ ResidualHall.General.proposals d w ∧ R ⊆ ResidualHall.General.exposed d T w then
+              ∏ i ∈ U, ResidualHall.General.owned d w.1.1 i
+            else 0) =
+        ResidualHall.General.massTerm d T R U * ResidualHall.Extension.eta U
+'ResidualHall.General.exact_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.exposed : {s : ℕ} →
+  (d : ℕ) →
+    Finset (Fin s) →
+      PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+          ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+        Finset (Fin s)
+'ResidualHall.General.exposed' depends on axioms: [propext, Quot.sound]
+@ResidualHall.General.fine_projection : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  [size : Fact (4 * s ≤ d + 1)] [odd : Fact (Odd d)]
+  (f : Fin s → (Fin s → Bool) → PoissonReserve.R019.InjectionState → Bool → Bool → Bool → ℝ),
+  ∑ w, ResidualHall.General.rescue d w * ∏ i, ResidualHall.General.observe d f w i =
+    ∑ v, ResidualHall.General.bitsMass v * ∏ i, ResidualHall.General.evalLoc d f v i
+'ResidualHall.General.fine_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.has_bank : ∀ {s : ℕ} (d : ℕ) [size : Fact (4 * s ≤ d + 1)] [odd : Fact (Odd d)],
+  Nonempty (PoissonReserve.R019.BankState ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)))
+'ResidualHall.General.has_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.integrated_hits : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  [size : Fact (4 * s ≤ d + 1)] [odd : Fact (Odd d)] (T R : Finset (Fin s)),
+  R ⊆ T →
+    ∑ w,
+        ResidualHall.General.rescue d w *
+          ∑ U ∈ R.powerset,
+            ResidualHall.General.slice d T R U w / PoissonReserve.bankDenominator (↑d) (R.card + U.card) =
+      ResidualHall.General.joint d T R
+'ResidualHall.General.integrated_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.joined : {s : ℕ} →
+  [inst : NeZero s] →
+    (d : ℕ) →
+      (θ : PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s)) →
+        (U : Finset (Fin s)) →
+          Set.InjOn (ResidualHall.General.sharedIndex θ) ↑U →
+            (Fin s ⊕ ↥U) × Bool ↪ (Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)
+'ResidualHall.General.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.joined_mass : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  [size : Fact (4 * s ≤ d + 1)] [odd : Fact (Odd d)] (θ : PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s))
+  (R U : Finset (Fin s)),
+  (∀ i ∈ U, PoissonReserve.R019.injectionRow (θ.1 i) 0 = 0) →
+    (∀ i ∈ U, true ∈ (ResidualHall.General.data d θ).occupied i) →
+      (PoissonReserve.R019.finiteAverage fun σ =>
+          PoissonReserve.R019.realIndicator
+            (PoissonReserve.R019.bankMatches (ResidualHall.General.ends d) R σ ∧
+              ∀ i ∈ U, ResidualHall.General.retHit d θ i σ)) =
+        1 / PoissonReserve.bankDenominator (↑d) (R.card + U.card)
+'ResidualHall.General.joined_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.joint : {s : ℕ} → [NeZero s] → ℕ → Finset (Fin s) → Finset (Fin s) → ℝ
+'ResidualHall.General.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.joint_formula : ∀ {s : ℕ} [inst : NeZero s] (d : ℕ) [hs : Fact (3 ≤ s)]
+  [size : Fact (4 * s ≤ d + 1)] [odd : Fact (Odd d)] (T R : Finset (Fin s)),
+  R ⊆ T →
+    ∑ w, ResidualHall.General.rescue d w * ResidualHall.General.rejectEvent d T R w =
+      ResidualHall.Extension.rate ↑d ^ (T.card - R.card) *
+        ∑ U ∈ R.powerset,
+          (ResidualHall.Extension.rate ↑d - 1 / 8) ^ (R.card - U.card) *
+                (ResidualHall.Extension.alpha ↑d / 16) ^ U.card *
+              ResidualHall.General.collisionFree U /
+            PoissonReserve.bankDenominator (↑d) (R.card + U.card)
+'ResidualHall.General.joint_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.localEvent : {s : ℕ} →
+  [NeZero s] →
+    Finset (Fin s) →
+      Finset (Fin s) →
+        Finset (Fin s) → Fin s → (Fin s → Bool) → PoissonReserve.R019.InjectionState → Bool → Bool → Bool → ℝ
+'ResidualHall.General.localEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.local_eval : ∀ {s : ℕ} [inst : NeZero s] (d : ℕ) (T R U : Finset (Fin s)) (v : Fin s → Bool)
+  (i : Fin s),
+  ResidualHall.General.evalLoc d (ResidualHall.General.localEvent T R U) v i =
+    if i ∈ T then
+      if i ∈ R then
+        if i ∈ U then ResidualHall.Extension.alpha ↑d / 16 * ResidualHall.Extension.arrowsAt v i
+        else ResidualHall.Extension.rate ↑d - 1 / 8
+      else ResidualHall.Extension.rate ↑d
+    else 1
+'ResidualHall.General.local_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.massTerm : {s : ℕ} → ℕ → Finset (Fin s) → Finset (Fin s) → Finset (Fin s) → ℝ
+'ResidualHall.General.massTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.next_ne : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (i : Fin s), i + 1 ≠ i
+'ResidualHall.General.next_ne' depends on axioms: [propext, Quot.sound]
+@ResidualHall.General.no_owner : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  (w :
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+      ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s))),
+  ∀ T ⊆ ResidualHall.General.proposals d w,
+    ∀ i ∈ ResidualHall.General.exposed d T w,
+      false ∉ PoissonReserve.R019.markedOccupied ResidualHall.General.cycleNet w.1.1 i
+'ResidualHall.General.no_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.normalized : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) [size : Fact (4 * s ≤ d + 1)]
+  [odd : Fact (Odd d)], PoissonReserve.probabilityWeights (ResidualHall.General.rescue d)
+'ResidualHall.General.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.nz1 : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)], 1 ≠ 0
+'ResidualHall.General.nz1' depends on axioms: [propext, Quot.sound]
+@ResidualHall.General.obs_prod : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) (T R U : Finset (Fin s)),
+  R ⊆ T →
+    U ⊆ R →
+      ∀
+        (w :
+          PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+            ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s))),
+        ∏ i, ResidualHall.General.observe d (ResidualHall.General.localEvent T R U) w i =
+          if T ⊆ ResidualHall.General.proposals d w ∧ R ⊆ ResidualHall.General.exposed d T w then
+            ∏ i ∈ U, ResidualHall.General.owned d w.1.1 i
+          else 0
+'ResidualHall.General.obs_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.observe : {s : ℕ} →
+  (d : ℕ) →
+    (Fin s → (Fin s → Bool) → PoissonReserve.R019.InjectionState → Bool → Bool → Bool → ℝ) →
+      PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+          ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+        Fin s → ℝ
+'ResidualHall.General.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.observe_entry : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) (T R U : Finset (Fin s))
+  (w :
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+      ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)))
+  (i : Fin s),
+  ResidualHall.General.observe d (ResidualHall.General.localEvent T R U) w i =
+    if i ∈ T then
+      if ResidualHall.Private.proposal (ResidualHall.General.project d w i) = true then
+        if i ∈ R then
+          if ResidualHall.Private.marked (ResidualHall.General.project d w i) = true then 0
+          else if i ∈ U then ResidualHall.General.owned d w.1.1 i else 1
+        else 1
+      else 0
+    else 1
+'ResidualHall.General.observe_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.output_iff : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  (w :
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+      ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)))
+  (i : Fin s),
+  (i, 0, 0) ∈ PoissonReserve.R019.markedPathOutput ResidualHall.General.cycleNet (ResidualHall.General.cycleEmb d) w ↔
+    ResidualHall.Private.proposal (ResidualHall.General.project d w i) = true ∧
+      (ResidualHall.Private.marked (ResidualHall.General.project d w i) = true ∨
+        ¬PoissonReserve.R019.canonicalBankHit ResidualHall.General.cycleNet (ResidualHall.General.cycleEmb d) w.1.1.1
+            w.1.2 (i, false))
+'ResidualHall.General.output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.own_inj : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  (θ : PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s)) (i j : Fin s),
+  true ∈ (ResidualHall.General.data d θ).occupied i →
+    true ∈ (ResidualHall.General.data d θ).occupied j →
+      ResidualHall.General.row1 θ i = ResidualHall.General.row1 θ j → i = j
+'ResidualHall.General.own_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.owned : {s : ℕ} →
+  [NeZero s] → [hs : Fact (3 ≤ s)] → ℕ → PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s) → Fin s → ℝ
+'ResidualHall.General.owned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.prev_ne : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (i : Fin s), i - 1 ≠ i
+'ResidualHall.General.prev_ne' depends on axioms: [propext, Quot.sound]
+@ResidualHall.General.product_local : ∀ {s : ℕ} [inst : NeZero s] (d : ℕ) (T R U : Finset (Fin s)),
+  R ⊆ T →
+    U ⊆ R →
+      ∀ (v : Fin s → Bool),
+        ∏ i, ResidualHall.General.evalLoc d (ResidualHall.General.localEvent T R U) v i =
+          ResidualHall.General.massTerm d T R U * ∏ i ∈ U, ResidualHall.Extension.arrowsAt v i
+'ResidualHall.General.product_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.project : {s : ℕ} →
+  (d : ℕ) →
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+        ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+      Fin s → ResidualHall.Private.Draw
+'ResidualHall.General.project' depends on axioms: [propext]
+@ResidualHall.General.projected : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) [size : Fact (4 * s ≤ d + 1)]
+  [odd : Fact (Odd d)] (T : Finset (Fin s)),
+  PoissonMatching.inclusionMass (ResidualHall.General.rescue d) (ResidualHall.General.spent d) T =
+    ResidualHall.Extension.privateLaw (↑d) (ResidualHall.Extension.rate ↑d) (ResidualHall.Extension.rate ↑d - 1 / 8)
+      (ResidualHall.Extension.alpha ↑d / 16) T
+'ResidualHall.General.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.proposals : {s : ℕ} →
+  (d : ℕ) →
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+        ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+      Finset (Fin s)
+'ResidualHall.General.proposals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.proposed_edge : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  {w :
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+      ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s))}
+  {i : Fin s},
+  i ∈ ResidualHall.General.proposals d w →
+    PoissonReserve.R019.canonicalEdge ResidualHall.General.cycleNet w.1.1.1 i false = (i, 0, 0)
+'ResidualHall.General.proposed_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.rate_exact : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) (i : Fin s),
+  PoissonReserve.R019.rescueActivationRate ResidualHall.General.cycleNet (↑d) 1 (Sum.inl i) =
+    ResidualHall.Extension.alpha ↑d
+'ResidualHall.General.rate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.rejectEvent : {s : ℕ} →
+  (d : ℕ) →
+    Finset (Fin s) →
+      Finset (Fin s) →
+        PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+            ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+          ℝ
+'ResidualHall.General.rejectEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.rejection_mass : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  [size : Fact (4 * s ≤ d + 1)] [odd : Fact (Odd d)] (T R : Finset (Fin s)),
+  R ⊆ T →
+    ∑ w, ResidualHall.General.rescue d w * ResidualHall.General.rejectEvent d T R w = ResidualHall.General.joint d T R
+'ResidualHall.General.rejection_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.rescue : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] →
+      (d : ℕ) →
+        PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+            ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+          ℝ
+'ResidualHall.General.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.retHit : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] →
+      (d : ℕ) →
+        PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s) →
+          Fin s → PoissonReserve.R019.BankState ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) → Prop
+'ResidualHall.General.retHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.row1 : {s : ℕ} →
+  [NeZero s] → [hs : Fact (3 ≤ s)] → PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s) → Fin s → Fin s ⊕ Fin s
+'ResidualHall.General.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.row_average : ∀ {s : ℕ} [inst : NeZero s] (U : Finset (Fin s)) (v : Fin s → Bool),
+  ∑ c, ResidualHall.Extension.bitsMass c * ∏ i ∈ U, ResidualHall.General.agree v i (c i) =
+    ∏ i ∈ U, ResidualHall.Extension.arrowsAt v i
+'ResidualHall.General.row_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.row_shared : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)]
+  (θ : PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s)) (i : Fin s),
+  PoissonReserve.R019.injectionRow (θ.1 i) 0 = 0 →
+    ResidualHall.General.row1 θ i = Sum.inr (ResidualHall.General.sharedIndex θ i)
+'ResidualHall.General.row_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.sameSlot : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] {e f : Fin s × Fin 3 × Fin 2},
+  ResidualHall.General.cycRow e = ResidualHall.General.cycRow f → e.1 = f.1 → e.2.1 = f.2.1
+'ResidualHall.General.sameSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.sampler_averaging : ∀ {s : ℕ} [inst : NeZero s] (d : ℕ) [hs : Fact (3 ≤ s)]
+  [size : Fact (4 * s ≤ d + 1)] [odd : Fact (Odd d)] (x : Fin s → ℝ),
+  (∀ (i : Fin s), 0 ≤ x i) →
+    ∀ j ≤ s,
+      PoissonReserve.homogeneousMoment (ResidualHall.General.rescue d) (ResidualHall.General.spent d) j x ≤
+        (∑ w, ResidualHall.General.rescue d w * ↑((ResidualHall.General.spent d w).card.choose j)) *
+          ((∑ i, x i) / ↑s) ^ j
+'ResidualHall.General.sampler_averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.sharedIndex : {s : ℕ} →
+  [NeZero s] → PoissonReserve.R019.MarkedAuxiliary (Fin s) (Fin s ⊕ Fin s) → Fin s → Fin s
+'ResidualHall.General.sharedIndex' depends on axioms: [propext]
+@ResidualHall.General.sieve_output : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ) (T : Finset (Fin s))
+  (w :
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+      ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s))),
+  (if T ⊆ ResidualHall.General.spent d w then 1 else 0) =
+    ∑ R ∈ T.powerset, (-1) ^ R.card * ResidualHall.General.rejectEvent d T R w
+'ResidualHall.General.sieve_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.slice : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] →
+      (d : ℕ) →
+        Finset (Fin s) →
+          Finset (Fin s) →
+            Finset (Fin s) →
+              PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+                  ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+                ℝ
+'ResidualHall.General.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.spent : {s : ℕ} →
+  [NeZero s] →
+    [hs : Fact (3 ≤ s)] →
+      (d : ℕ) →
+        PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+            ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s)) →
+          Finset (Fin s)
+'ResidualHall.General.spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.survives : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)] (d : ℕ)
+  (w :
+    PoissonReserve.R019.MarkedRescueSample (Fin s) (Fin s ⊕ Fin s)
+      ((Fin s ⊕ Fin s) ⊕ Fin s × Bool ⊕ Fin (d + 1 - 4 * s))),
+  ∀ T ⊆ ResidualHall.General.proposals d w,
+    T ⊆ ResidualHall.General.spent d w ↔
+      PoissonReserve.R019.bankAvoids (ResidualHall.General.ends d) (ResidualHall.General.exposed d T w) w.1.2
+'ResidualHall.General.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.General.target : {s : ℕ} → [NeZero s] → Fin s → Bool → Fin s
+'ResidualHall.General.target' depends on axioms: [propext]
+@ResidualHall.General.unavailable : ∀ {s : ℕ} [inst : NeZero s] [hs : Fact (3 ≤ s)]
+  (u : Fin s → PoissonReserve.R019.InjectionState) (i : Fin s),
+  PoissonReserve.R019.markedRowAvailable ResidualHall.General.cycleNet u (Sum.inl i) true = false
+'ResidualHall.General.unavailable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Layout.CenterExterior : {a n b q k z : ℕ} →
+  [NeZero n] →
+    ResidualHall.Exterior.Index a →
+      q + b = n →
+        ResidualHall.Exterior.Copy a ≃ ResidualHall.Coord (Fin n) →
+          Fin (a + 1) ≃ Fin k ⊕ Fin n ⊕ Fin z →
+            (Fin k → Equiv.Perm (ResidualHall.Layout.Busy n q)) → (Fin n → Fin n → Bool) → Prop
+'ResidualHall.Layout.CenterExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Layout.CenterFits : {a n b q k z : ℕ} →
+  [NeZero n] →
+    ResidualHall.Exterior.Index a →
+      q + b = n →
+        ResidualHall.Exterior.Copy a ≃ ResidualHall.Coord (Fin n) →
+          Fin (a + 1) ≃ Fin k ⊕ Fin n ⊕ Fin z →
+            (Fin k → Equiv.Perm (ResidualHall.Layout.Busy n q)) → (Fin n → Fin n → Bool) → Prop
+'ResidualHall.Layout.CenterFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Layout.all_centers : ∀ {a n b q k z : ℕ} [inst : NeZero n],
+  1 ≤ a →
+    2 * a + 6 = 4 * n →
+      k + n + z = a + 1 →
+        ∀ (h : q + b = n),
+          1 ≤ k →
+            k ≤ b →
+              ∃ j p names f,
+                ↑j = 2 ∧
+                  (∀ (d : Fin k) (i : ResidualHall.Layout.Busy n q),
+                      ResidualHall.Relay.Fixed k q (↑d) (ResidualHall.Layout.src i)
+                        (ResidualHall.Layout.dst ((f d) i))) ∧
+                    ∀ (H : Fin n → Fin n → Bool),
+                      ResidualHall.Layout.CenterExterior j h p names f H ↔
+                        ∃ x ≤ ResidualHall.Layout.center_indicator H,
+                          ResidualHall.Bounded k x ∧ q * k ≤ ResidualHall.mass x
+'ResidualHall.Layout.all_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Layout.center_any_iff : ∀ {a n b q k z : ℕ} [inst : NeZero n] (j : ResidualHall.Exterior.Index a),
+  ↑j = 2 →
+    ∀ (h : q + b = n) (p : ResidualHall.Exterior.Copy a ≃ ResidualHall.Coord (Fin n))
+      (names : Fin (a + 1) ≃ Fin k ⊕ Fin n ⊕ Fin z) (f : Fin k → Equiv.Perm (ResidualHall.Layout.Busy n q))
+      (H : Fin n → Fin n → Bool),
+      ResidualHall.Layout.CenterExterior j h p names f H ↔ ResidualHall.Layout.CenterFits j h p names f H
+'ResidualHall.Layout.center_any_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Layout.center_colors : {a n z : ℕ} →
+  [NeZero n] →
+    ResidualHall.Exterior.Copy a ≃ ResidualHall.Coord (Fin n) →
+      (Fin n → Fin n → Bool) →
+        Fin n ⊕ Fin z → ResidualHall.MatrixN (ResidualHall.Exterior.Copy a) (ResidualHall.Exterior.Copy a)
+'ResidualHall.Layout.center_colors' depends on axioms: [propext, Quot.sound]
+@ResidualHall.Layout.center_criterion : ∀ {a n b q k z : ℕ} [inst : NeZero n] (j : ResidualHall.Exterior.Index a),
+  j ≠ ResidualHall.Exterior.first →
+    j ≠ ResidualHall.Exterior.second →
+      ∀ (h : q + b = n),
+        1 ≤ k →
+          k ≤ b →
+            ∀ (p : ResidualHall.Exterior.Copy a ≃ ResidualHall.Coord (Fin n))
+              (names : Fin (a + 1) ≃ Fin k ⊕ Fin n ⊕ Fin z) (f : Fin k → Equiv.Perm (ResidualHall.Layout.Busy n q)),
+              (∀ (d : Fin k) (i : ResidualHall.Layout.Busy n q),
+                  ResidualHall.Relay.Fixed k q (↑d) (ResidualHall.Layout.src i) (ResidualHall.Layout.dst ((f d) i))) →
+                ∀ (H : Fin n → Fin n → Bool),
+                  ResidualHall.Layout.CenterFits j h p names f H ↔
+                    ∃ x ≤ ResidualHall.Layout.center_indicator H, ResidualHall.Bounded k x ∧ q * k ≤ ResidualHall.mass x
+'ResidualHall.Layout.center_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Layout.center_indicator : {n : ℕ} → (Fin n → Fin n → Bool) → ResidualHall.MatrixN (Fin n) (Fin n)
+'ResidualHall.Layout.center_indicator' does not depend on any axioms
+@ResidualHall.Layout.center_lift_network : ∀ {a n b q k z : ℕ} [inst : NeZero n] (j : ResidualHall.Exterior.Index a),
+  ↑j = 2 →
+    ∀ (h : q + b = n) (p : ResidualHall.Exterior.Copy a ≃ ResidualHall.Coord (Fin n))
+      (names : Fin (a + 1) ≃ Fin k ⊕ Fin n ⊕ Fin z) (f : Fin k → Equiv.Perm (ResidualHall.Layout.Busy n q))
+      (H : Fin n → Fin n → Bool),
+      ResidualHall.Layout.CenterFits j h p names f H →
+        ∃ x F,
+          ResidualHall.Layout.Full F ∧
+            ∀ (d : Fin (a + 1)),
+              F (Sum.inl d) =
+                ResidualHall.Exterior.seed j
+                  (ResidualHall.Exterior.plan (p.trans (ResidualHall.Layout.left h).symm)
+                    (p.trans (ResidualHall.Layout.right h).symm) names (fun t => ResidualHall.Layout.useEdge (f t))
+                    (ResidualHall.Layout.center_colors p H) x d)
+'ResidualHall.Layout.center_lift_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Layout.center_lookup : ∀ {a n z : ℕ} [inst : NeZero n]
+  (p : ResidualHall.Exterior.Copy a ≃ ResidualHall.Coord (Fin n)) (H : Fin n → Fin n → Bool)
+  (i v : ResidualHall.Exterior.Copy a),
+  ∑ d, ResidualHall.Layout.center_colors p H d i v = ResidualHall.Layout.used z H (p i) (p v)
+'ResidualHall.Layout.center_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.Side : ℕ → ℕ → (ℕ → ℝ) → ℝ → Bool → Prop
+'ResidualHall.Tariff.Side' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.both : ℕ → ℕ → ℕ → ℕ → ℚ → Bool → Bool
+'ResidualHall.Tariff.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Tariff.bothSides : ∀ {m L a i : ℕ} {b : ℚ} {win : Bool},
+  0 < m →
+    L ≤ 48 * m →
+      a + 2 ≤ L →
+        2 ≤ i →
+          i ≤ L →
+            L - 1 ≤ 2 * (i - 1) →
+              ResidualHall.Tariff.both m L a i b win = true →
+                ResidualHall.Tariff.Side (48 * m) L (ResidualHall.capN (48 * m) ResidualHall.Private.best) (↑b) win ∧
+                  ResidualHall.Tariff.Side (48 * m) L (ResidualHall.Tariff.envelope m) (↑b) win
+'ResidualHall.Tariff.bothSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.castCommon : ∀ (n j : ℕ),
+  ↑(ResidualHall.Tariff.common n j) = ResidualHall.capN n ResidualHall.Private.best j
+'ResidualHall.Tariff.castCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.castConv : ∀ (m j : ℕ),
+  ↑(ResidualHall.Tariff.conv m j) = ResidualHall.Mix.coeff ResidualHall.Private.M m j
+'ResidualHall.Tariff.castConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.castCount : ∀ (n : ℕ), ↑(ResidualHall.Tariff.count n) = ResidualHall.meanN n
+'ResidualHall.Tariff.castCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.castDrop : ∀ (n j : ℕ), ↑(ResidualHall.Tariff.drop n j) = ResidualHall.ff j n
+'ResidualHall.Tariff.castDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.castExact : ∀ (m j : ℕ), ↑(ResidualHall.Tariff.exactCap m j) = ResidualHall.Tariff.envelope m j
+'ResidualHall.Tariff.castExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.ceilingCap : ℕ → ℕ → ℚ
+'ResidualHall.Tariff.ceilingCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.ceiling_cast : ∀ (n j : ℕ), ↑(ResidualHall.Tariff.ceilingCap n j) = ResidualHall.capN n (58 / 553) j
+'ResidualHall.Tariff.ceiling_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Tariff.ceiling_nonneg : ∀ {n j : ℕ}, 0 < n → j ≤ n → 0 ≤ ResidualHall.capN n (58 / 553) j
+'ResidualHall.Tariff.ceiling_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.ceiling_obstruction : ResidualHall.Tariff.Side 48 25 (ResidualHall.capN 48 (58 / 553)) (47 / 100000)
+    false ∧
+  ResidualHall.Tariff.Side 96 51 (ResidualHall.capN 96 (58 / 553)) (14 / 100000000) false
+'ResidualHall.Tariff.ceiling_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.common : ℕ → ℕ → ℚ
+'ResidualHall.Tariff.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.conv : ℕ → ℕ → ℚ
+'ResidualHall.Tariff.conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.count : ℕ → ℚ
+'ResidualHall.Tariff.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.double_bad : ResidualHall.Tariff.both 2 46 21 32 (7 / 100000000) false = true
+'ResidualHall.Tariff.double_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.double_good : ResidualHall.Tariff.both 2 47 21 34 (7 / 100000000) true = true
+'ResidualHall.Tariff.double_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.drop : ℕ → ℕ → ℚ
+'ResidualHall.Tariff.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.envelope : ℕ → ℕ → ℝ
+'ResidualHall.Tariff.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.exactCap : ℕ → ℕ → ℚ
+'ResidualHall.Tariff.exactCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResidualHall.Tariff.fromTest : ∀ {n L a i : ℕ} {b : ℚ} {win : Bool} {Q : ℕ → ℚ} {B : ℕ → ℝ},
+  L ≤ n →
+    a + 2 ≤ L →
+      2 ≤ i →
+        i ≤ L →
+          L - 1 ≤ 2 * (i - 1) →
+            (∀ (j : ℕ), ↑(Q j) = B j) →
+              (∀ (j : ℕ), L < j → j ≤ n → 0 ≤ B j) →
+                ResidualHall.Tariff.test n L a i Q b win = true → ResidualHall.Tariff.Side n L B (↑b) win
+'ResidualHall.Tariff.fromTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.private48 : (ResidualHall.Tariff.Side 48 24 (ResidualHall.capN 48 ResidualHall.Private.best)
+      (1 / 5000) true ∧
+    ResidualHall.Tariff.Side 48 24 (ResidualHall.Tariff.envelope 1) (1 / 5000) true) ∧
+  ResidualHall.Tariff.Side 48 23 (ResidualHall.capN 48 ResidualHall.Private.best) (1 / 5000) false ∧
+    ResidualHall.Tariff.Side 48 23 (ResidualHall.Tariff.envelope 1) (1 / 5000) false
+'ResidualHall.Tariff.private48' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.private96 : (ResidualHall.Tariff.Side 96 47 (ResidualHall.capN 96 ResidualHall.Private.best)
+      (7 / 100000000) true ∧
+    ResidualHall.Tariff.Side 96 47 (ResidualHall.Tariff.envelope 2) (7 / 100000000) true) ∧
+  ResidualHall.Tariff.Side 96 46 (ResidualHall.capN 96 ResidualHall.Private.best) (7 / 100000000) false ∧
+    ResidualHall.Tariff.Side 96 46 (ResidualHall.Tariff.envelope 2) (7 / 100000000) false
+'ResidualHall.Tariff.private96' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.single_bad : ResidualHall.Tariff.both 1 23 10 16 (1 / 5000) false = true
+'ResidualHall.Tariff.single_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.single_good : ResidualHall.Tariff.both 1 24 10 18 (1 / 5000) true = true
+'ResidualHall.Tariff.single_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidualHall.Tariff.test : ℕ → ℕ → ℕ → ℕ → (ℕ → ℚ) → ℚ → Bool → Bool
+'ResidualHall.Tariff.test' depends on axioms: [propext, Classical.choice, Quot.sound]

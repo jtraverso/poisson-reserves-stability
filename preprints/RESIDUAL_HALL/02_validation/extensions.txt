@@ -1,0 +1,11 @@
+Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Incremental verification of Preprint 1.0, private review copy 2
+Base output digests PASS 205
+Unchanged extension source and output digests PASS 13
+PaperTwoPreprint.lean SHA256 14da507ca19c6cf1a6c2cace6c9df36f9168552063ab9370caedbc0a529705df
+Combined source plus #check and #print axioms for each name, in lexical order
+Checked input SHA256 be4985c87a86a2cad5c823b94a7c8ff6aa75007c79a4563c19226e90e1961223
+Lean exit 0, 2 warnings
+PASS 195 declarations, 117 theorems
+Prior axiom inventory unchanged for 182 extension declarations
+PASS 1052 declarations including the 857 retained base records

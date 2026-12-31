@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\fill[black!10] (0,0) rectangle (3.5,1.12);
+\fill[black!10] (3.5,1.12) rectangle (5.2,3.26);
+\draw (0,0) rectangle (5.2,3.26) (0,1.12)--(5.2,1.12) (3.5,0)--(3.5,3.26);
+\node at (1.75,2.45) {Center $H$};
+\node at (1.75,1.91) {$kq$ copies};
+\node at (4.35,2.2) {$bk$};
+\node at (1.75,.56) {$bk$};
+\node at (4.35,.56) {$0$};
+\foreach \x/\l in {1.75/n,4.35/b} \node at (\x,3.58) {$\l$};
+\foreach \y/\l in {2.2/n,.56/b} \node at (-.33,\y) {$\l$};
+\begin{scope}[shift={(7.85,0)}]
+\foreach \x in {0,...,3} {
+  \node at (\x,3.58) {$\x$};
+  \draw[black!40] (\x,3.1)--(\x,.28);
+}
+\foreach \y/\l in {2.72/3,1.66/2,.60/3}{
+  \node[anchor=east] at (-.55,\y) {quota $\l$};
+  \draw[black!26] (-.25,\y)--(3.25,\y);
+}
+\foreach \x/\y/\l in {0/2.72/1,1/2.72/2,2/2.72/3,3/1.66/4,0/1.66/5,1/.60/6,2/.60/7,3/.60/8}
+  \node[circle,draw,fill=white,minimum size=6.3mm,inner sep=0pt] at (\x,\y) {\l};
+\end{scope}
+\node at (2.6,-.5) {(a) A full factor};
+\node at (8.9,-.5) {(b) Assignment order};
+\end{tikzpicture}

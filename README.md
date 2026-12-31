@@ -12,6 +12,16 @@ Las leyes de redirección y rescate conservan sus marginales exactas. El artícu
 
 [Paper and supporting files / Artículo y anexos](preprints/POISSON_RESERVES/README.md) · [Proof coverage](preprints/POISSON_RESERVES/02_validation/MANUSCRIPT-COVERAGE.md) · [Edition notes](preprints/POISSON_RESERVES/RELEASE_NOTES.md)
 
+## Paper 2 · Residual factors and repair costs under Poisson moment bounds
+
+**Preprint 1.0 · December 31, 2026** · [DOI 10.5281/zenodo.25771804](https://doi.org/10.5281/zenodo.25771804) · [Zenodo](https://zenodo.org/records/25771804) · [Release](https://github.com/jtraverso/poisson-reserves-stability/releases/tag/residual-hall-v1.0)
+
+[Manuscript](preprints/RESIDUAL_HALL/01_manuscript/residual_hall_en.pdf) · [Formal companion](preprints/RESIDUAL_HALL/05_formalization/companion_en.pdf) · [Sources and verification](preprints/RESIDUAL_HALL/README.md) · [Clean Lean build](https://github.com/jtraverso/poisson-reserves-stability/actions/workflows/residual-hall.yml)
+
+For the same two budgets, the universal moment bounds guarantee 23 and 45 colors. The private moment bounds give 25 and 50. The rescue law itself permits 26 and 51.
+
+El segundo artículo relaciona la extensión de precoloraciones con el costo de reparar los cuartetos gastados. El manuscrito y el companion están disponibles en inglés.
+
 ## Read the paper / Leer el artículo
 
 | Document / Documento | English | Español |

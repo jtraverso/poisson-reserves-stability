@@ -1,0 +1,20 @@
+{
+  "frozen": "a24c72f1f161a51ba95e952f3bb87627650c28ae",
+  "template": "eb711861d88a16c12159980468b956554234f9f0",
+  "sha256": {
+    "private-papers/poisson-residual-hall/FREEZE.md": "170f62eadca02e44918978eb6eed1074f0e2c844a8d2ad0e7d2a434ce88c0260",
+    "private-papers/poisson-residual-hall/LEDGER-Y-RUTA-LEAN.md": "0e3cb4cc671c3594aede4131537a83833aa016932078d4d1d6dd7746064bca64",
+    "private-papers/poisson-residual-hall-research/README.md": "350898d90640099ff4a366969529406140c9b1d65bb48815d50fad032dc3409f",
+    "private-papers/poisson-residual-hall-research/PROFILE.md": "e8c03de15436f484b828301df4742b81ba8c7b248d524dba83b3c07cd8d943ea",
+    "private-papers/poisson-residual-hall-research/QUARTIC.md": "41becda5c92a7f02d183fc9ed67859aebb2e042dd843f37a5322bbee52530334",
+    "private-papers/poisson-residual-hall-review/README.md": "7062ea22700a7a1ff317e55bf99a1dfd2325865a0963b24e58376eeee1ff5f97",
+    "private-papers/poisson-residual-hall-review/PaperTwoFrozen.lean": "0d4c8636a07de6fd36892b64e26b0a9a2bc867914de56aac7de81ea6f2c45e26",
+    "preprints/POISSON_RESERVES/01_manuscript/series_en.tex": "6431bb3e6dc117f8600403771686588a2df4a6084725e8def2f848e73eec9855",
+    "preprints/POISSON_RESERVES/01_manuscript/poisson_reserves_en.md": "cb26613a33981bc9bb67db31523b50865b16f5f3eb403cfb8471bf6fe5de01c0",
+    "preprints/POISSON_RESERVES/03_reproducibility/md2tex.py": "e8bcf5df4a8ab8b33f09970b33295a55bf0ed53406669c27a4a21e92038ee157",
+    "private-papers/poisson-residual-hall/WECR-PRECOLORACION.md": "2a64559d2dc374bf3d9d3df891ffa8db188180b20250680505f0f75ccfee3c23",
+    "private-papers/poisson-residual-hall/RELEVO-WECR.md": "e8da0f4eae7814ec23de005831f740046978b4ff5e86e7943ae8fb4544f88564",
+    "private-papers/poisson-residual-hall/NOVEDAD.md": "39759917a2c43a1c094cf0e305918f1b6a49c1de683dec098964e7d0f3d6cf89",
+    "private-papers/poisson-residual-hall/hall-residual-nota.md": "380b3ad26ae23acf7e472dae62ca1ec39c68f71dd925a5fdee6118ed46316624"
+  }
+}

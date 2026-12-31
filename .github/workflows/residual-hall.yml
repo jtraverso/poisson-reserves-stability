@@ -1,0 +1,91 @@
+name: Residual Hall · clean Lean build
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the edition and extract the frozen sources
+        run: |
+          set -euo pipefail
+          cd preprints/RESIDUAL_HALL
+          sha256sum -c 04_integrity/SHA256SUMS
+          python3 03_reproducibility/check.py | diff -u 02_validation/arithmetic.txt -
+          echo "EDITION=$PWD" >> "$GITHUB_ENV"
+          echo "HALL=$RUNNER_TEMP/poisson-residual-hall" >> "$GITHUB_ENV"
+          unzip -q 05_formalization/frozen_sources.zip -d "$RUNNER_TEMP"
+          for folder in "$RUNNER_TEMP"/poisson-residual-hall*; do
+            (cd "$folder" && sha256sum --quiet -c SHA256SUMS)
+          done
+      - name: Make room for the Mathlib cache on the hosted runner
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+      - name: Install elan
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the pinned dependencies and build Gale–Hoffman
+        run: |
+          set -euo pipefail
+          cd "$HALL/lean"
+          lean --version
+          cp lake-manifest.json "$RUNNER_TEMP/manifest"
+          lake exe cache get
+          lake build +GaleHoffmanSolution
+          cmp lake-manifest.json "$RUNNER_TEMP/manifest"
+          echo "LEAN_EXE=$(elan which lean)" >> "$GITHUB_ENV"
+          echo "PACKAGES=$PWD/.lake/packages" >> "$GITHUB_ENV"
+          paths=()
+          for dir in "$PWD"/.lake/packages/*/.lake/build/lib/lean; do
+            case "$dir" in
+              */poisson_matching/*|*/poissonReserve/*) continue ;;
+            esac
+            paths+=("$dir")
+          done
+          (IFS=:; echo "LEAN_PATH=${paths[*]}") >> "$GITHUB_ENV"
+      - name: Compile the base from source with no previous project outputs
+        run: |
+          set -euo pipefail
+          cd "$HALL"
+          python3 clean_build.py "$PACKAGES/poissonReserve" "$PACKAGES/poisson_matching/formalization" "$RUNNER_TEMP/base" --jobs 2
+      - name: Check the frozen declarations and WECR adapter
+        run: |
+          set -euo pipefail
+          cd "$HALL"
+          python3 audit_clean.py "$RUNNER_TEMP/base"
+      - name: Compile the extensions and compare every axiom record
+        run: |
+          set -euo pipefail
+          cd "$EDITION"
+          python3 05_formalization/rebuild.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/ext"
+          cmp "$RUNNER_TEMP/ext/axioms.json" 02_validation/axioms.json
+          test "$(find "$RUNNER_TEMP/base" "$RUNNER_TEMP/ext" -name '*.ok' | wc -l)" = 219
+          echo "PASS · 205 + 14 modules, 857 + 195 named declarations, 9 WECR checks" >> "$GITHUB_STEP_SUMMARY"
+      - name: Show failed module diagnostics
+        if: failure()
+        run: |
+          for dir in "$RUNNER_TEMP/base" "$RUNNER_TEMP/ext"; do
+            if [ -d "$dir" ]; then
+              grep -h -m 8 'error:' "$dir"/*.log | head -60 || true
+            fi
+          done

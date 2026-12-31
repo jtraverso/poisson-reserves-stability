@@ -1,0 +1,1689 @@
+{
+  "ResidualHall.Extension.Both": {
+    "module": "Attainment",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.Cyclic": {
+    "module": "CycleBand",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.Idx": {
+    "module": "CycleBand",
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "ResidualHall.Extension.P": {
+    "module": "LowBounds",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.Safe": {
+    "module": "Maxima",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.Spins": {
+    "module": "CycleProjection",
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "ResidualHall.Extension.T": {
+    "module": "LowBounds",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.Valid": {
+    "module": "Attainment",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.Weighted": {
+    "module": "Maxima",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.WeightedMax": {
+    "module": "Maxima",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.abstract_cycle": {
+    "module": "CycleBand",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.all_caps": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.all_degrees": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.alpha": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.arrowsAt": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.averaging": {
+    "module": "CycleBand",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.bitsMass": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.bound": {
+    "module": "Attainment",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.cap_endpoints": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.clock_range": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.combine": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.corollary63": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.count_bound": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.cutoff": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.decay": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.decreases": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.denom": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.envelope_endpoints": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.equal_gradient": {
+    "module": "CycleBand",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.eta": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.eta_inc": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.eta_pos": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.eta_zero": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.excess": {
+    "module": "Attainment",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.ffpos": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.ffstep": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.ffzero": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.gap_le_ff": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.high": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.interpolated": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.kept": {
+    "module": "CycleBand",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.lemma61": {
+    "module": "Averaging",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.loss": {
+    "module": "CycleBand",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.lower_line": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.next_den": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.nonneg": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.normalize": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.on_grid": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.pd": {
+    "module": "LowTable",
+    "kind": "def",
+    "axioms": []
+  },
+  "ResidualHall.Extension.pdpos": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.pexp": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.pn": {
+    "module": "LowTable",
+    "kind": "def",
+    "axioms": []
+  },
+  "ResidualHall.Extension.pp": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.privateLaw": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.psucc": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.pzero": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.rate": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.rejects": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.rescue_cycle": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.sampler48": {
+    "module": "Averaging",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.sieve": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.sieve_bounds": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.signature": {
+    "module": "CycleBand",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.small_table": {
+    "module": "LowTable",
+    "kind": "theorem",
+    "axioms": []
+  },
+  "ResidualHall.Extension.spin_law": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.spun": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": []
+  },
+  "ResidualHall.Extension.step": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.td": {
+    "module": "LowTable",
+    "kind": "def",
+    "axioms": []
+  },
+  "ResidualHall.Extension.tdpos": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.term": {
+    "module": "CycleProjection",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.test": {
+    "module": "LowTable",
+    "kind": "def",
+    "axioms": []
+  },
+  "ResidualHall.Extension.texp": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.theorem42": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.three_atoms": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.threshold": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.tn": {
+    "module": "LowTable",
+    "kind": "def",
+    "axioms": []
+  },
+  "ResidualHall.Extension.tp": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.tsucc": {
+    "module": "LowBounds",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.turn": {
+    "module": "CycleBand",
+    "kind": "def",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.turn_eta": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.turn_sum": {
+    "module": "CycleProjection",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.upper_atom": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.weighted_attainment": {
+    "module": "Attainment",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Extension.weighted_max": {
+    "module": "Maxima",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.agree": {
+    "module": "FairDirections",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.bitsMass": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.canonical": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.card_vertices": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.collisionFree": {
+    "module": "FairDirections",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycLabel": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycRequester": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycRow": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycRowOf": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycRowOf_injective": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycSlot": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycTouch": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cyc_labelSameSource": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cyc_noLoop": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cyc_requesterSameSource": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cyc_requesterShared": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cyc_row_slot": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycleEmb": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycleIncidence": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.cycleNet": {
+    "module": "GeneralCycle",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.data": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.dcol": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.differing": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.direction_average": {
+    "module": "FairDirections",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.drow": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.ends": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.equation10": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.eta_coins": {
+    "module": "FairDirections",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.evalLoc": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.exactHits": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.exact_bank": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.exact_term": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.exposed": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.fine_projection": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.has_bank": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.integrated_hits": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.joined": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.joined_mass": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.joint": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.joint_formula": {
+    "module": "FairDirections",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.localEvent": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.local_eval": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.massTerm": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.next_ne": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.no_owner": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.normalized": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.nz1": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.obs_prod": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.observe": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.observe_entry": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.output_iff": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.own_inj": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.owned": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.prev_ne": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.product_local": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.project": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.projected": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.proposals": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.proposed_edge": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.rate_exact": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.rejectEvent": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.rejection_mass": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.rescue": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.retHit": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.row1": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.row_average": {
+    "module": "FairDirections",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.row_shared": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.sameSlot": {
+    "module": "GeneralCycle",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.sampler_averaging": {
+    "module": "FairDirections",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.sharedIndex": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.sieve_output": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.slice": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.spent": {
+    "module": "GeneralSampler",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.survives": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.General.target": {
+    "module": "FairDirections",
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ResidualHall.General.unavailable": {
+    "module": "GeneralSampler",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.CenterExterior": {
+    "module": "PaperTwoPreprint",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.CenterFits": {
+    "module": "PaperTwoPreprint",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.all_centers": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.center_any_iff": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.center_colors": {
+    "module": "PaperTwoPreprint",
+    "kind": "def",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.center_criterion": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.center_indicator": {
+    "module": "PaperTwoPreprint",
+    "kind": "def",
+    "axioms": []
+  },
+  "ResidualHall.Layout.center_lift_network": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Layout.center_lookup": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.Side": {
+    "module": "Tariff",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.both": {
+    "module": "TariffData",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.bothSides": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.castCommon": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.castConv": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.castCount": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.castDrop": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.castExact": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.ceilingCap": {
+    "module": "PaperTwoPreprint",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.ceiling_cast": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.ceiling_nonneg": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.ceiling_obstruction": {
+    "module": "PaperTwoPreprint",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.common": {
+    "module": "TariffData",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.conv": {
+    "module": "TariffData",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.count": {
+    "module": "TariffData",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.double_bad": {
+    "module": "TariffData",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.double_good": {
+    "module": "TariffData",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.drop": {
+    "module": "TariffData",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.envelope": {
+    "module": "Tariff",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.exactCap": {
+    "module": "TariffData",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.fromTest": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.private48": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.private96": {
+    "module": "Tariff",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.single_bad": {
+    "module": "TariffData",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.single_good": {
+    "module": "TariffData",
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "ResidualHall.Tariff.test": {
+    "module": "TariffData",
+    "kind": "def",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

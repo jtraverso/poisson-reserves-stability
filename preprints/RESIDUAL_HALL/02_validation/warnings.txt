@@ -1,0 +1,39 @@
+Composition.lean:32:49: warning: This simp argument is unused:
+IntegratedLaw.lean:34:80: warning: This simp argument is unused:
+PolarStep.lean:311:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+PrivateOptimum.lean:53:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Repeated.lean:78:19: warning: Unused tactic linter: `ring` does nothing
+Repeated.lean:78:19: warning: this tactic is never executed
+ResidualHall\BankAvoidance.lean:53:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\BankProduct.lean:25:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Block.lean:34:33: warning: Unused tactic linter: `change (∑ i, (k - d i)) ≤ mass y` does nothing
+ResidualHall\Cuts.lean:95:0: warning: automatically included section variable(s) unused in theorem `ResidualHall.exact_loss`:
+ResidualHall\Cuts.lean:118:0: warning: automatically included section variable(s) unused in theorem `ResidualHall.witness_spent`:
+ResidualHall\Exterior.lean:52:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ResidualHall\Exterior.lean:74:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ResidualHall\Exterior.lean:112:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Host.lean:50:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Host.lean:82:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Law.lean:122:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Minimum.lean:71:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Moments.lean:124:49: warning: Variable name `hv` is not explicitly referenced.
+ResidualHall\Palette.lean:18:31: warning: `Equiv.apply_eq_iff_eq_symm_apply` has been deprecated: Use `Equiv.eq_symm_apply` instead
+ResidualHall\Palette.lean:69:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ResidualHall\Palette.lean:78:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ResidualHall\PaperOne.lean:26:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\PaperOne.lean:88:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\PaperOne.lean:107:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Projection.lean:38:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Projection.lean:68:25: warning: This simp argument is unused:
+ResidualHall\Sampler.lean:24:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ResidualHall\Sampler.lean:166:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ResidualHall\Sampler.lean:171:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ResidualHall\Supply.lean:33:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ResidualHall\Supply.lean:58:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ResidualHall\Surplus.lean:88:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+ResidualHall\Uniform.lean:88:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+ResidualHall\Weighted.lean:163:2: warning: Try this:
+Rotation.lean:29:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Rotation.lean:29:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+PaperTwoPreprint.lean:145:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PaperTwoPreprint.lean:193:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice

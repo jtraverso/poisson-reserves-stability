@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the Zenodo DOI."
+title: "Residual factors and repair costs under Poisson moment bounds"
+type: software
+version: "1.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/jtraverso/poisson-reserves-stability/tree/residual-hall-v1.0/preprints/RESIDUAL_HALL"
+authors:
+  - family-names: "Traverso Gianini"
+    given-names: "Juan Pablo"
+    orcid: "https://orcid.org/0009-0003-6068-4096"
+preferred-citation:
+  type: unpublished
+  title: "Residual factors and repair costs under Poisson moment bounds"
+  authors:
+    - family-names: "Traverso Gianini"
+      given-names: "Juan Pablo"
+      orcid: "https://orcid.org/0009-0003-6068-4096"
+  doi: "10.5281/zenodo.25771804"
+  url: "https://zenodo.org/records/25771804"
+  version: "1.0"
+  year: 2026

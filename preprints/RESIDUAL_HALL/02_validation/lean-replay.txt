@@ -1,0 +1,27 @@
+ResidualHall PASS 287 159
+<stdin>:80:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ResidualHall.Exterior.flag_exact' depends on axioms: [propext]
+'ResidualHall.Exterior.capacity_exact' depends on axioms: [propext, Quot.sound]
+'ResidualHall.Exterior.crossing_exact' depends on axioms: [propext, Quot.sound]
+<stdin>:138:66: warning: Unused tactic linter: `grind` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<stdin>:138:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<stdin>:158:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ResidualHall.Exterior.inside_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualHall.Exterior.layer_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualHall.Exterior.valency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualHall.Exterior.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualHall.Exterior.as_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualHall.Exterior.of_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WECR PASS 9
+checked 226 theorems and 153 definitions
+PASS 6 modules, 32 declarations
+PASS 857 Hall, profile and final declarations + WECR

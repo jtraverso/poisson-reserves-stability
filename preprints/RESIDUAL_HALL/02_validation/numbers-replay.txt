@@ -1,0 +1,18 @@
+verificar_hall.py PASS
+verificar_k_factores.py PASS
+hall-residual-check.py PASS
+verificar_wecr.py PASS
+verificar_perfiles.py PASS
+verificar_optimos.py PASS
+verificar_relevo.py PASS
+surplus.py PASS
+avoidance.py PASS
+cycle.py PASS
+profile_opt.py PASS
+quartic.py PASS
+review.py PASS
+C96 PASS 49 moments, quartic [0, 1, 46, 47, 48] quintic [0, 1, 45, 46, 47, 48]
+WECR 48 threshold 23 risk 7.491854619293898e-05 cost 0.0001040759703837538
+WECR 48 threshold 22 risk 0.0002403848498122369 cost 0.0003444608201959907
+WECR 96 threshold 46 risk 2.505986506582269e-08 cost 3.547374139960516e-08
+WECR 96 threshold 45 risk 8.068916867189512e-08 cost 1.1616291007150028e-07

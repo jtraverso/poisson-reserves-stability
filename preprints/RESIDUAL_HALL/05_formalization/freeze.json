@@ -1,0 +1,19 @@
+{
+  "base_zip": "6ca5f99bc4f6c6a15528e84a0bc86d78484f8a5f9213523cab19d16e2191ef7d",
+  "sources": {
+    "Attainment.lean": "1b4e7155941787ab1ee5fd971f27c74a5a344a79851af1a303e2421c89cdcd22",
+    "Averaging.lean": "aabbd4bb3a072195fada968923cb1384aeb0d683e05526481800ff74c5164c22",
+    "CycleBand.lean": "8ae94cd89a97f0716e26917d67d472c674d1eba2b73180d7b88c6f73516daf66",
+    "CycleProjection.lean": "4434c65f4b116a9fb7a6e248ef5ee2259bf96e49fea58623ca5ed06122a0bede",
+    "FairDirections.lean": "8a0dfc1d0360d405e845721193b795942e30fda70ec8e0953969195a3075eb44",
+    "GeneralCycle.lean": "e767f7306d429da890944c107f3ed14786b59fecb685ecdcf5db72af75ef4959",
+    "GeneralSampler.lean": "a7e9442f9d9040c906710ef8086153c94193ae3321fe91fbb51bb5f5067c8839",
+    "LowBounds.lean": "3263b9dd403e291407e3cac8a93867a8f02369738d6d2025e38b899a397b7913",
+    "LowTable.lean": "fe1d505623f4226a5288a84f7c6805da412b3f1fc95f984e0e6da5572d4e8a90",
+    "Maxima.lean": "6c5ce0748345edd6bbbf0548478f56e12694f413b224f3a5d75b9378c8135b18",
+    "PaperTwoPreprint.lean": "14da507ca19c6cf1a6c2cace6c9df36f9168552063ab9370caedbc0a529705df",
+    "PaperTwoR3.lean": "0ce7094659e41621877afe2aa6b47e77e22172ecd667c7fd829fe2985a01fba2",
+    "Tariff.lean": "43bcd9582d7d0804448adcd145150e3f54f93d3751c8b95cf180de9a66b8b19e",
+    "TariffData.lean": "f8cfe7902ce953cc1cdc56e2dbffb06aa4a664b44bf80a658f93876ad75d1c65"
+  }
+}

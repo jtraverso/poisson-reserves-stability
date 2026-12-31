@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small,vertex/.style={circle,fill=black,inner sep=1.65pt},
+ edge/.style={-{Stealth[length=2mm,width=1.5mm]},shorten >=2pt,shorten <=2pt,semithick}]
+\foreach \y/\l in {3/A_i,2/B_j,1/C_i,0/E_j}{
+  \node[vertex,label=left:{$\l$}] (L\y) at (0,\y) {};
+  \node[vertex,label=right:{$\l$}] (R\y) at (3.65,\y) {};
+  \draw[densely dashed,black!45] (L\y)--(R\y);
+}
+\foreach \i/\j in {3/2,2/1,1/0,0/3} \draw[edge] (L\i)--(R\j);
+\foreach \y/\l/\r in {2.65/B_i/E_e,1.5/E_e/C_f,.35/C_f/A_i}{
+  \node[vertex,label=left:{$\l$}] (a) at (7,\y) {};
+  \node[vertex,label=right:{$\r$}] (b) at (10.65,\y) {};
+  \draw[edge] (a)--(b);
+}
+\foreach \x/\s in {0/L,3.65/R,7/L,10.65/R} \node at (\x,3.58) {$\s$};
+\node at (1.825,-.65) {(a) Early color $d$};
+\node at (8.825,-.65) {(b) Target color $n+\ell$};
+\end{tikzpicture}
