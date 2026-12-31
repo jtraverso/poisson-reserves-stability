@@ -1,0 +1,31 @@
+{
+  "record": "25771804",
+  "url": "https://zenodo.org/records/25771804",
+  "doi": "10.5281/zenodo.25771804",
+  "title": "Residual factors and repair costs under Poisson moment bounds",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "access": "public",
+  "files": {
+    "residual_hall_en.pdf": {
+      "size": 148000,
+      "sha256": "aa9cb6b1336353dff9405973e24fafcbe5d10431e45af256138117fc00afd96e",
+      "checksum": "md5:d540e12f599ac75821b065327b447d9e"
+    },
+    "companion_en.pdf": {
+      "size": 75640,
+      "sha256": "c5e3bff10c2d198afc1d625531e5d8ffa32a2ffee4f235cdbab55f802330d8fa",
+      "checksum": "md5:b89d4ac16512d613498b6ba6f338eca7"
+    },
+    "check.py": {
+      "size": 4862,
+      "sha256": "6a374464d2438e61871df2f7f0dd7da030d8b92d6c12c599a2d59286dec10296",
+      "checksum": "md5:e420594f7038a7062c18338296c13f26"
+    },
+    "residual-hall-1.0.zip": {
+      "size": 997361,
+      "sha256": "9100013d004a0a6fc30d407fac034f8d7e529c5e1cd83ed0ad42c85296bf843a",
+      "checksum": "md5:5df1ca10f3c375f21bff9c8522ec77cb"
+    }
+  }
+}
