@@ -14,7 +14,7 @@ Las leyes de redirección y rescate conservan sus marginales exactas. El artícu
 
 ## Paper 2 · Residual factors and repair costs under Poisson moment bounds
 
-**Preprint 1.0 · December 31, 2026** · [DOI 10.5281/zenodo.25771804](https://doi.org/10.5281/zenodo.25771804) · [Zenodo](https://zenodo.org/records/25771804) · [Release](https://github.com/jtraverso/poisson-reserves-stability/releases/tag/residual-hall-v1.0)
+**Preprint 1.0 · December 31, 2026** · [DOI 10.5281/zenodo.25771804](https://doi.org/10.5281/zenodo.25771804) · [Zenodo](https://zenodo.org/records/25771804) · [Release](https://github.com/jtraverso/poisson-reserves-stability/releases/tag/residual-hall-v1.0) · [Read on alphaXiv / Leer en alphaXiv](https://www.alphaxiv.org/abs/2612.residual-factors-poisson-moment-bounds) · [Poster](publication/residual-hall/poster.png) ([PDF](publication/residual-hall/poster.pdf))
 
 [Manuscript](preprints/RESIDUAL_HALL/01_manuscript/residual_hall_en.pdf) · [Formal companion](preprints/RESIDUAL_HALL/05_formalization/companion_en.pdf) · [Sources and verification](preprints/RESIDUAL_HALL/README.md) · [Clean Lean build · PASS](https://github.com/jtraverso/poisson-reserves-stability/actions/runs/52978744595) · [Verification record](publication/residual-hall/README.md)
 

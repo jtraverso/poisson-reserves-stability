@@ -1,6 +1,6 @@
 # Residual factors and repair costs under Poisson moment bounds
 
-[Preprint 1.0](https://github.com/jtraverso/poisson-reserves-stability/tree/residual-hall-v1.0/preprints/RESIDUAL_HALL) · [Zenodo](https://doi.org/10.5281/zenodo.25771804) · [Download checksums](zenodo.json)
+[Preprint 1.0](https://github.com/jtraverso/poisson-reserves-stability/tree/residual-hall-v1.0/preprints/RESIDUAL_HALL) · [Zenodo](https://doi.org/10.5281/zenodo.25771804) · [Download checksums](zenodo.json) · [alphaXiv](https://www.alphaxiv.org/abs/2612.residual-factors-poisson-moment-bounds) · [Poster](poster.png) ([PDF](poster.pdf))
 
 **Clean build passed on December 31, 2026.** [GitHub Actions run 52978744595](https://github.com/jtraverso/poisson-reserves-stability/actions/runs/52978744595/job/164032397044) completed on Ubuntu 24.04 with Lean 4.35.0-rc3. The [build log extract](clean-build.txt) preserves the module timings and verification results. The incremental audit described in the companion is the record at publication.
 

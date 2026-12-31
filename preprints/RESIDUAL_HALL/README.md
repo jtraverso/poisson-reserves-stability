@@ -2,7 +2,7 @@
 
 **Juan Pablo Traverso Gianini · Preprint 1.0 · December 31, 2026**
 
-[DOI 10.5281/zenodo.25771804](https://doi.org/10.5281/zenodo.25771804) · [Zenodo](https://zenodo.org/records/25771804) · [Release](https://github.com/jtraverso/poisson-reserves-stability/releases/tag/residual-hall-v1.0) · [Verification script](03_reproducibility/check.py)
+[DOI 10.5281/zenodo.25771804](https://doi.org/10.5281/zenodo.25771804) · [Zenodo](https://zenodo.org/records/25771804) · [Release](https://github.com/jtraverso/poisson-reserves-stability/releases/tag/residual-hall-v1.0) · [Verification script](03_reproducibility/check.py) · [alphaXiv](https://www.alphaxiv.org/abs/2612.residual-factors-poisson-moment-bounds) · [Poster](https://github.com/jtraverso/poisson-reserves-stability/blob/main/publication/residual-hall/poster.png) ([PDF](https://github.com/jtraverso/poisson-reserves-stability/blob/main/publication/residual-hall/poster.pdf))
 
 [Manuscript PDF](01_manuscript/residual_hall_en.pdf) · [Markdown](01_manuscript/residual_hall_en.md) · [Formal companion](05_formalization/companion_en.pdf) · [Combined Lean sources](05_formalization/README.md)
 
